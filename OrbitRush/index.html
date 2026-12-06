@@ -423,7 +423,7 @@
     .arcade-btn:hover,
     .arcade-btn:focus-visible {
       transform: translateY(-2px);
-      filter: brightness(1.08);
+      filter: brightness(1.04);
       outline: none;
     }
 
@@ -436,7 +436,7 @@
       border-color: rgba(89, 176, 255, 0.78);
       border-top-color: rgba(140, 209, 255, 0.84);
       border-bottom-color: rgba(6, 44, 133, 0.85);
-      box-shadow: 0 4px 16px rgba(57, 139, 255, 0.45);
+      box-shadow: 0 3px 8px rgba(57, 139, 255, 0.18);
     }
 
     .btn-green {
@@ -444,7 +444,7 @@
       border-color: rgba(140, 247, 122, 0.78);
       border-top-color: rgba(185, 255, 172, 0.84);
       border-bottom-color: rgba(13, 94, 22, 0.85);
-      box-shadow: 0 4px 16px rgba(56, 212, 48, 0.4);
+      box-shadow: 0 3px 8px rgba(56, 212, 48, 0.16);
     }
 
     .btn-gold {
@@ -452,7 +452,7 @@
       border-color: #FFD166;
       border-top-color: #FFF7CC;
       border-bottom-color: #B84400;
-      box-shadow: 0 0 18px rgba(255, 194, 71, 0.55);
+      box-shadow: 0 3px 8px rgba(255, 194, 71, 0.2);
       color: var(--midnight-purple);
     }
 
@@ -461,6 +461,10 @@
       height: 26px;
       flex-shrink: 0;
       filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+    }
+
+    .btn-gold .btn-icon {
+      filter: none;
     }
 
     .btn-text-col {
@@ -855,6 +859,23 @@
     .planet-card {
       padding: 14px 10px;
       text-align: center;
+      cursor: pointer;
+      color: inherit;
+      font: inherit;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .planet-card:hover,
+    .planet-card:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+      outline: none;
+    }
+
+    .planet-card.is-active {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+      box-shadow: 0 0 18px rgba(66, 232, 255, 0.35);
     }
 
     .planet-card img {
@@ -1112,7 +1133,10 @@
             </a>
 
             <a class="arcade-btn btn-gold" href="/ranker" id="hero-top-rank-btn" aria-label="Open Global Top 100 Ranker Page">
-              <img class="btn-icon" src="assets/badges/trophy.png" alt="" width="26" height="26">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6 3h12v6a6 6 0 0 1-12 0V3zm4.5 11.5h3V19H17v2H7v-2h3.5v-4.5z"/>
+                <path d="M6 5H3.5A1.5 1.5 0 0 0 2 6.5v1A4 4 0 0 0 6 11.4M18 5h2.5A1.5 1.5 0 0 1 22 6.5v1a4 4 0 0 1-4 3.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
               <span class="btn-text-col">
                 <span class="btn-title">Global Top Rank</span>
                 <span class="btn-subtitle">Live Top 100 Ranker</span>
@@ -1374,7 +1398,7 @@
             <img src="assets/planets/magma-core.png" alt="Magma Core planet" loading="lazy">
             <span>Magma Core</span>
           </button>
-          <button type="button" class="planet-card scifi-panel-translucent" data-planet="assets/planets/nebula-prime.png" data-label="Nebula Prime" style="cursor:pointer;color:inherit;font:inherit;">
+          <button type="button" class="planet-card scifi-panel-translucent is-active" data-planet="assets/planets/nebula-prime.png" data-label="Nebula Prime">
             <div class="gloss-highlight" aria-hidden="true"></div>
             <img src="assets/planets/nebula-prime.png" alt="Nebula Prime planet" loading="lazy">
             <span>Nebula Prime</span>
@@ -2296,10 +2320,13 @@
       });
 
       // Click any planet card to swap the center planet in the bot stage
-      document.querySelectorAll('.planet-card').forEach(function (btn) {
+      var planetCards = document.querySelectorAll('.planet-card');
+      planetCards.forEach(function (btn) {
         btn.addEventListener('click', function () {
           var src = btn.getAttribute('data-planet');
           if (!src) return;
+          planetCards.forEach(function (c) { c.classList.remove('is-active'); });
+          btn.classList.add('is-active');
           activePlanetSrc = src;
           loadSprite(src);
           if (reducedMotion) render();

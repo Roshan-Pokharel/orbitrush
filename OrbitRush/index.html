@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#080817">
-  <link rel="icon" type="image/png" href="../assets/images/app-icon.png">
-  <title>Terms of Service — ORBIT RUSH</title>
-  <meta name="description" content="Terms of Service for Orbit Rush, the dual-track space arcade survival mobile game for Android and iOS.">
+  <link rel="icon" type="image/png" href="assets/images/app-icon.png">
+  <title>ORBIT RUSH — Dual-Track Arcade Survival</title>
+  <meta name="description" content="Orbit Rush is a fast-paced dual-track space arcade survival game for iOS and Android. Switch orbits, dodge 6 hazard types, unlock 10 starships, and conquer 50 sectors.">
   <style>
     :root {
       --deep-space: #080817;
@@ -22,7 +22,7 @@
       --danger-red: #FF5364;
       --energy-green: #68E68C;
       --muted-text: #A8B3CF;
-      --max-width: 920px;
+      --max-width: 1080px;
     }
 
     *,
@@ -36,40 +36,55 @@
       background-color: var(--deep-space);
       color: var(--white);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-      line-height: 1.65;
+      line-height: 1.6;
       -webkit-text-size-adjust: 100%;
     }
 
     body {
       margin: 0;
       min-height: 100vh;
-      background:
-        linear-gradient(135deg, rgba(8, 8, 23, 0.88) 0%, rgba(13, 30, 77, 0.78) 50%, rgba(8, 8, 23, 0.9) 100%),
-        url("../assets/scenes/electric-rift.png") center / cover fixed no-repeat;
+      background: linear-gradient(135deg, var(--deep-space) 0%, var(--cyber-indigo) 50%, var(--deep-space) 100%);
       color: var(--white);
+      overflow-x: hidden;
+      position: relative;
     }
 
+    /* Real space scene backdrop layer */
+    .bg-scene-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: url("assets/scenes/electric-rift.png");
+      background-size: cover;
+      background-position: center;
+      opacity: 0.32;
+      transition: background-image 0.35s ease;
+    }
+
+    /* StarfieldBackground pulse overlay */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.72;
+      opacity: 0.68;
       background-image:
         radial-gradient(2px 2px at 32px 48px, #FFFFFF, transparent),
         radial-gradient(1.5px 1.5px at 120px 92px, #E0F2FE, transparent),
         radial-gradient(2px 2px at 218px 42px, var(--electric-blue), transparent),
         radial-gradient(1.5px 1.5px at 312px 156px, var(--cyan), transparent),
         radial-gradient(2.2px 2.2px at 430px 76px, #FFFFFF, transparent),
-        radial-gradient(1.5px 1.5px at 525px 184px, #E0F2FE, transparent);
+        radial-gradient(1.5px 1.5px at 525px 184px, #E0F2FE, transparent),
+        radial-gradient(1.8px 1.8px at 84px 190px, var(--cyan), transparent);
       background-size: 560px 230px;
       animation: starPulse 4.8s ease-in-out infinite;
     }
 
     @keyframes starPulse {
-      0%, 100% { opacity: 0.55; }
-      50% { opacity: 0.92; }
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 0.88; }
     }
 
     .skip-link {
@@ -94,9 +109,10 @@
       z-index: 1;
       max-width: var(--max-width);
       margin: 0 auto;
-      padding: 22px 18px 64px;
+      padding: 20px 18px 64px;
     }
 
+    /* Top Navigation */
     .topbar {
       display: flex;
       align-items: center;
@@ -106,7 +122,7 @@
       padding: 10px 14px;
       margin-bottom: 24px;
       border-radius: 22px;
-      background: linear-gradient(180deg, rgba(12, 30, 86, 0.92), rgba(6, 15, 48, 0.95));
+      background: linear-gradient(180deg, rgba(12, 30, 86, 0.9), rgba(6, 15, 48, 0.94));
       border: 2px solid #3B82F6;
       border-top-color: #60A5FA;
       border-bottom-color: #1D4ED8;
@@ -132,21 +148,22 @@
     .brand-link {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       text-decoration: none;
-      padding: 4px 6px;
+      padding: 2px 6px;
     }
 
-    .brand-link svg {
+    .brand-app-icon {
       width: 36px;
       height: 36px;
       border-radius: 10px;
       border: 1.5px solid rgba(66, 232, 255, 0.55);
       box-shadow: 0 0 14px rgba(66, 232, 255, 0.35);
+      object-fit: cover;
     }
 
     .brand-wordmark {
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 900;
       letter-spacing: 0.16em;
       color: var(--white);
@@ -169,9 +186,9 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 8px 15px;
+      padding: 8px 14px;
       border-radius: 14px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 900;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -217,10 +234,11 @@
       box-shadow: 0 0 16px rgba(57, 139, 255, 0.45);
     }
 
+    /* SciFiPanel & Cards */
     .scifi-panel {
       position: relative;
       border-radius: 24px;
-      background: linear-gradient(155deg, rgba(12, 30, 86, 0.94), rgba(6, 15, 48, 0.96));
+      background: linear-gradient(155deg, rgba(12, 30, 86, 0.92), rgba(6, 15, 48, 0.95));
       border: 2px solid #3B82F6;
       border-top-color: #60A5FA;
       border-bottom-color: #1D4ED8;
@@ -228,9 +246,9 @@
       overflow: hidden;
     }
 
-    .scifi-card {
+    .scifi-panel-translucent {
       position: relative;
-      background: linear-gradient(180deg, rgba(20, 55, 138, 0.34), rgba(10, 30, 85, 0.46));
+      background: linear-gradient(180deg, rgba(20, 55, 138, 0.36), rgba(10, 30, 85, 0.48));
       border: 1.5px solid rgba(66, 153, 255, 0.68);
       border-top-color: rgba(120, 188, 255, 0.7);
       border-bottom: 3.5px solid rgba(5, 15, 51, 0.72);
@@ -245,6 +263,7 @@
     .tech-right {
       position: absolute;
       pointer-events: none;
+      z-index: 2;
     }
 
     .tech-top {
@@ -294,34 +313,347 @@
       top: 2px;
       left: 10px;
       right: 10px;
-      height: 32px;
-      border-radius: 12px;
+      height: 34px;
+      border-radius: 14px;
       background: rgba(255, 255, 255, 0.11);
       pointer-events: none;
     }
 
+    /* Hero with real scene + logo + live orbital game stage */
     .hero {
-      padding: 28px;
-      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 28px;
+      padding: 34px 32px;
+      margin-bottom: 26px;
     }
 
-    .hero-top {
+    .hero-bg-art {
+      position: absolute;
+      inset: 0;
+      background: url("assets/scenes/electric-rift.png") center / cover no-repeat;
+      opacity: 0.24;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero > *:not(.tech-top):not(.tech-bottom):not(.tech-left):not(.tech-right):not(.hero-bg-art) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-logo {
+      width: min(290px, 78%);
+      height: auto;
+      display: block;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.55));
+    }
+
+    .orbit-kicker {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.65rem, 3.6vw, 2.35rem);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    h1 .accent {
+      color: var(--cyan);
+    }
+
+    .hero-desc {
+      margin: 0 0 22px;
+      color: rgba(245, 247, 255, 0.88);
+      font-size: 0.98rem;
+      max-width: 54ch;
+    }
+
+    /* AnimatedButton.tsx 3D Arcade Glossy Pills */
+    .download-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .arcade-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      min-height: 58px;
+      min-width: 224px;
+      padding: 11px 22px;
+      border-radius: 20px;
+      border: 1.5px solid;
+      border-bottom-width: 4px;
+      text-decoration: none;
+      color: var(--white);
+      overflow: hidden;
+      transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), filter 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .arcade-btn::before {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 10px;
+      right: 10px;
+      height: 42%;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.13);
+      pointer-events: none;
+    }
+
+    .arcade-btn:hover,
+    .arcade-btn:focus-visible {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+      outline: none;
+    }
+
+    .arcade-btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, rgba(30, 130, 255, 0.68), rgba(12, 79, 216, 0.78));
+      border-color: rgba(89, 176, 255, 0.78);
+      border-top-color: rgba(140, 209, 255, 0.84);
+      border-bottom-color: rgba(6, 44, 133, 0.85);
+      box-shadow: 0 4px 16px rgba(57, 139, 255, 0.45);
+    }
+
+    .btn-green {
+      background: linear-gradient(180deg, rgba(84, 226, 61, 0.68), rgba(25, 154, 38, 0.78));
+      border-color: rgba(140, 247, 122, 0.78);
+      border-top-color: rgba(185, 255, 172, 0.84);
+      border-bottom-color: rgba(13, 94, 22, 0.85);
+      box-shadow: 0 4px 16px rgba(56, 212, 48, 0.4);
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, rgba(255, 232, 128, 0.96), rgba(255, 174, 24, 0.95) 55%, rgba(229, 89, 10, 0.94));
+      border-color: #FFD166;
+      border-top-color: #FFF7CC;
+      border-bottom-color: #B84400;
+      box-shadow: 0 0 18px rgba(255, 194, 71, 0.55);
+      color: var(--midnight-purple);
+    }
+
+    .btn-icon {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+    }
+
+    .btn-text-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.15;
+    }
+
+    .btn-title {
+      font-size: 0.95rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-gold .btn-title {
+      text-shadow: none;
+    }
+
+    .btn-subtitle {
+      margin-top: 2px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: rgba(245, 247, 255, 0.84);
+    }
+
+    .btn-gold .btn-subtitle {
+      color: rgba(23, 16, 47, 0.78);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted-text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Real-Asset Orbital Gameplay Stage */
+    .orbit-stage-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .orbit-stage {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 1 / 1;
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(66, 232, 255, 0.14), rgba(155, 92, 255, 0.08) 52%, rgba(8, 8, 23, 0.65) 85%),
+        url("assets/scenes/electric-rift.png") center / cover no-repeat;
+      border: 1.5px solid rgba(66, 232, 255, 0.48);
+      box-shadow: inset 0 0 36px rgba(8, 8, 23, 0.75), 0 0 28px rgba(57, 139, 255, 0.25);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .bot-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .stage-hud {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
       display: flex;
       align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+      z-index: 2;
     }
 
-    .brand-icon {
-      width: 72px;
-      height: 72px;
-      border-radius: 18px;
-      flex-shrink: 0;
-      box-shadow: 0 0 24px rgba(66, 232, 255, 0.35);
-      border: 1.5px solid rgba(66, 232, 255, 0.55);
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(8, 17, 50, 0.82);
+      border: 1px solid rgba(66, 232, 255, 0.48);
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--white);
+      font-variant-numeric: tabular-nums;
     }
 
-    .eyebrow {
+    .hud-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--energy-green);
+      box-shadow: 0 0 8px var(--energy-green);
+    }
+
+    .hud-pill strong {
+      color: var(--gold);
+      font-weight: 900;
+    }
+
+    .stage-bottom-pill {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(8, 17, 50, 0.76);
+      border: 1px solid rgba(66, 153, 255, 0.42);
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .best-line {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--muted-text);
+      text-transform: uppercase;
+      margin: 0;
+      text-align: center;
+    }
+
+    .best-line span {
+      color: var(--gold);
+      font-weight: 900;
+    }
+
+    /* Stats Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .stat-card {
+      padding: 18px 18px 16px;
+    }
+
+    .stat-value {
+      font-size: 1.75rem;
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--gold);
+      margin-bottom: 4px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+    }
+
+    .stat-label {
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 3px;
+    }
+
+    .stat-sub {
+      font-size: 0.82rem;
+      color: rgba(245, 247, 255, 0.76);
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 34px;
+    }
+
+    .section-header {
+      margin-bottom: 16px;
+    }
+
+    .section-kicker {
       display: inline-block;
       font-size: 0.74rem;
       font-weight: 800;
@@ -331,68 +663,83 @@
       margin-bottom: 4px;
     }
 
-    h1 {
+    .section-header h2 {
       margin: 0;
-      font-size: clamp(1.75rem, 4vw, 2.3rem);
+      font-size: clamp(1.35rem, 3vw, 1.75rem);
       font-weight: 900;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      line-height: 1.15;
       color: var(--white);
-      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.55);
     }
 
-    .hero-subtitle {
-      margin: 8px 0 0;
-      color: rgba(245, 247, 255, 0.84);
-      font-size: 0.98rem;
-      max-width: 62ch;
+    .section-header p {
+      margin: 6px 0 0;
+      color: rgba(245, 247, 255, 0.8);
+      max-width: 66ch;
     }
 
-    .meta-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px solid rgba(120, 188, 255, 0.24);
-    }
-
-    .meta-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(8, 17, 50, 0.78);
-      border: 1px solid rgba(66, 153, 255, 0.45);
-      font-size: 0.8rem;
-      color: var(--silver);
-    }
-
-    .meta-pill strong {
-      color: var(--white);
-      font-weight: 800;
-    }
-
-    .meta-pill code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      color: var(--cyan);
-      font-size: 0.78rem;
-    }
-
-    .summary-grid {
+    /* Ship Fleet Grid */
+    .ships-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
       gap: 14px;
-      margin-bottom: 22px;
     }
 
-    .summary-card {
-      padding: 16px 18px;
+    .sprite-card {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .summary-badge {
+    .sprite-card:hover,
+    .sprite-card.is-active {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+      box-shadow: 0 0 18px rgba(66, 232, 255, 0.35);
+    }
+
+    .sprite-stage {
+      width: 84px;
+      height: 84px;
+      border-radius: 18px;
+      background: rgba(8, 17, 50, 0.62);
+      border: 1px solid rgba(66, 153, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      padding: 10px;
+    }
+
+    .sprite-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
+    }
+
+    .sprite-card h3 {
+      margin: 0 0 4px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .sprite-card p {
+      margin: 0 0 10px;
+      font-size: 0.82rem;
+      color: rgba(245, 247, 255, 0.76);
+      line-height: 1.45;
+      flex: 1;
+    }
+
+    .badge-pill {
       display: inline-block;
       font-size: 0.68rem;
       font-weight: 900;
@@ -400,16 +747,6 @@
       text-transform: uppercase;
       padding: 3px 9px;
       border-radius: 8px;
-      margin-bottom: 10px;
-    }
-
-    .badge-green {
-      color: var(--energy-green);
-      background: rgba(104, 230, 140, 0.14);
-      border: 1px solid rgba(104, 230, 140, 0.45);
-    }
-
-    .badge-cyan {
       color: var(--cyan);
       background: rgba(66, 232, 255, 0.14);
       border: 1px solid rgba(66, 232, 255, 0.45);
@@ -418,192 +755,250 @@
     .badge-gold {
       color: var(--gold);
       background: rgba(255, 194, 71, 0.16);
-      border: 1px solid rgba(255, 194, 71, 0.55);
+      border-color: rgba(255, 194, 71, 0.6);
     }
 
     .badge-purple {
       color: #D8B4FE;
       background: rgba(155, 92, 255, 0.22);
-      border: 1px solid rgba(155, 92, 255, 0.5);
+      border-color: rgba(155, 92, 255, 0.55);
     }
 
-    .summary-card h2 {
-      margin: 0 0 6px;
-      font-size: 0.98rem;
+    .badge-green {
+      color: var(--energy-green);
+      background: rgba(104, 230, 140, 0.16);
+      border-color: rgba(104, 230, 140, 0.5);
+    }
+
+    .badge-danger {
+      color: var(--danger-red);
+      background: rgba(255, 83, 100, 0.16);
+      border-color: rgba(255, 83, 100, 0.5);
+    }
+
+    /* Obstacles, Rewards & Power-ups Showcase */
+    .showcase-split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .showcase-panel {
+      padding: 22px;
+    }
+
+    .showcase-panel h3 {
+      margin: 0 0 14px;
+      font-size: 0.94rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    .item-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(8, 17, 50, 0.56);
+      border: 1px solid rgba(66, 153, 255, 0.34);
+    }
+
+    .item-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: rgba(12, 30, 86, 0.55);
+      border: 1px solid rgba(66, 153, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      flex-shrink: 0;
+    }
+
+    .item-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .item-meta h4 {
+      margin: 0 0 2px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    .item-meta p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: rgba(245, 247, 255, 0.76);
+      line-height: 1.4;
+    }
+
+    /* Planets & Scenes */
+    .planets-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .planet-card {
+      padding: 14px 10px;
+      text-align: center;
+    }
+
+    .planet-card img {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      margin-bottom: 8px;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
+    }
+
+    .planet-card span {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--white);
+    }
+
+    .scenes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+    }
+
+    .scene-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid rgba(66, 153, 255, 0.6);
+      border-bottom: 3.5px solid rgba(5, 15, 51, 0.78);
+      background: rgba(8, 17, 50, 0.85);
+      cursor: pointer;
+      padding: 0;
+      text-align: left;
+      color: var(--white);
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .scene-card:hover,
+    .scene-card:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+      outline: none;
+    }
+
+    .scene-card.is-active {
+      border-color: var(--cyan);
+      box-shadow: 0 0 18px rgba(66, 232, 255, 0.45);
+    }
+
+    .scene-card img {
+      display: block;
+      width: 100%;
+      height: 112px;
+      object-fit: cover;
+    }
+
+    .scene-caption {
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .scene-caption strong {
+      font-size: 0.82rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .scene-caption span {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--cyan);
+      text-transform: uppercase;
+    }
+
+    /* Game Modes Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .feature-card {
+      padding: 20px;
+    }
+
+    .feature-card h3 {
+      margin: 10px 0 6px;
+      font-size: 1.05rem;
       font-weight: 900;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       color: var(--white);
     }
 
-    .summary-card p {
+    .feature-card p {
       margin: 0;
-      font-size: 0.87rem;
+      font-size: 0.9rem;
       color: rgba(245, 247, 255, 0.8);
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
-    .toc {
-      padding: 18px 20px;
-      margin-bottom: 22px;
+    /* Bottom CTA */
+    .cta-banner {
+      padding: 32px 28px;
+      text-align: center;
     }
 
-    .toc-title {
-      margin: 0 0 12px;
-      font-size: 0.8rem;
+    .cta-banner h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.35rem, 3vw, 1.85rem);
       font-weight: 900;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--cyan);
     }
 
-    .toc-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 8px 12px;
+    .cta-banner p {
+      margin: 0 auto 22px;
+      max-width: 56ch;
+      color: rgba(245, 247, 255, 0.84);
     }
 
-    .toc-list a {
-      display: block;
-      padding: 7px 12px;
-      border-radius: 12px;
-      color: var(--silver);
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 700;
-      background: rgba(8, 17, 50, 0.45);
-      border: 1px solid rgba(66, 153, 255, 0.25);
-      transition: color 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
-    }
-
-    .toc-list a:hover,
-    .toc-list a:focus-visible {
-      color: var(--white);
-      background: rgba(30, 130, 255, 0.35);
-      border-color: var(--cyan);
-      outline: none;
-    }
-
-    .policy-card {
-      padding: 24px 26px;
-      margin-bottom: 16px;
-      scroll-margin-top: 20px;
-    }
-
-    .policy-card h2 {
-      margin: 0 0 12px;
-      font-size: 1.15rem;
-      font-weight: 900;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--white);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .section-num {
-      display: inline-flex;
-      align-items: center;
+    .cta-banner .download-group {
       justify-content: center;
-      min-width: 30px;
-      height: 30px;
-      padding: 0 8px;
-      border-radius: 10px;
-      background: linear-gradient(180deg, rgba(30, 130, 255, 0.64), rgba(12, 79, 216, 0.72));
-      border: 1.5px solid rgba(89, 176, 255, 0.8);
-      border-bottom: 2.5px solid rgba(6, 44, 133, 0.85);
-      color: var(--white);
-      font-size: 0.82rem;
-      font-weight: 900;
+      margin-bottom: 14px;
     }
 
-    .policy-card p {
-      margin: 0 0 12px;
-      color: rgba(245, 247, 255, 0.82);
-      font-size: 0.95rem;
+    .store-note {
+      font-size: 0.8rem;
+      color: var(--muted-text);
+      margin: 0;
     }
 
-    .policy-card p:last-child {
-      margin-bottom: 0;
-    }
-
-    .policy-card ul {
-      margin: 8px 0 14px;
-      padding-left: 20px;
-      color: rgba(245, 247, 255, 0.82);
-      font-size: 0.94rem;
-    }
-
-    .policy-card li {
-      margin-bottom: 8px;
-    }
-
-    .policy-card li strong {
-      color: var(--white);
-    }
-
-    .policy-card code {
+    .store-note code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.85em;
-      background: rgba(8, 17, 50, 0.78);
-      border: 1px solid rgba(66, 153, 255, 0.38);
-      border-radius: 6px;
-      padding: 2px 6px;
       color: var(--cyan);
-    }
-
-    .callout {
-      margin: 14px 0;
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: rgba(8, 17, 50, 0.65);
-      border: 1px solid rgba(66, 232, 255, 0.45);
-      color: rgba(245, 247, 255, 0.86);
-      font-size: 0.92rem;
-    }
-
-    .callout-warn {
-      border-color: rgba(255, 194, 71, 0.65);
-      background: rgba(120, 68, 12, 0.42);
-    }
-
-    .callout strong {
-      color: var(--gold);
-    }
-
-    a {
-      color: var(--cyan);
-      text-decoration-thickness: 1.5px;
-      text-underline-offset: 3px;
-    }
-
-    a:hover,
-    a:focus-visible {
-      color: var(--white);
-    }
-
-    .contact-box {
-      margin-top: 12px;
-      padding: 16px 18px;
-      border-radius: 14px;
-      background: rgba(8, 17, 50, 0.72);
-      border: 1.5px solid rgba(66, 232, 255, 0.45);
-    }
-
-    .contact-box p {
-      margin: 0 0 6px;
-    }
-
-    .contact-box p:last-child {
-      margin-bottom: 0;
     }
 
     .footer {
-      margin-top: 28px;
+      margin-top: 30px;
       padding-top: 20px;
       border-top: 1px solid rgba(120, 188, 255, 0.22);
       display: flex;
@@ -621,19 +1016,24 @@
       flex-wrap: wrap;
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 840px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 26px 20px;
+      }
+
+      .orbit-stage {
+        max-width: 280px;
+      }
+    }
+
+    @media (max-width: 540px) {
       .page-shell {
         padding: 16px 14px 48px;
       }
 
-      .hero,
-      .policy-card {
-        padding: 20px 18px;
-      }
-
-      .brand-icon {
-        width: 58px;
-        height: 58px;
+      .arcade-btn {
+        width: 100%;
       }
     }
 
@@ -650,252 +1050,488 @@
         transition: none !important;
       }
     }
-
-    @media print {
-      body {
-        background: #ffffff;
-        color: #111827;
-      }
-
-      body::before,
-      .topbar,
-      .toc,
-      .skip-link,
-      .gloss-highlight,
-      .tech-top,
-      .tech-bottom,
-      .tech-left,
-      .tech-right {
-        display: none;
-      }
-
-      .scifi-panel,
-      .scifi-card,
-      .callout,
-      .contact-box {
-        background: #ffffff;
-        color: #111827;
-        border-color: #d1d5db;
-        box-shadow: none;
-      }
-
-      h1, h2, .summary-card h2, .policy-card li strong, .meta-pill strong {
-        color: #111827;
-      }
-
-      p, li, .meta-pill, .hero-subtitle, .summary-card p {
-        color: #374151;
-      }
-
-      a {
-        color: #1d4ed8;
-      }
-    }
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to terms of service</a>
+  <div class="bg-scene-layer" id="bg-scene-layer" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <div class="page-shell">
     <nav class="topbar" aria-label="Primary navigation">
       <a class="brand-link" href="/">
-        <img src="../assets/images/app-icon.png" alt="Orbit Rush icon" width="36" height="36" style="width:36px;height:36px;border-radius:10px;border:1.5px solid rgba(66,232,255,0.55);box-shadow:0 0 14px rgba(66,232,255,0.35);object-fit:cover;">
+        <img class="brand-app-icon" src="assets/images/app-icon.png" alt="Orbit Rush icon" width="36" height="36">
         <span class="brand-wordmark">ORBIT <span>RUSH</span></span>
       </a>
 
       <div class="nav-links">
-        <a class="nav-pill" href="/">Home</a>
+        <a class="nav-pill" href="/" aria-current="page">Home</a>
+        <a class="nav-pill" href="#fleet">Ships</a>
+        <a class="nav-pill" href="#arsenal">Hazards &amp; Rewards</a>
+        <a class="nav-pill" href="#worlds">Worlds</a>
         <a class="nav-pill" href="/ranker">Top 100</a>
-        <a class="nav-pill" href="/privacy">Privacy Policy</a>
-        <a class="nav-pill" href="/terms" aria-current="page">Terms of Service</a>
+        <a class="nav-pill" href="/privacy">Privacy</a>
+        <a class="nav-pill" href="/terms">Terms</a>
       </div>
-    </nav>
-
-    <header class="hero scifi-panel">
-      <span class="tech-top" aria-hidden="true"></span>
-      <span class="tech-bottom" aria-hidden="true"></span>
-      <span class="tech-left" aria-hidden="true"></span>
-      <span class="tech-right" aria-hidden="true"></span>
-
-      <div class="hero-top">
-        <img class="brand-icon" src="../assets/images/app-icon.png" alt="Orbit Rush app icon" width="72" height="72" style="object-fit:cover;">
-        <div>
-          <span class="eyebrow">Orbit Rush &bull; Legal &amp; Terms</span>
-          <h1>Terms of Service</h1>
-          <p class="hero-subtitle">
-            Please read these Terms of Service carefully before downloading, launching, or playing <strong>Orbit Rush</strong> on Android or iOS.
-          </p>
-        </div>
-      </div>
-
-      <div class="meta-bar" aria-label="Application details">
-        <span class="meta-pill"><strong>Effective Date:</strong> December 6, 2026</span>
-        <span class="meta-pill"><strong>Android ID:</strong> <code>com.orbitrush.battleship</code></span>
-        <span class="meta-pill"><strong>iOS Bundle ID:</strong> <code>com.orbitrush.arcade</code></span>
-        <span class="meta-pill"><strong>App Version:</strong> 1.0.1</span>
-      </div>
-    </header>
-
-    <section class="summary-grid" aria-label="Terms at a glance">
-      <div class="summary-card scifi-card">
-        <div class="gloss-highlight" aria-hidden="true"></div>
-        <span class="summary-badge badge-cyan">Personal License</span>
-        <h2>Play Fairly</h2>
-        <p>Orbit Rush is licensed for personal, non-commercial entertainment. Do not tamper with game files or ranked scores.</p>
-      </div>
-      <div class="summary-card scifi-card">
-        <div class="gloss-highlight" aria-hidden="true"></div>
-        <span class="summary-badge badge-purple">Ranked Play</span>
-        <h2>Pilot Callsigns</h2>
-        <p>Keep callsigns respectful and free of personal info. Cheating or score spoofing may lead to removal.</p>
-      </div>
-      <div class="summary-card scifi-card">
-        <div class="gloss-highlight" aria-hidden="true"></div>
-        <span class="summary-badge badge-gold">Virtual Items</span>
-        <h2>No Cash Value</h2>
-        <p>Coins, Stars, Crystals, Diamonds, ships, and themes are earned in-game only and have no real-money value.</p>
-      </div>
-      <div class="summary-card scifi-card">
-        <div class="gloss-highlight" aria-hidden="true"></div>
-        <span class="summary-badge badge-green">Ad-Supported</span>
-        <h2>Rewarded Ads</h2>
-        <p>Extra-life and periodic ads are provided via Google AdMob and depend on network and ad availability.</p>
-      </div>
-    </section>
-
-    <nav class="toc scifi-card" aria-label="Table of contents">
-      <div class="gloss-highlight" aria-hidden="true"></div>
-      <p class="toc-title">Quick Navigation</p>
-      <ol class="toc-list">
-        <li><a href="#acceptance">1. Acceptance of Terms</a></li>
-        <li><a href="#license">2. License &amp; Acceptable Use</a></li>
-        <li><a href="#leaderboard">3. Global Leaderboard &amp; Fair Play</a></li>
-        <li><a href="#virtual-items">4. Virtual Currencies &amp; Items</a></li>
-        <li><a href="#ads">5. Third-Party Advertising</a></li>
-        <li><a href="#local-saves">6. Local Save Data</a></li>
-        <li><a href="#ip">7. Intellectual Property</a></li>
-        <li><a href="#disclaimers">8. Disclaimers &amp; Liability</a></li>
-        <li><a href="#termination">9. Suspension &amp; Updates</a></li>
-        <li><a href="#contact">10. Contact Us</a></li>
-      </ol>
     </nav>
 
     <main id="main-content">
-      <article class="policy-card scifi-card" id="acceptance">
-        <div class="gloss-highlight" aria-hidden="true"></div>
-        <h2><span class="section-num">1</span> Acceptance of Terms</h2>
-        <p>
-          By downloading, installing, or playing <strong>Orbit Rush</strong>, you agree to be bound by these Terms of Service and our <a href="/privacy">Privacy Policy</a>. If you do not agree to these terms, please do not use the game and uninstall it from your device.
-        </p>
-        <p>
-          If you are under the age of majority in your jurisdiction, you confirm that your parent or legal guardian has reviewed and agreed to these Terms on your behalf.
-        </p>
-      </article>
+      <section class="hero scifi-panel" aria-labelledby="hero-title">
+        <div class="hero-bg-art" id="hero-bg-art" aria-hidden="true"></div>
+        <span class="tech-top" aria-hidden="true"></span>
+        <span class="tech-bottom" aria-hidden="true"></span>
+        <span class="tech-left" aria-hidden="true"></span>
+        <span class="tech-right" aria-hidden="true"></span>
 
-      <article class="policy-card scifi-card" id="license">
-        <div class="gloss-highlight" aria-hidden="true"></div>
-        <h2><span class="section-num">2</span> License &amp; Acceptable Use</h2>
-        <p>
-          Subject to your compliance with these Terms, we grant you a limited, non-exclusive, non-transferable, revocable license to install and use Orbit Rush on a compatible Android or iOS device solely for your personal, non-commercial entertainment.
-        </p>
-        <p>You agree that you will <strong>not</strong>:</p>
-        <ul>
-          <li>Modify, decompile, disassemble, or reverse engineer the app or extract its artwork, audio, or source code, except where permitted by applicable law.</li>
-          <li>Use cheats, automation scripts, bots, modified APKs/IPAs, memory editors, or exploits to alter gameplay or inflate scores and virtual currencies.</li>
-          <li>Disrupt, overload, or send forged requests to the Orbit Rush leaderboard service.</li>
-          <li>Sell, rent, sublicense, or commercially exploit the game or any in-game progression.</li>
-        </ul>
-      </article>
+        <div>
+          <img class="hero-logo" src="assets/images/logo.png" alt="Orbit Rush Logo" width="420" height="220">
+          <span class="orbit-kicker">Dual-Track Space Arcade Survival</span>
+          <h1 id="hero-title">SWITCH ORBITS. <span class="accent">OUTFLY THE VOID.</span></h1>
+          <p class="hero-desc">
+            Pilot your starfighter around a central planet across two circular tracks—Inner Orbit and Outer Orbit. Tap anywhere to switch lanes, dodge 6 lethal hazards, collect stars &amp; purple diamonds, and unlock 10 custom spacecraft across 50 sector levels.
+          </p>
 
-      <article class="policy-card scifi-card" id="leaderboard">
-        <div class="gloss-highlight" aria-hidden="true"></div>
-        <h2><span class="section-num">3</span> Global Leaderboard &amp; Fair Play</h2>
-        <p>
-          Participation in the online <strong>Global Leaderboard</strong> and Ranked Matches is optional. To join, you select a unique <strong>Pilot Callsign</strong> (2&ndash;18 characters using letters, numbers, spaces, hyphens, or underscores).
-        </p>
-        <ul>
-          <li><strong>Callsign Conduct:</strong> You may not choose a Pilot Callsign that is offensive, abusive, hateful, sexually explicit, misleading, infringes third-party rights, or contains personal information (such as your real full name, email address, or phone number).</li>
-          <li><strong>Fair Competition:</strong> Ranked scores, survival times, and ship IDs must reflect genuine gameplay. We reserve the right to audit, reject, remove, or reset any score or Pilot Callsign suspected of tampering, spoofing, or abuse, without prior notice.</li>
-          <li><strong>Service Availability:</strong> The Top 100 leaderboard relies on third-party hosting and internet connectivity. We do not guarantee uninterrupted uptime, permanent retention of rankings, or that leaderboard seasons will not be reset.</li>
-        </ul>
-        <div class="callout callout-warn">
-          <strong>Public Display:</strong> Your Pilot Callsign, best score, best survival time, ranked match count, and equipped ship icon may be displayed publicly on the Top 100 Leaderboard.
+          <div class="download-group" id="download">
+            <a class="arcade-btn btn-primary" href="https://apps.apple.com/app/id0000000000" target="_blank" rel="noopener noreferrer" aria-label="Download Orbit Rush on the App Store for iOS">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1.01 2.96 1.07.08 2.16-.54 2.83-1.34z"/>
+              </svg>
+              <span class="btn-text-col">
+                <span class="btn-title">Download iOS</span>
+                <span class="btn-subtitle">App Store &bull; iPhone</span>
+              </span>
+            </a>
+
+            <a class="arcade-btn btn-green" href="https://play.google.com/store/apps/details?id=com.orbitrush.battleship" target="_blank" rel="noopener noreferrer" aria-label="Get Orbit Rush on Google Play for Android">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3.61 1.814L13.793 12 3.61 22.186a1.48 1.48 0 0 1-.41-1.03V2.844c0-.39.15-.76.41-1.03zm1.42-.94l11.29 6.39-2.82 2.82-8.47-9.21zm11.29 15.86l-11.29 6.39 8.47-9.21 2.82 2.82zm4.39-6.01c.76.43.76 1.53 0 1.96l-2.61 1.48-3.09-3.09 3.09-3.09 2.61 1.74z"/>
+              </svg>
+              <span class="btn-text-col">
+                <span class="btn-title">Download Android</span>
+                <span class="btn-subtitle">Google Play Store</span>
+              </span>
+            </a>
+
+            <a class="arcade-btn btn-gold" href="/ranker" id="hero-top-rank-btn" aria-label="Open Global Top 100 Ranker Page">
+              <img class="btn-icon" src="assets/badges/trophy.png" alt="" width="26" height="26">
+              <span class="btn-text-col">
+                <span class="btn-title">Global Top Rank</span>
+                <span class="btn-subtitle">Live Top 100 Ranker</span>
+              </span>
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <span>Version 1.0.1</span>
+            <span>&bull;</span>
+            <span>One-Tap Orbit Controls</span>
+            <span>&bull;</span>
+            <span>EN / ES / FR</span>
+          </div>
         </div>
-      </article>
 
-      <article class="policy-card scifi-card" id="virtual-items">
-        <div class="gloss-highlight" aria-hidden="true"></div>
-        <h2><span class="section-num">4</span> Virtual Currencies &amp; In-Game Items</h2>
-        <p>
-          Orbit Rush includes virtual progression items—such as Gold Coins, Gold Stars, Blue Crystals, Purple Diamonds, spacecraft, ship upgrades, planet themes, background themes, achievements, and sector unlocks (including reward ships such as <em>Phantom</em>).
-        </p>
-        <ul>
-          <li><strong>No Monetary Value:</strong> Virtual currencies and items are earned solely through gameplay and have zero real-world monetary value. They cannot be redeemed for cash, sold, transferred, or traded outside the game.</li>
-          <li><strong>No Real-Money Purchases:</strong> The in-game Shop only allows exchanging earned Purple Diamonds for Gold Coins or Gold Stars. Orbit Rush does not process real-money in-app purchases.</li>
-          <li><strong>Balance &amp; Updates:</strong> We may adjust item prices, earn rates, ship abilities, level targets, or unlock rules in future updates to maintain game balance.</li>
-        </ul>
-      </article>
-
-      <article class="policy-card scifi-card" id="ads">
-        <div class="gloss-highlight" aria-hidden="true"></div>
-        <h2><span class="section-num">5</span> Third-Party Advertising</h2>
-        <p>
-          Orbit Rush is supported by third-party advertising served through <strong>Google Mobile Ads (AdMob)</strong>, including optional Rewarded Interstitial ads (to earn an extra life) and Periodic Rewarded ads (shown periodically between matches).
-        </p>
-        <p>
-          In-game ad rewards are granted only when the ad SDK confirms the ad was completed and depend on internet connectivity and regional ad inventory. We are not responsible if an ad fails to load, times out, or is unavailable, nor are we responsible for the content, products, or websites advertised by third parties.
-        </p>
-      </article>
-
-      <article class="policy-card scifi-card" id="local-saves">
-        <div class="gloss-highlight" aria-hidden="true"></div>
-        <h2><span class="section-num">6</span> Local Save Data &amp; User Responsibility</h2>
-        <p>
-          Your game progress, settings, and statistics are stored locally on your device rather than in a cloud account. If you use <strong>Settings &rarr; Reset Game Data</strong>, clear app storage, change devices, or uninstall Orbit Rush, your local progress and local leaderboard credentials will be permanently lost. We cannot recover deleted local save files.
-        </p>
-      </article>
-
-      <article class="policy-card scifi-card" id="ip">
-        <div class="gloss-highlight" aria-hidden="true"></div>
-        <h2><span class="section-num">7</span> Intellectual Property</h2>
-        <p>
-          All rights, title, and interest in and to Orbit Rush—including its software code, game engine, visual assets, spacecraft designs, planets, icons, synthesized audio, user interface, and the "Orbit Rush" name—are owned by the developer or its licensors and are protected by applicable copyright, trademark, and intellectual property laws.
-        </p>
-      </article>
-
-      <article class="policy-card scifi-card" id="disclaimers">
-        <div class="gloss-highlight" aria-hidden="true"></div>
-        <h2><span class="section-num">8</span> Disclaimers &amp; Limitation of Liability</h2>
-        <p>
-          Orbit Rush is provided on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis without warranties of any kind, whether express or implied, including implied warranties of merchantability, fitness for a particular purpose, or non-infringement, to the fullest extent permitted by law.
-        </p>
-        <p>
-          To the maximum extent permitted by applicable law, the developer shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of data, scores, virtual items, or device availability arising out of or related to your use of or inability to use Orbit Rush. Nothing in these Terms limits any consumer rights or liabilities that cannot lawfully be excluded under applicable local law.
-        </p>
-      </article>
-
-      <article class="policy-card scifi-card" id="termination">
-        <div class="gloss-highlight" aria-hidden="true"></div>
-        <h2><span class="section-num">9</span> Suspension, Termination &amp; Changes to Terms</h2>
-        <p>
-          You may stop using Orbit Rush at any time by uninstalling the app. We may suspend or revoke your access to the online Global Leaderboard (including removing a Pilot Callsign or ranked entries) if you violate these Terms.
-        </p>
-        <p>
-          We may update these Terms of Service from time to time. Changes take effect when posted on this page with an updated effective date. Continuing to play Orbit Rush after updated Terms are posted constitutes acceptance of the revised Terms.
-        </p>
-      </article>
-
-      <article class="policy-card scifi-card" id="contact">
-        <div class="gloss-highlight" aria-hidden="true"></div>
-        <h2><span class="section-num">10</span> Contact Us</h2>
-        <p>
-          If you have questions about these Terms of Service, wish to report leaderboard abuse, or need assistance with Orbit Rush, please contact us:
-        </p>
-        <div class="contact-box">
-          <p><strong>Game:</strong> Orbit Rush (<code>com.orbitrush.battleship</code> / <code>com.orbitrush.arcade</code>)</p>
-          <p><strong>Developer / Support Email:</strong> <a href="mailto:support@orbitrushgame.com">support@orbitrushgame.com</a> <em>(replace with your active support email before store submission)</em></p>
+        <div class="orbit-stage-wrap">
+          <div class="orbit-stage" id="orbit-stage" role="button" tabindex="0" aria-label="Auto-playing Orbit Rush demo stage. Click to switch orbit track manually.">
+            <div class="stage-hud" aria-hidden="true">
+              <span class="hud-pill"><span class="hud-dot" id="hud-mode-dot"></span><span id="hud-mode-label">AUTO-BOT</span></span>
+              <span class="hud-pill">SCORE <strong id="hud-score">0</strong></span>
+            </div>
+            <canvas class="bot-canvas" id="bot-game-canvas" width="360" height="360"></canvas>
+            <div class="stage-bottom-pill" id="hud-orbit-label">OUTER ORBIT &bull; CLICK TO SWITCH</div>
+          </div>
+          <p class="best-line">LIVE BOT AUTO-PLAY &bull; <span>CLICK ANY SHIP, PLANET OR SCENE BELOW</span></p>
         </div>
-      </article>
+      </section>
+
+      <section class="stats-grid" aria-label="Game highlights">
+        <div class="stat-card scifi-panel-translucent">
+          <div class="gloss-highlight" aria-hidden="true"></div>
+          <div class="stat-value">6</div>
+          <div class="stat-label">Game Modes</div>
+          <div class="stat-sub">Classic, Levels, Time Attack, Daily, Practice &amp; Ranked</div>
+        </div>
+        <div class="stat-card scifi-panel-translucent">
+          <div class="gloss-highlight" aria-hidden="true"></div>
+          <div class="stat-value">50</div>
+          <div class="stat-label">Sector Stages</div>
+          <div class="stat-sub">5 galactic sectors with 3-star mastery ratings</div>
+        </div>
+        <div class="stat-card scifi-panel-translucent">
+          <div class="gloss-highlight" aria-hidden="true"></div>
+          <div class="stat-value">10</div>
+          <div class="stat-label">Starships</div>
+          <div class="stat-sub">Distinct sprites, trails &amp; 5 upgrade tracks</div>
+        </div>
+        <div class="stat-card scifi-panel-translucent">
+          <div class="gloss-highlight" aria-hidden="true"></div>
+          <div class="stat-value">20 + 5</div>
+          <div class="stat-label">Planets &amp; Scenes</div>
+          <div class="stat-sub">Unlockable planet cores &amp; deep-space rifts</div>
+        </div>
+      </section>
+
+      <!-- Real Ship Sprites Showcase -->
+      <section class="section" id="fleet">
+        <div class="section-header">
+          <span class="section-kicker">Spaceship Garage</span>
+          <h2>Command 10 Starships</h2>
+          <p>Every spacecraft features custom in-game artwork, unique passive abilities, trail styles, and 5 upgradeable ship systems.</p>
+        </div>
+
+        <div class="ships-grid">
+          <article class="sprite-card scifi-panel-translucent is-active" data-ship="assets/ships/nova.png" tabindex="0">
+            <div class="gloss-highlight" aria-hidden="true"></div>
+            <div class="sprite-stage"><img src="assets/ships/nova.png" alt="Scarlet Lance spacecraft" loading="lazy"></div>
+            <h3>Scarlet Lance</h3>
+            <p>Needle-nose white-and-red starfighter.</p>
+            <span class="badge-pill badge-green">Starter Ship</span>
+          </article>
+
+          <article class="sprite-card scifi-panel-translucent" data-ship="assets/ships/viper.png" tabindex="0">
+            <div class="gloss-highlight" aria-hidden="true"></div>
+            <div class="sprite-stage"><img src="assets/ships/viper.png" alt="Crimson Viper spacecraft" loading="lazy"></div>
+            <h3>Crimson Viper</h3>
+            <p>Swept-wing crimson hunter built for asteroid belts.</p>
+            <span class="badge-pill badge-gold">500 Coins</span>
+          </article>
+
+          <article class="sprite-card scifi-panel-translucent" data-ship="assets/ships/aurora.png" tabindex="0">
+            <div class="gloss-highlight" aria-hidden="true"></div>
+            <div class="sprite-stage"><img src="assets/ships/aurora.png" alt="Volt Razor spacecraft" loading="lazy"></div>
+            <h3>Volt Razor</h3>
+            <p>Neon-lime delta racer slicing past hazards.</p>
+            <span class="badge-pill badge-gold">1,200 Coins</span>
+          </article>
+
+          <article class="sprite-card scifi-panel-translucent" data-ship="assets/ships/dart.png" tabindex="0">
+            <div class="gloss-highlight" aria-hidden="true"></div>
+            <div class="sprite-stage"><img src="assets/ships/dart.png" alt="Cobalt Dart spacecraft" loading="lazy"></div>
+            <h3>Cobalt Dart</h3>
+            <p>Agile white-and-cobalt orbital interceptor.</p>
+            <span class="badge-pill badge-gold">2,500 Coins</span>
+          </article>
+
+          <article class="sprite-card scifi-panel-translucent" data-ship="assets/ships/solar.png" tabindex="0">
+            <div class="gloss-highlight" aria-hidden="true"></div>
+            <div class="sprite-stage"><img src="assets/ships/solar.png" alt="Solaris Gold spacecraft" loading="lazy"></div>
+            <h3>Solaris Gold</h3>
+            <p>Gilded twin-turbine craft with blazing wake.</p>
+            <span class="badge-pill badge-gold">4,500 Coins</span>
+          </article>
+
+          <article class="sprite-card scifi-panel-translucent" data-ship="assets/ships/phantom.png" tabindex="0">
+            <div class="gloss-highlight" aria-hidden="true"></div>
+            <div class="sprite-stage"><img src="assets/ships/phantom.png" alt="Plasma Phantom spacecraft" loading="lazy"></div>
+            <h3>Plasma Phantom</h3>
+            <p>Amethyst twin-nacelle stealth cruiser.</p>
+            <span class="badge-pill badge-purple">Global #1 Rank</span>
+          </article>
+
+          <article class="sprite-card scifi-panel-translucent" data-ship="assets/ships/prism.png" tabindex="0">
+            <div class="gloss-highlight" aria-hidden="true"></div>
+            <div class="sprite-stage"><img src="assets/ships/prism.png" alt="Cryo Prism spacecraft" loading="lazy"></div>
+            <h3>Cryo Prism</h3>
+            <p>Ice-cyan starfighter with twin orb thrusters.</p>
+            <span class="badge-pill badge-purple">60 Diamonds</span>
+          </article>
+
+          <article class="sprite-card scifi-panel-translucent" data-ship="assets/ships/comet.png" tabindex="0">
+            <div class="gloss-highlight" aria-hidden="true"></div>
+            <div class="sprite-stage"><img src="assets/ships/comet.png" alt="Solar Titan spacecraft" loading="lazy"></div>
+            <h3>Solar Titan</h3>
+            <p>Armored white-and-orange heavy booster rig.</p>
+            <span class="badge-pill badge-gold">8,000 Coins</span>
+          </article>
+
+          <article class="sprite-card scifi-panel-translucent" data-ship="assets/ships/valkyrie.png" tabindex="0">
+            <div class="gloss-highlight" aria-hidden="true"></div>
+            <div class="sprite-stage"><img src="assets/ships/valkyrie.png" alt="Jade Valkyrie spacecraft" loading="lazy"></div>
+            <h3>Jade Valkyrie</h3>
+            <p>Crescent-wing emerald guardian of the outer ring.</p>
+            <span class="badge-pill">Clear 10 Levels</span>
+          </article>
+
+          <article class="sprite-card scifi-panel-translucent" data-ship="assets/ships/zenith.png" tabindex="0">
+            <div class="gloss-highlight" aria-hidden="true"></div>
+            <div class="sprite-stage"><img src="assets/ships/zenith.png" alt="Zenith Apex spacecraft" loading="lazy"></div>
+            <h3>Zenith Apex</h3>
+            <p>Obsidian-violet legend of the deep space circuit.</p>
+            <span class="badge-pill badge-purple">1,500 Diamonds</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- Real Obstacles, Rewards & Power-Ups -->
+      <section class="section" id="arsenal">
+        <div class="section-header">
+          <span class="section-kicker">In-Flight Encounters</span>
+          <h2>Obstacles, Rewards &amp; Power-Ups</h2>
+          <p>Dodge fast-moving orbital threats while sweeping up loot and tactical boosts along both tracks.</p>
+        </div>
+
+        <div class="showcase-split">
+          <div class="showcase-panel scifi-panel-translucent">
+            <div class="gloss-highlight" aria-hidden="true"></div>
+            <h3>Space Hazards</h3>
+            <div class="item-list">
+              <div class="item-row">
+                <div class="item-thumb"><img src="assets/obstacles/asteroid.png" alt="Asteroid obstacle" loading="lazy"></div>
+                <div class="item-meta">
+                  <h4>Asteroids</h4>
+                  <p>Drifting rocky debris across inner and outer orbital lanes.</p>
+                </div>
+              </div>
+              <div class="item-row">
+                <div class="item-thumb"><img src="assets/obstacles/meteor.png" alt="Meteor obstacle" loading="lazy"></div>
+                <div class="item-meta">
+                  <h4>Blazing Meteors</h4>
+                  <p>High-velocity fireballs demanding rapid lane switches.</p>
+                </div>
+              </div>
+              <div class="item-row">
+                <div class="item-thumb"><img src="assets/obstacles/mine.png" alt="Space Mine obstacle" loading="lazy"></div>
+                <div class="item-meta">
+                  <h4>Space Mines</h4>
+                  <p>Pulsing spiked orbital mines guarding tight corridors.</p>
+                </div>
+              </div>
+              <div class="item-row">
+                <div class="item-thumb"><img src="assets/obstacles/rotator.png" alt="Rotator obstacle" loading="lazy"></div>
+                <div class="item-meta">
+                  <h4>Spinning Rotators</h4>
+                  <p>Armored star-blade hazards rotating along your flight path.</p>
+                </div>
+              </div>
+              <div class="item-row">
+                <div class="item-thumb"><img src="assets/obstacles/mover.png" alt="Track-Hopping Mover obstacle" loading="lazy"></div>
+                <div class="item-meta">
+                  <h4>Track-Hopping Movers &amp; Lasers</h4>
+                  <p>Dynamic drones that shift tracks alongside telegraphed laser barriers.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="showcase-panel scifi-panel-translucent">
+            <div class="gloss-highlight" aria-hidden="true"></div>
+            <h3>Rewards &amp; Power-Ups</h3>
+            <div class="item-list">
+              <div class="item-row">
+                <div class="item-thumb"><img src="assets/rewards/coin.png" alt="Gold Coin reward" loading="lazy"></div>
+                <div class="item-meta">
+                  <h4>Gold Coins &amp; Gold Stars</h4>
+                  <p>Unlock new ships, upgrade systems, and clear sector star thresholds.</p>
+                </div>
+              </div>
+              <div class="item-row">
+                <div class="item-thumb"><img src="assets/rewards/crystal.png" alt="Blue Crystal collectible" loading="lazy"></div>
+                <div class="item-meta">
+                  <h4>Blue Crystals &amp; Purple Diamonds</h4>
+                  <p>Every 10 Blue Crystals forge into a rare Purple Diamond for elite gear.</p>
+                </div>
+              </div>
+              <div class="item-row">
+                <div class="item-thumb"><img src="assets/powerups/shield.png" alt="Shield power-up" loading="lazy"></div>
+                <div class="item-meta">
+                  <h4>Energy Shield</h4>
+                  <p>Absorbs a direct hazard collision and grants brief recovery grace.</p>
+                </div>
+              </div>
+              <div class="item-row">
+                <div class="item-thumb"><img src="assets/powerups/slowmo.png" alt="Slow Motion power-up" loading="lazy"></div>
+                <div class="item-meta">
+                  <h4>Slow Motion</h4>
+                  <p>Slows obstacle velocity to thread dense late-game gauntlets.</p>
+                </div>
+              </div>
+              <div class="item-row">
+                <div class="item-thumb"><img src="assets/powerups/magnet.png" alt="Magnet power-up" loading="lazy"></div>
+                <div class="item-meta">
+                  <h4>Magnet &amp; 2X Coins</h4>
+                  <p>Pulls nearby loot across tracks while doubling coin payouts.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Real Planets & Space Scenes Showcase -->
+      <section class="section" id="worlds">
+        <div class="section-header">
+          <span class="section-kicker">Planets &amp; Deep-Space Scenes</span>
+          <h2>Customize Every Orbit</h2>
+          <p>Unlock 20 planetary cores and 5 deep-space backdrops in the Garage. Tap any planet or scene below to preview it live in the orbital stage above.</p>
+        </div>
+
+        <div class="planets-strip">
+          <button type="button" class="planet-card scifi-panel-translucent" data-planet="assets/planets/terra-earth.png" data-label="Terra Earth" style="cursor:pointer;color:inherit;font:inherit;">
+            <div class="gloss-highlight" aria-hidden="true"></div>
+            <img src="assets/planets/terra-earth.png" alt="Terra Earth planet" loading="lazy">
+            <span>Terra Earth</span>
+          </button>
+          <button type="button" class="planet-card scifi-panel-translucent" data-planet="assets/planets/magma-core.png" data-label="Magma Core" style="cursor:pointer;color:inherit;font:inherit;">
+            <div class="gloss-highlight" aria-hidden="true"></div>
+            <img src="assets/planets/magma-core.png" alt="Magma Core planet" loading="lazy">
+            <span>Magma Core</span>
+          </button>
+          <button type="button" class="planet-card scifi-panel-translucent" data-planet="assets/planets/nebula-prime.png" data-label="Nebula Prime" style="cursor:pointer;color:inherit;font:inherit;">
+            <div class="gloss-highlight" aria-hidden="true"></div>
+            <img src="assets/planets/nebula-prime.png" alt="Nebula Prime planet" loading="lazy">
+            <span>Nebula Prime</span>
+          </button>
+          <button type="button" class="planet-card scifi-panel-translucent" data-planet="assets/planets/cryo-sphere.png" data-label="Cryo Sphere" style="cursor:pointer;color:inherit;font:inherit;">
+            <div class="gloss-highlight" aria-hidden="true"></div>
+            <img src="assets/planets/cryo-sphere.png" alt="Cryo Sphere planet" loading="lazy">
+            <span>Cryo Sphere</span>
+          </button>
+          <button type="button" class="planet-card scifi-panel-translucent" data-planet="assets/planets/amethyst-geode.png" data-label="Amethyst Geode" style="cursor:pointer;color:inherit;font:inherit;">
+            <div class="gloss-highlight" aria-hidden="true"></div>
+            <img src="assets/planets/amethyst-geode.png" alt="Amethyst Geode planet" loading="lazy">
+            <span>Amethyst Geode</span>
+          </button>
+          <button type="button" class="planet-card scifi-panel-translucent" data-planet="assets/planets/solar-titan.png" data-label="Solar Titan" style="cursor:pointer;color:inherit;font:inherit;">
+            <div class="gloss-highlight" aria-hidden="true"></div>
+            <img src="assets/planets/solar-titan.png" alt="Solar Titan planet" loading="lazy">
+            <span>Solar Titan</span>
+          </button>
+          <button type="button" class="planet-card scifi-panel-translucent" data-planet="assets/planets/arc-surge.png" data-label="Arc Surge" style="cursor:pointer;color:inherit;font:inherit;">
+            <div class="gloss-highlight" aria-hidden="true"></div>
+            <img src="assets/planets/arc-surge.png" alt="Arc Surge planet" loading="lazy">
+            <span>Arc Surge</span>
+          </button>
+          <button type="button" class="planet-card scifi-panel-translucent" data-planet="assets/planets/blue-ringed.png" data-label="Blue Ringed" style="cursor:pointer;color:inherit;font:inherit;">
+            <div class="gloss-highlight" aria-hidden="true"></div>
+            <img src="assets/planets/blue-ringed.png" alt="Blue Ringed planet" loading="lazy">
+            <span>Blue Ringed</span>
+          </button>
+        </div>
+
+        <div class="scenes-grid">
+          <button type="button" class="scene-card is-active" data-scene="assets/scenes/electric-rift.png">
+            <img src="assets/scenes/electric-rift.png" alt="Electric Rift space scene" loading="lazy">
+            <div class="scene-caption">
+              <strong>Electric Rift</strong>
+              <span>Preview</span>
+            </div>
+          </button>
+          <button type="button" class="scene-card" data-scene="assets/scenes/deep-space.png">
+            <img src="assets/scenes/deep-space.png" alt="Deep Space nebula scene" loading="lazy">
+            <div class="scene-caption">
+              <strong>Deep Space</strong>
+              <span>Preview</span>
+            </div>
+          </button>
+          <button type="button" class="scene-card" data-scene="assets/scenes/crimson-rim.png">
+            <img src="assets/scenes/crimson-rim.png" alt="Crimson Rim space scene" loading="lazy">
+            <div class="scene-caption">
+              <strong>Crimson Rim</strong>
+              <span>Preview</span>
+            </div>
+          </button>
+          <button type="button" class="scene-card" data-scene="assets/scenes/indigo-vortex.png">
+            <img src="assets/scenes/indigo-vortex.png" alt="Indigo Vortex space scene" loading="lazy">
+            <div class="scene-caption">
+              <strong>Indigo Vortex</strong>
+              <span>Preview</span>
+            </div>
+          </button>
+          <button type="button" class="scene-card" data-scene="assets/scenes/emerald-halo.png">
+            <img src="assets/scenes/emerald-halo.png" alt="Emerald Halo space scene" loading="lazy">
+            <div class="scene-caption">
+              <strong>Emerald Halo</strong>
+              <span>Preview</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <section class="section" id="modes">
+        <div class="section-header">
+          <span class="section-kicker">Mission Briefing</span>
+          <h2>Six Game Modes</h2>
+          <p>Launch into Classic Endless, conquer 50 structured sectors, or compete for #1 on the Global Top 100.</p>
+        </div>
+
+        <div class="card-grid">
+          <article class="feature-card scifi-panel-translucent">
+            <div class="gloss-highlight" aria-hidden="true"></div>
+            <span class="badge-pill">Endless</span>
+            <h3>Classic Orbit</h3>
+            <p>Survive endlessly as orbital speed climbs and hazard waves intensify. Beat your personal record and stack coins.</p>
+          </article>
+
+          <article class="feature-card scifi-panel-translucent">
+            <div class="gloss-highlight" aria-hidden="true"></div>
+            <span class="badge-pill badge-gold">Campaign</span>
+            <h3>Level Challenge</h3>
+            <p>Conquer 50 stages across Orbital Cadets, Asteroid Belt, Plasma Storm, Quantum Rift, and Singularity Core.</p>
+          </article>
+
+          <article class="feature-card scifi-panel-translucent">
+            <div class="gloss-highlight" aria-hidden="true"></div>
+            <span class="badge-pill badge-purple">60s Sprint</span>
+            <h3>Time Attack</h3>
+            <p>High-velocity 60-second blitz with all six hazard types and a 1.5x coin multiplier.</p>
+          </article>
+
+          <article class="feature-card scifi-panel-translucent">
+            <div class="gloss-highlight" aria-hidden="true"></div>
+            <span class="badge-pill badge-green">Daily Seed</span>
+            <h3>Daily Challenge</h3>
+            <p>Every day generates a fresh orbital modifier run from the calendar date with bonus coin payouts.</p>
+          </article>
+
+          <article class="feature-card scifi-panel-translucent">
+            <div class="gloss-highlight" aria-hidden="true"></div>
+            <span class="badge-pill">Training</span>
+            <h3>Practice Orbit</h3>
+            <p>Master lane-switching timing at 0.72x speed against starter hazards with zero pressure.</p>
+          </article>
+
+          <article class="feature-card scifi-panel-translucent">
+            <div class="gloss-highlight" aria-hidden="true"></div>
+            <span class="badge-pill badge-gold">Online Top 100</span>
+            <h3>Ranked Leaderboard</h3>
+            <p>Register a unique Pilot Callsign, compete globally, and unlock the exclusive <em>Plasma Phantom</em> ship at #1.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="cta-banner scifi-panel" aria-labelledby="cta-title">
+        <span class="tech-top" aria-hidden="true"></span>
+        <span class="tech-bottom" aria-hidden="true"></span>
+        <span class="tech-left" aria-hidden="true"></span>
+        <span class="tech-right" aria-hidden="true"></span>
+
+        <h2 id="cta-title">LAUNCH MISSION</h2>
+        <p>Download Orbit Rush on iOS or Android and take command of the twin orbital rings.</p>
+
+        <div class="download-group">
+          <a class="arcade-btn btn-gold" href="https://apps.apple.com/app/id0000000000" target="_blank" rel="noopener noreferrer">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1.01 2.96 1.07.08 2.16-.54 2.83-1.34z"/>
+            </svg>
+            <span class="btn-text-col">
+              <span class="btn-title">App Store</span>
+              <span class="btn-subtitle">Download for iOS</span>
+            </span>
+          </a>
+
+          <a class="arcade-btn btn-primary" href="https://play.google.com/store/apps/details?id=com.orbitrush.battleship" target="_blank" rel="noopener noreferrer">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3.61 1.814L13.793 12 3.61 22.186a1.48 1.48 0 0 1-.41-1.03V2.844c0-.39.15-.76.41-1.03zm1.42-.94l11.29 6.39-2.82 2.82-8.47-9.21zm11.29 15.86l-11.29 6.39 8.47-9.21 2.82 2.82zm4.39-6.01c.76.43.76 1.53 0 1.96l-2.61 1.48-3.09-3.09 3.09-3.09 2.61 1.74z"/>
+            </svg>
+            <span class="btn-text-col">
+              <span class="btn-title">Google Play</span>
+              <span class="btn-subtitle">Download for Android</span>
+            </span>
+          </a>
+        </div>
+
+        <p class="store-note">
+          Android: <code>com.orbitrush.battleship</code> &bull; iOS: <code>com.orbitrush.arcade</code>
+        </p>
+      </section>
     </main>
 
     <footer class="footer">
@@ -908,9 +1544,790 @@
       </div>
     </footer>
   </div>
+
+  <script>
+    (function () {
+      var bgLayer = document.getElementById('bg-scene-layer');
+      var heroBg = document.getElementById('hero-bg-art');
+      var orbitStage = document.getElementById('orbit-stage');
+      var canvas = document.getElementById('bot-game-canvas');
+      var hudScoreEl = document.getElementById('hud-score');
+      var hudOrbitLabel = document.getElementById('hud-orbit-label');
+
+      var STAGE_SIZE = 360;
+      var CX = 180;
+      var CY = 180;
+      var INNER_R = 88;
+      var OUTER_R = 138;
+      var TAU = Math.PI * 2;
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      var ctx = canvas ? canvas.getContext('2d') : null;
+      if (canvas && ctx) {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = STAGE_SIZE * dpr;
+        canvas.height = STAGE_SIZE * dpr;
+        ctx.scale(dpr, dpr);
+      }
+
+      var imageCache = {};
+      function loadSprite(src) {
+        if (imageCache[src]) return imageCache[src];
+        var img = new Image();
+        img.src = src;
+        imageCache[src] = img;
+        return img;
+      }
+
+      var OBSTACLE_TYPES = [
+        { type: 'asteroid', src: 'assets/obstacles/asteroid.png', obsSize: 13, dim: 35, spin: 0.7, angVel: 0 },
+        { type: 'meteor', src: 'assets/obstacles/meteor.png', obsSize: 11, dim: 29.7, spin: 0, angVel: -0.42 },
+        { type: 'mine', src: 'assets/obstacles/mine.png', obsSize: 12, dim: 32.4, spin: 1.4, angVel: 0 },
+        { type: 'rotator', src: 'assets/obstacles/rotator.png', obsSize: 11, dim: 29.7, spin: 3.2, angVel: 0 },
+        { type: 'mover', src: 'assets/obstacles/mover.png', obsSize: 12, dim: 32.4, spin: 0.5, angVel: 0 },
+        { type: 'laser', src: null, obsSize: 10, dim: 27, spin: 0, angVel: 0 }
+      ];
+
+      var ARC_COLLECTIBLES = [
+        { type: 'coin', src: 'assets/rewards/coin.png', size: 20, points: 10, label: '+10', color: '#FFC247' },
+        { type: 'star', src: 'assets/rewards/star.png', size: 22, points: 20, label: '+20', color: '#FFC247' },
+        { type: 'crystal', src: 'assets/rewards/crystal.png', size: 22, points: 45, label: '+45', color: '#42E8FF' }
+      ];
+
+      var POWERUP_TYPES = [
+        { type: 'diamond', src: 'assets/rewards/diamond.png', size: 24, points: 90, label: '+90', color: '#C7A4FF', kind: 'score' },
+        { type: 'shield', src: 'assets/powerups/shield.png', size: 25, points: 30, label: 'SHIELD!', color: '#42E8FF', kind: 'shield' },
+        { type: 'slowmo', src: 'assets/powerups/slowmo.png', size: 25, points: 30, label: 'SLOW-MO!', color: '#68E68C', kind: 'slowmo' },
+        { type: 'magnet', src: 'assets/powerups/magnet.png', size: 25, points: 30, label: 'MAGNET!', color: '#9B5CFF', kind: 'magnet' },
+        { type: 'doubleCoins', src: 'assets/powerups/double-coins.png', size: 25, points: 40, label: '2X COINS!', color: '#FFC247', kind: 'double' }
+      ];
+
+      // Preload sprites
+      OBSTACLE_TYPES.forEach(function (o) { if (o.src) loadSprite(o.src); });
+      ARC_COLLECTIBLES.forEach(function (c) { loadSprite(c.src); });
+      POWERUP_TYPES.forEach(function (p) { loadSprite(p.src); });
+
+      var activePlanetSrc = 'assets/planets/nebula-prime.png';
+      var activeShipSrc = 'assets/ships/nova.png';
+      loadSprite(activePlanetSrc);
+      loadSprite(activeShipSrc);
+
+      function normAngle(a) {
+        var r = a % TAU;
+        return r < 0 ? r + TAU : r;
+      }
+
+      // Shortest signed diff from `a` to `b` in [-PI, PI] (matches math.ts)
+      function shortestAngleDiff(a, b) {
+        var diff = normAngle(b - a);
+        if (diff > Math.PI) diff -= TAU;
+        return diff;
+      }
+
+      function angularDistance(a, b) {
+        return Math.abs(shortestAngleDiff(a, b));
+      }
+
+      function forwardDist(from, to) {
+        return normAngle(to - from);
+      }
+
+      var player = {
+        angle: -Math.PI / 2,
+        targetTrack: 1,
+        radius: OUTER_R,
+        angularSpeed: 1.08, // Calm, readable real-game showcase pace
+        switchCooldown: 0,
+        manualOverrideTimer: 0,
+        shieldTimer: 0,
+        slowmoTimer: 0,
+        magnetTimer: 0,
+        doubleTimer: 0,
+        score: 0,
+        scoreAccum: 0,
+        trail: []
+      };
+
+      var planetRot = 0;
+      var elapsed = 0;
+      var spawnTimer = 0.45;
+      var arcTimer = 0.7;
+      var powerUpTimer = 3.2;
+      var lastTrackSpawn = 0;
+      var obstacles = [];
+      var rewards = [];
+      var particles = [];
+      var popups = [];
+
+      // Exact SpawnSystem.ts isSpawnSafe: never block both tracks near the same angle
+      function isSpawnSafe(candAngle, candTrack) {
+        var otherTrack = candTrack === 0 ? 1 : 0;
+        for (var i = 0; i < obstacles.length; i++) {
+          var o = obstacles[i];
+          var angDist = angularDistance(candAngle, o.angle);
+          if (o.track === candTrack && angDist < 0.62) return false;
+          var reqGap = o.spec.type === 'laser' ? 0.78 + 0.42 * 0.45 : 0.78;
+          if (o.track === otherTrack && angDist < reqGap) return false;
+        }
+        return true;
+      }
+
+      function spawnObstacleFromEngine(minAhead, maxAhead, preferredTrack, forcedSpec) {
+        var track = typeof preferredTrack === 'number' ? preferredTrack : (Math.random() < 0.5 ? 0 : 1);
+        var ahead = minAhead + Math.random() * (maxAhead - minAhead);
+        var angle = normAngle(player.angle + ahead);
+        if (!isSpawnSafe(angle, track)) return false;
+
+        var spec = forcedSpec || OBSTACLE_TYPES[Math.floor(Math.random() * OBSTACLE_TYPES.length)];
+        obstacles.push({
+          track: track,
+          angle: angle,
+          radius: track === 0 ? INNER_R : OUTER_R,
+          spec: spec,
+          spinAngle: Math.random() * TAU,
+          phase: Math.random() * TAU,
+          arcSpan: spec.type === 'laser' ? 0.42 : 0,
+          laserActive: spec.type !== 'laser',
+          warningPulse: 0
+        });
+        return true;
+      }
+
+      function isNearObstacle(angle, track, gap) {
+        for (var i = 0; i < obstacles.length; i++) {
+          var o = obstacles[i];
+          if (o.track !== track && o.spec.type !== 'mover') continue;
+          var req = o.spec.type === 'laser' ? gap + 0.22 : gap;
+          if (angularDistance(o.angle, angle) < req) return true;
+        }
+        return false;
+      }
+
+      function isNearReward(angle, track, gap) {
+        for (var i = 0; i < rewards.length; i++) {
+          if (rewards[i].track === track && angularDistance(rewards[i].angle, angle) < gap) return true;
+        }
+        return false;
+      }
+
+      // Real SpawnSystem.ts collectible arc spawner (2-3 items spaced 0.2 rad apart)
+      function spawnCollectibleArc() {
+        var track = Math.random() < 0.5 ? 0 : 1;
+        var startAngle = normAngle(player.angle + 1.85 + 0.35 + Math.random() * 0.9);
+        var roll = Math.random();
+        var spec = roll >= 0.82 ? ARC_COLLECTIBLES[2] : (roll >= 0.48 ? ARC_COLLECTIBLES[1] : ARC_COLLECTIBLES[0]);
+        var count = spec.type === 'coin' ? 3 : 2;
+
+        for (var n = 0; n < count; n++) {
+          var ang = normAngle(startAngle + n * 0.2);
+          if (isNearObstacle(ang, track, 0.46) || isNearReward(ang, track, 0.18)) continue;
+          rewards.push({
+            track: track,
+            angle: ang,
+            radius: track === 0 ? INNER_R : OUTER_R,
+            spec: spec,
+            phase: Math.random() * TAU
+          });
+        }
+      }
+
+      function spawnPowerUpItem() {
+        var track = Math.random() < 0.5 ? 0 : 1;
+        var angle = normAngle(player.angle + 2.0 + Math.random() * 1.1);
+        if (isNearObstacle(angle, track, 0.5) || isNearReward(angle, track, 0.35)) return false;
+        var spec = POWERUP_TYPES[Math.floor(Math.random() * POWERUP_TYPES.length)];
+        rewards.push({
+          track: track,
+          angle: angle,
+          radius: track === 0 ? INNER_R : OUTER_R,
+          spec: spec,
+          phase: Math.random() * TAU
+        });
+        return true;
+      }
+
+      // Initial realistic ahead spawns (include a Meteor immediately so its tail & movement are visible)
+      spawnObstacleFromEngine(1.55, 1.85, 1, OBSTACLE_TYPES[1]);
+      spawnObstacleFromEngine(2.45, 2.85, 0);
+      spawnCollectibleArc();
+
+      function spawnBurst(x, y, color, count) {
+        var total = count || 9;
+        for (var i = 0; i < total; i++) {
+          var a = (TAU / total) * i + Math.random() * 0.4;
+          var spd = 34 + Math.random() * 58;
+          particles.push({
+            x: x,
+            y: y,
+            vx: Math.cos(a) * spd,
+            vy: Math.sin(a) * spd,
+            life: 0.45,
+            maxLife: 0.45,
+            size: 2 + Math.random() * 2.2,
+            color: color
+          });
+        }
+      }
+
+      // Exact GameEngine.ts emitMeteorEmber
+      function emitMeteorEmber(o) {
+        var tailAngle = o.spec.angVel <= 0 ? o.angle + Math.PI / 2 : o.angle - Math.PI / 2;
+        var spawnDist = o.spec.obsSize * 0.72;
+        var spread = (Math.random() - 0.5) * 0.55;
+        var emberAngle = tailAngle + spread;
+        var spd = 28 + Math.random() * 34;
+        var roll = Math.random();
+
+        particles.push({
+          x: CX + Math.cos(o.angle) * o.radius + Math.cos(tailAngle) * spawnDist,
+          y: CY + Math.sin(o.angle) * o.radius + Math.sin(tailAngle) * spawnDist,
+          vx: Math.cos(emberAngle) * spd,
+          vy: Math.sin(emberAngle) * spd,
+          life: 0.22 + Math.random() * 0.16,
+          maxLife: 0.34,
+          size: 1.8 + Math.random() * 1.6,
+          color: roll < 0.35 ? '#FFC247' : (roll < 0.7 ? '#FF7B29' : '#FF5364')
+        });
+      }
+
+      function switchTrack(nextTrack) {
+        if (player.targetTrack === nextTrack) return;
+        player.targetTrack = nextTrack;
+        if (hudOrbitLabel) {
+          hudOrbitLabel.innerHTML = (nextTrack === 1 ? 'OUTER ORBIT' : 'INNER ORBIT') + ' &bull; CLICK TO SWITCH';
+        }
+      }
+
+      function isTrackThreatened(track, lookMin, lookMax) {
+        var trackR = track === 0 ? INNER_R : OUTER_R;
+        for (var i = 0; i < obstacles.length; i++) {
+          var o = obstacles[i];
+          var d = forwardDist(player.angle, o.angle);
+          var effectiveMax = o.spec.type === 'meteor' ? lookMax + 0.25 : (o.spec.type === 'laser' ? lookMax + 0.22 : lookMax);
+          var inWindow = (d > lookMin && d < effectiveMax) || (lookMin < 0 && d > TAU + lookMin);
+          if (!inWindow) continue;
+          if (o.spec.type === 'mover') {
+            if (Math.abs(o.radius - trackR) < 28) return true;
+          } else if (o.track === track) {
+            return true;
+          }
+        }
+        return false;
+      }
+
+      function runBotBrain() {
+        if (player.switchCooldown > 0 || player.manualOverrideTimer > 0) return;
+
+        var currTrack = player.targetTrack;
+        var otherTrack = 1 - currTrack;
+        var dangerCurr = isTrackThreatened(currTrack, 0.04, 0.68);
+        var dangerOther = isTrackThreatened(otherTrack, -0.32, 0.78);
+
+        if (dangerCurr && !dangerOther) {
+          switchTrack(otherTrack);
+          player.switchCooldown = 0.22;
+          return;
+        }
+
+        // When current track is completely clear, steer into collectible arcs / power-ups on opposite track
+        if (!isTrackThreatened(currTrack, 0.04, 0.85) && !dangerOther) {
+          for (var k = 0; k < rewards.length; k++) {
+            var rw = rewards[k];
+            if (rw.track === otherTrack) {
+              var drw = forwardDist(player.angle, rw.angle);
+              if (drw > 0.16 && drw < 0.58) {
+                switchTrack(otherTrack);
+                player.switchCooldown = 0.35;
+                break;
+              }
+            }
+          }
+        }
+      }
+
+      function update(dt) {
+        elapsed += dt;
+        planetRot += dt * 0.1;
+        if (player.switchCooldown > 0) player.switchCooldown -= dt;
+        if (player.manualOverrideTimer > 0) player.manualOverrideTimer -= dt;
+        if (player.shieldTimer > 0) player.shieldTimer = Math.max(0, player.shieldTimer - dt);
+        if (player.slowmoTimer > 0) player.slowmoTimer = Math.max(0, player.slowmoTimer - dt);
+        if (player.magnetTimer > 0) player.magnetTimer = Math.max(0, player.magnetTimer - dt);
+        if (player.doubleTimer > 0) player.doubleTimer = Math.max(0, player.doubleTimer - dt);
+
+        var obsScale = player.slowmoTimer > 0 ? 0.52 : 1;
+
+        runBotBrain();
+
+        player.angle = normAngle(player.angle + player.angularSpeed * dt);
+        var targetR = player.targetTrack === 0 ? INNER_R : OUTER_R;
+        player.radius += (targetR - player.radius) * (1 - Math.exp(-14 * dt));
+
+        var px = CX + Math.cos(player.angle) * player.radius;
+        var py = CY + Math.sin(player.angle) * player.radius;
+
+        player.trail.unshift({ x: px, y: py });
+        if (player.trail.length > 10) player.trail.pop();
+
+        // Passive survival score
+        player.scoreAccum += dt * 12;
+        if (player.scoreAccum >= 1) {
+          var add = Math.floor(player.scoreAccum);
+          player.score += add;
+          player.scoreAccum -= add;
+          if (hudScoreEl) hudScoreEl.textContent = player.score.toLocaleString();
+        }
+
+        // Timed spawners matching GameEngine.ts
+        spawnTimer -= dt;
+        if (spawnTimer <= 0) {
+          lastTrackSpawn = lastTrackSpawn === 0 ? 1 : 0;
+          var ok = spawnObstacleFromEngine(1.85, 3.15, lastTrackSpawn);
+          spawnTimer = ok ? (1.15 + Math.random() * 0.45) : 0.25;
+        }
+
+        arcTimer -= dt;
+        if (arcTimer <= 0) {
+          spawnCollectibleArc();
+          arcTimer = 1.9 + Math.random() * 0.85;
+        }
+
+        powerUpTimer -= dt;
+        if (powerUpTimer <= 0) {
+          var puOk = spawnPowerUpItem();
+          powerUpTimer = puOk ? (4.8 + Math.random() * 3.0) : 0.5;
+        }
+
+        // Update obstacles using real GameEngine.ts behavior & despawn behind player
+        var midR = (INNER_R + OUTER_R) / 2;
+        var ampR = (OUTER_R - INNER_R) / 2;
+        for (var i = obstacles.length - 1; i >= 0; i--) {
+          var o = obstacles[i];
+          var prevPhase = o.phase;
+          o.spinAngle += o.spec.spin * dt * obsScale;
+          o.phase += dt * 2.2 * obsScale;
+
+          if (o.spec.angVel !== 0) {
+            o.angle = normAngle(o.angle + o.spec.angVel * dt * obsScale);
+          }
+
+          if (o.spec.type === 'meteor' && Math.floor(prevPhase * 7) !== Math.floor(o.phase * 7)) {
+            emitMeteorEmber(o);
+          }
+
+          if (o.spec.type === 'mover') {
+            o.radius = midR + Math.sin(o.phase) * ampR;
+          }
+
+          if (o.spec.type === 'laser') {
+            var cycle = (o.phase * 0.45) % 2;
+            o.laserActive = cycle >= 0.75;
+            o.warningPulse = cycle < 0.75 ? cycle / 0.75 : 1;
+          }
+
+          // Shield absorption if touching an obstacle
+          if (player.shieldTimer > 0) {
+            var ox = CX + Math.cos(o.angle) * o.radius;
+            var oy = CY + Math.sin(o.angle) * o.radius;
+            var hit = o.spec.type === 'laser'
+              ? (o.laserActive && Math.abs(player.radius - o.radius) < 15 && angularDistance(player.angle, o.angle) < o.arcSpan * 0.5)
+              : Math.hypot(px - ox, py - oy) < 22;
+            if (hit) {
+              spawnBurst(ox, oy, '#42E8FF', 12);
+              obstacles.splice(i, 1);
+              continue;
+            }
+          }
+
+          // Despawn cleanly behind player (rel < -0.95 && rel > -2.6)
+          var rel = shortestAngleDiff(player.angle, o.angle);
+          if (rel < -0.95 && rel > -2.6) {
+            obstacles.splice(i, 1);
+          }
+        }
+
+        // Update collectibles & power-ups
+        for (var j = rewards.length - 1; j >= 0; j--) {
+          var rw = rewards[j];
+          var rx = CX + Math.cos(rw.angle) * rw.radius;
+          var ry = CY + Math.sin(rw.angle) * rw.radius;
+          var dist = Math.hypot(px - rx, py - ry);
+
+          if (player.magnetTimer > 0 && dist < 72) {
+            rw.radius += (player.radius - rw.radius) * Math.min(1, dt * 8);
+            var angDiff = shortestAngleDiff(rw.angle, player.angle);
+            rw.angle = normAngle(rw.angle + angDiff * Math.min(1, dt * 8));
+            rx = CX + Math.cos(rw.angle) * rw.radius;
+            ry = CY + Math.sin(rw.angle) * rw.radius;
+            dist = Math.hypot(px - rx, py - ry);
+          }
+
+          if (dist < 22) {
+            var pts = rw.spec.points * (player.doubleTimer > 0 && rw.spec.type === 'coin' ? 2 : 1);
+            player.score += pts;
+            if (hudScoreEl) hudScoreEl.textContent = player.score.toLocaleString();
+            if (rw.spec.kind === 'shield') player.shieldTimer = 6.5;
+            if (rw.spec.kind === 'slowmo') player.slowmoTimer = 5.5;
+            if (rw.spec.kind === 'magnet') player.magnetTimer = 6.5;
+            if (rw.spec.kind === 'double') player.doubleTimer = 7.0;
+            spawnBurst(rx, ry, rw.spec.color, 9);
+            popups.push({ x: rx, y: ry - 6, text: rw.spec.kind === 'score' ? '+' + pts : rw.spec.label, color: rw.spec.color, life: 0.72, maxLife: 0.72 });
+            rewards.splice(j, 1);
+            continue;
+          }
+
+          var rRel = shortestAngleDiff(player.angle, rw.angle);
+          if (rRel < -0.95 && rRel > -2.6) {
+            rewards.splice(j, 1);
+          }
+        }
+
+        // Update particles (with GameEngine.ts 0.94 velocity damping)
+        for (var p = particles.length - 1; p >= 0; p--) {
+          var pt = particles[p];
+          pt.x += pt.vx * dt;
+          pt.y += pt.vy * dt;
+          pt.vx *= 0.94;
+          pt.vy *= 0.94;
+          pt.life -= dt;
+          if (pt.life <= 0) particles.splice(p, 1);
+        }
+
+        // Update floating score popups
+        for (var u = popups.length - 1; u >= 0; u--) {
+          var pop = popups[u];
+          pop.y -= 24 * dt;
+          pop.life -= dt;
+          if (pop.life <= 0) popups.splice(u, 1);
+        }
+      }
+
+      function render() {
+        if (!ctx) return;
+        ctx.clearRect(0, 0, STAGE_SIZE, STAGE_SIZE);
+
+        // Exact Orbit.tsx dual circular tracks + dashed inner accent
+        ctx.save();
+        // Outer track
+        ctx.beginPath();
+        ctx.arc(CX, CY, OUTER_R, 0, TAU);
+        ctx.strokeStyle = player.targetTrack === 1 ? 'rgba(66, 232, 255, 0.85)' : 'rgba(155, 92, 255, 0.4)';
+        ctx.lineWidth = player.targetTrack === 1 ? 2.5 : 1.5;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(CX, CY, OUTER_R, 0, TAU);
+        ctx.strokeStyle = 'rgba(245, 247, 255, 0.22)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 10]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Inner track
+        ctx.beginPath();
+        ctx.arc(CX, CY, INNER_R, 0, TAU);
+        ctx.strokeStyle = player.targetTrack === 0 ? 'rgba(66, 232, 255, 0.85)' : 'rgba(155, 92, 255, 0.4)';
+        ctx.lineWidth = player.targetTrack === 0 ? 2.5 : 1.5;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(CX, CY, INNER_R, 0, TAU);
+        ctx.strokeStyle = 'rgba(245, 247, 255, 0.22)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 10]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+
+        // Central planet sprite
+        var planetImg = loadSprite(activePlanetSrc);
+        if (planetImg.complete && planetImg.naturalWidth > 0) {
+          ctx.save();
+          ctx.translate(CX, CY);
+          ctx.rotate(planetRot);
+          ctx.shadowColor = 'rgba(66, 232, 255, 0.42)';
+          ctx.shadowBlur = 16;
+          ctx.drawImage(planetImg, -52, -52, 104, 104);
+          ctx.restore();
+        }
+
+        // Collectibles & Power-Ups
+        for (var j = 0; j < rewards.length; j++) {
+          var rw = rewards[j];
+          var rImg = loadSprite(rw.spec.src);
+          if (!rImg.complete || rImg.naturalWidth === 0) continue;
+          var bob = Math.sin(elapsed * 4 + rw.phase) * 2.2;
+          var rx = CX + Math.cos(rw.angle) * (rw.radius + bob);
+          var ry = CY + Math.sin(rw.angle) * (rw.radius + bob);
+          ctx.save();
+          ctx.translate(rx, ry);
+          ctx.shadowColor = rw.spec.color;
+          ctx.shadowBlur = 9;
+          var s = rw.spec.size;
+          ctx.drawImage(rImg, -s / 2, -s / 2, s, s);
+          ctx.restore();
+        }
+
+        // Obstacles (including real Laser Barrier telegraph + beam from Obstacle.tsx!)
+        for (var i = 0; i < obstacles.length; i++) {
+          var o = obstacles[i];
+          if (o.spec.type === 'laser') {
+            var startA = o.angle - o.arcSpan / 2;
+            var endA = o.angle + o.arcSpan / 2;
+            var p1x = CX + Math.cos(startA) * o.radius;
+            var p1y = CY + Math.sin(startA) * o.radius;
+            var p2x = CX + Math.cos(endA) * o.radius;
+            var p2y = CY + Math.sin(endA) * o.radius;
+
+            ctx.save();
+            ctx.lineCap = 'round';
+            if (o.laserActive) {
+              ctx.beginPath();
+              ctx.arc(CX, CY, o.radius, startA, endA);
+              ctx.strokeStyle = 'rgba(255, 83, 100, 0.28)';
+              ctx.lineWidth = 12;
+              ctx.stroke();
+
+              ctx.beginPath();
+              ctx.arc(CX, CY, o.radius, startA, endA);
+              ctx.strokeStyle = 'rgba(255, 83, 100, 0.8)';
+              ctx.lineWidth = 7;
+              ctx.stroke();
+
+              ctx.beginPath();
+              ctx.arc(CX, CY, o.radius, startA, endA);
+              ctx.strokeStyle = 'rgba(155, 92, 255, 0.85)';
+              ctx.lineWidth = 4;
+              ctx.stroke();
+
+              ctx.beginPath();
+              ctx.arc(CX, CY, o.radius, startA, endA);
+              ctx.strokeStyle = '#F5F7FF';
+              ctx.lineWidth = 2;
+              ctx.stroke();
+            } else {
+              ctx.beginPath();
+              ctx.arc(CX, CY, o.radius, startA, endA);
+              ctx.strokeStyle = 'rgba(255, 83, 100, ' + (0.4 + o.warningPulse * 0.5).toFixed(2) + ')';
+              ctx.lineWidth = 2.6;
+              ctx.setLineDash([5, 4]);
+              ctx.stroke();
+              ctx.setLineDash([]);
+            }
+            // Emitter pods
+            [ [p1x, p1y], [p2x, p2y] ].forEach(function (pt) {
+              ctx.beginPath();
+              ctx.arc(pt[0], pt[1], 4.2, 0, TAU);
+              ctx.fillStyle = '#C8D5E8';
+              ctx.strokeStyle = o.laserActive ? '#FF5364' : '#398BFF';
+              ctx.lineWidth = 1.3;
+              ctx.fill();
+              ctx.stroke();
+            });
+            ctx.restore();
+            continue;
+          }
+
+          var oImg = loadSprite(o.spec.src);
+          if (!oImg.complete || oImg.naturalWidth === 0) continue;
+          var ox = CX + Math.cos(o.angle) * o.radius;
+          var oy = CY + Math.sin(o.angle) * o.radius;
+          var obsSize = o.spec.obsSize;
+          var dim = o.spec.dim;
+
+          if (o.spec.type === 'meteor') {
+            // Exact GameStage.tsx meteorFlames + tailAngle + 45deg sprite alignment
+            var tailAngle = o.spec.angVel <= 0 ? o.angle + Math.PI / 2 : o.angle - Math.PI / 2;
+            var flicker = 1 + Math.sin(o.phase * 7.5) * 0.16 + Math.cos(o.phase * 13) * 0.09;
+
+            var flameLayers = [
+              { len: obsSize * 2.1, thick: obsSize * 0.95, dist: obsSize * 0.82, color: '#FF5364', alpha: 0.42 + (flicker - 1) * 0.45 },
+              { len: obsSize * 1.45, thick: obsSize * 0.52, dist: obsSize * 0.58, color: '#FFC247', alpha: 0.68 + (flicker - 1) * 0.5 }
+            ];
+            flameLayers.forEach(function (fl) {
+              var fx = ox + Math.cos(tailAngle) * fl.dist;
+              var fy = oy + Math.sin(tailAngle) * fl.dist;
+              var half = Math.max(0, fl.len / 2 - fl.thick / 2);
+              var rCap = fl.thick / 2;
+              ctx.save();
+              ctx.translate(fx, fy);
+              ctx.rotate(tailAngle);
+              ctx.scale(flicker, 1);
+              ctx.globalAlpha = Math.max(0, Math.min(1, fl.alpha));
+              ctx.fillStyle = fl.color;
+              ctx.beginPath();
+              ctx.arc(-half, 0, rCap, Math.PI / 2, Math.PI * 1.5);
+              ctx.arc(half, 0, rCap, -Math.PI / 2, Math.PI / 2);
+              ctx.closePath();
+              ctx.fill();
+              ctx.restore();
+            });
+
+            var meteorPulse = 1 + Math.sin(o.phase * 9) * 0.05;
+            ctx.save();
+            ctx.translate(ox, oy);
+            ctx.rotate(tailAngle + Math.PI / 4);
+            ctx.scale(meteorPulse, meteorPulse);
+            ctx.drawImage(oImg, -dim / 2, -dim / 2, dim, dim);
+            ctx.restore();
+          } else {
+            var pulseScale = o.spec.type === 'mine' ? 1 + Math.sin(elapsed * 5 + o.phase) * 0.08 : 1;
+            ctx.save();
+            ctx.translate(ox, oy);
+            ctx.rotate(o.spinAngle);
+            ctx.scale(pulseScale, pulseScale);
+            ctx.shadowColor = 'rgba(255, 83, 100, 0.55)';
+            ctx.shadowBlur = 9;
+            ctx.drawImage(oImg, -dim / 2, -dim / 2, dim, dim);
+            ctx.restore();
+          }
+        }
+
+        // Thruster trail behind ship
+        for (var t = player.trail.length - 1; t >= 0; t--) {
+          var tr = player.trail[t];
+          var alpha = (1 - t / player.trail.length) * 0.52;
+          var sz = (1 - t / player.trail.length) * 4.2 + 1;
+          ctx.beginPath();
+          ctx.arc(tr.x, tr.y, sz, 0, TAU);
+          ctx.fillStyle = 'rgba(66, 232, 255, ' + alpha.toFixed(2) + ')';
+          ctx.fill();
+        }
+
+        // Bot Ship
+        var px = CX + Math.cos(player.angle) * player.radius;
+        var py = CY + Math.sin(player.angle) * player.radius;
+        var shipImg = loadSprite(activeShipSrc);
+        ctx.save();
+        ctx.translate(px, py);
+        if (player.shieldTimer > 0) {
+          ctx.beginPath();
+          ctx.arc(0, 0, 21.5, 0, TAU);
+          ctx.strokeStyle = 'rgba(92, 242, 255, 0.9)';
+          ctx.fillStyle = 'rgba(26, 168, 255, 0.16)';
+          ctx.lineWidth = 1.8;
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.rotate(player.angle + Math.PI);
+        if (shipImg.complete && shipImg.naturalWidth > 0) {
+          ctx.shadowColor = 'rgba(66, 232, 255, 0.7)';
+          ctx.shadowBlur = 12;
+          ctx.drawImage(shipImg, -18, -18, 36, 36);
+        }
+        ctx.restore();
+
+        // Particles
+        for (var p = 0; p < particles.length; p++) {
+          var pt = particles[p];
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+          ctx.fillStyle = pt.color;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, pt.size, 0, TAU);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Floating score popups
+        for (var u = 0; u < popups.length; u++) {
+          var pop = popups[u];
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, pop.life / pop.maxLife);
+          ctx.fillStyle = pop.color;
+          ctx.font = '900 12px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.shadowColor = 'rgba(0,0,0,0.8)';
+          ctx.shadowBlur = 4;
+          ctx.fillText(pop.text, pop.x, pop.y);
+          ctx.restore();
+        }
+      }
+
+      var lastTime = null;
+      function frame(now) {
+        if (lastTime === null) lastTime = now;
+        var dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+        update(dt);
+        render();
+        requestAnimationFrame(frame);
+      }
+
+      if (reducedMotion) {
+        render();
+        setTimeout(render, 250);
+      } else {
+        requestAnimationFrame(frame);
+      }
+
+      // Click stage to manually switch orbit (bot resumes smoothly after 1.6s)
+      if (orbitStage) {
+        var manualTap = function () {
+          switchTrack(1 - player.targetTrack);
+          player.manualOverrideTimer = 1.6;
+        };
+        orbitStage.addEventListener('click', manualTap);
+        orbitStage.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            manualTap();
+          }
+        });
+      }
+
+      // Click any ship card to fly it live in the bot stage
+      var shipCards = document.querySelectorAll('.sprite-card[data-ship]');
+      shipCards.forEach(function (card) {
+        var selectShip = function () {
+          var src = card.getAttribute('data-ship');
+          if (!src) return;
+          shipCards.forEach(function (c) { c.classList.remove('is-active'); });
+          card.classList.add('is-active');
+          activeShipSrc = src;
+          loadSprite(src);
+          if (reducedMotion) render();
+        };
+        card.addEventListener('click', selectShip);
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectShip();
+          }
+        });
+      });
+
+      // Click any planet card to swap the center planet in the bot stage
+      document.querySelectorAll('.planet-card').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var src = btn.getAttribute('data-planet');
+          if (!src) return;
+          activePlanetSrc = src;
+          loadSprite(src);
+          if (reducedMotion) render();
+        });
+      });
+
+      // Click any scene card to swap the backdrop
+      var sceneCards = document.querySelectorAll('.scene-card');
+      sceneCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          var scene = card.getAttribute('data-scene');
+          if (!scene) return;
+          sceneCards.forEach(function (c) { c.classList.remove('is-active'); });
+          card.classList.add('is-active');
+          var urlVal = 'url("' + scene + '")';
+          if (bgLayer) bgLayer.style.backgroundImage = urlVal;
+          if (heroBg) heroBg.style.backgroundImage = urlVal;
+          if (orbitStage) {
+            orbitStage.style.backgroundImage =
+              'radial-gradient(circle at 50% 50%, rgba(66, 232, 255, 0.14), rgba(155, 92, 255, 0.08) 52%, rgba(8, 8, 23, 0.65) 85%), ' + urlVal;
+          }
+        });
+      });
+    })();
+  </script>
   <script>
     if (window.location.protocol === 'file:') {
-      var fileRoutes = { '/': '../index.html', '/ranker': '../ranker/index.html', '/privacy': '../privacy/index.html', '/terms': 'index.html' };
+      var fileRoutes = { '/': 'index.html', '/ranker': 'ranker/index.html', '/privacy': 'privacy/index.html', '/terms': 'terms/index.html' };
       document.querySelectorAll('a[href^="/"]').forEach(function (a) {
         var mapped = fileRoutes[a.getAttribute('href')];
         if (mapped) a.setAttribute('href', mapped);

@@ -1580,12 +1580,12 @@
       }
 
       var OBSTACLE_TYPES = [
-        { type: 'asteroid', src: '/assets/obstacles/asteroid.png', size: 28, spin: 0.7, angVel: 0 },
-        { type: 'meteor', src: '/assets/obstacles/meteor.png', size: 26, spin: 0, angVel: -0.38 },
-        { type: 'mine', src: '/assets/obstacles/mine.png', size: 27, spin: 1.4, angVel: 0 },
-        { type: 'rotator', src: '/assets/obstacles/rotator.png', size: 28, spin: 3.2, angVel: 0 },
-        { type: 'mover', src: '/assets/obstacles/mover.png', size: 27, spin: 0.5, angVel: 0 },
-        { type: 'laser', src: null, size: 22, spin: 0, angVel: 0 }
+        { type: 'asteroid', src: '/assets/obstacles/asteroid.png', obsSize: 13, dim: 35, spin: 0.7, angVel: 0 },
+        { type: 'meteor', src: '/assets/obstacles/meteor.png', obsSize: 11, dim: 29.7, spin: 0, angVel: -0.42 },
+        { type: 'mine', src: '/assets/obstacles/mine.png', obsSize: 12, dim: 32.4, spin: 1.4, angVel: 0 },
+        { type: 'rotator', src: '/assets/obstacles/rotator.png', obsSize: 11, dim: 29.7, spin: 3.2, angVel: 0 },
+        { type: 'mover', src: '/assets/obstacles/mover.png', obsSize: 12, dim: 32.4, spin: 0.5, angVel: 0 },
+        { type: 'laser', src: null, obsSize: 10, dim: 27, spin: 0, angVel: 0 }
       ];
 
       var ARC_COLLECTIBLES = [
@@ -1672,13 +1672,13 @@
         return true;
       }
 
-      function spawnObstacleFromEngine(minAhead, maxAhead, preferredTrack) {
+      function spawnObstacleFromEngine(minAhead, maxAhead, preferredTrack, forcedSpec) {
         var track = typeof preferredTrack === 'number' ? preferredTrack : (Math.random() < 0.5 ? 0 : 1);
         var ahead = minAhead + Math.random() * (maxAhead - minAhead);
         var angle = normAngle(player.angle + ahead);
         if (!isSpawnSafe(angle, track)) return false;
 
-        var spec = OBSTACLE_TYPES[Math.floor(Math.random() * OBSTACLE_TYPES.length)];
+        var spec = forcedSpec || OBSTACLE_TYPES[Math.floor(Math.random() * OBSTACLE_TYPES.length)];
         obstacles.push({
           track: track,
           angle: angle,
@@ -1746,8 +1746,8 @@
         return true;
       }
 
-      // Initial realistic ahead spawns (cleanly in front of the ship)
-      spawnObstacleFromEngine(1.55, 1.95, 1);
+      // Initial realistic ahead spawns (include a Meteor immediately so its tail & movement are visible)
+      spawnObstacleFromEngine(1.55, 1.85, 1, OBSTACLE_TYPES[1]);
       spawnObstacleFromEngine(2.45, 2.85, 0);
       spawnCollectibleArc();
 
@@ -1769,18 +1769,24 @@
         }
       }
 
+      // Exact GameEngine.ts emitMeteorEmber
       function emitMeteorEmber(o) {
-        var mx = CX + Math.cos(o.angle) * o.radius;
-        var my = CY + Math.sin(o.angle) * o.radius;
+        var tailAngle = o.spec.angVel <= 0 ? o.angle + Math.PI / 2 : o.angle - Math.PI / 2;
+        var spawnDist = o.spec.obsSize * 0.72;
+        var spread = (Math.random() - 0.5) * 0.55;
+        var emberAngle = tailAngle + spread;
+        var spd = 28 + Math.random() * 34;
+        var roll = Math.random();
+
         particles.push({
-          x: mx + (Math.random() - 0.5) * 6,
-          y: my + (Math.random() - 0.5) * 6,
-          vx: (Math.random() - 0.5) * 26,
-          vy: (Math.random() - 0.5) * 26,
-          life: 0.28,
-          maxLife: 0.28,
-          size: 2.2,
-          color: Math.random() < 0.5 ? '#FF5364' : '#FFC247'
+          x: CX + Math.cos(o.angle) * o.radius + Math.cos(tailAngle) * spawnDist,
+          y: CY + Math.sin(o.angle) * o.radius + Math.sin(tailAngle) * spawnDist,
+          vx: Math.cos(emberAngle) * spd,
+          vy: Math.sin(emberAngle) * spd,
+          life: 0.22 + Math.random() * 0.16,
+          maxLife: 0.34,
+          size: 1.8 + Math.random() * 1.6,
+          color: roll < 0.35 ? '#FFC247' : (roll < 0.7 ? '#FF7B29' : '#FF5364')
         });
       }
 
@@ -1905,7 +1911,7 @@
             o.angle = normAngle(o.angle + o.spec.angVel * dt * obsScale);
           }
 
-          if (o.spec.type === 'meteor' && Math.floor(prevPhase * 6) !== Math.floor(o.phase * 6)) {
+          if (o.spec.type === 'meteor' && Math.floor(prevPhase * 7) !== Math.floor(o.phase * 7)) {
             emitMeteorEmber(o);
           }
 
@@ -1976,11 +1982,13 @@
           }
         }
 
-        // Update particles
+        // Update particles (with GameEngine.ts 0.94 velocity damping)
         for (var p = particles.length - 1; p >= 0; p--) {
           var pt = particles[p];
           pt.x += pt.vx * dt;
           pt.y += pt.vy * dt;
+          pt.vx *= 0.94;
+          pt.vy *= 0.94;
           pt.life -= dt;
           if (pt.life <= 0) particles.splice(p, 1);
         }
@@ -2122,20 +2130,55 @@
           if (!oImg.complete || oImg.naturalWidth === 0) continue;
           var ox = CX + Math.cos(o.angle) * o.radius;
           var oy = CY + Math.sin(o.angle) * o.radius;
-          var pulseScale = o.spec.type === 'mine' ? 1 + Math.sin(elapsed * 5 + o.phase) * 0.08 : 1;
-          ctx.save();
-          ctx.translate(ox, oy);
+          var obsSize = o.spec.obsSize;
+          var dim = o.spec.dim;
+
           if (o.spec.type === 'meteor') {
-            ctx.rotate(o.angle);
+            // Exact GameStage.tsx meteorFlames + tailAngle + 45deg sprite alignment
+            var tailAngle = o.spec.angVel <= 0 ? o.angle + Math.PI / 2 : o.angle - Math.PI / 2;
+            var flicker = 1 + Math.sin(o.phase * 7.5) * 0.16 + Math.cos(o.phase * 13) * 0.09;
+
+            var flameLayers = [
+              { len: obsSize * 2.1, thick: obsSize * 0.95, dist: obsSize * 0.82, color: '#FF5364', alpha: 0.42 + (flicker - 1) * 0.45 },
+              { len: obsSize * 1.45, thick: obsSize * 0.52, dist: obsSize * 0.58, color: '#FFC247', alpha: 0.68 + (flicker - 1) * 0.5 }
+            ];
+            flameLayers.forEach(function (fl) {
+              var fx = ox + Math.cos(tailAngle) * fl.dist;
+              var fy = oy + Math.sin(tailAngle) * fl.dist;
+              var half = Math.max(0, fl.len / 2 - fl.thick / 2);
+              var rCap = fl.thick / 2;
+              ctx.save();
+              ctx.translate(fx, fy);
+              ctx.rotate(tailAngle);
+              ctx.scale(flicker, 1);
+              ctx.globalAlpha = Math.max(0, Math.min(1, fl.alpha));
+              ctx.fillStyle = fl.color;
+              ctx.beginPath();
+              ctx.arc(-half, 0, rCap, Math.PI / 2, Math.PI * 1.5);
+              ctx.arc(half, 0, rCap, -Math.PI / 2, Math.PI / 2);
+              ctx.closePath();
+              ctx.fill();
+              ctx.restore();
+            });
+
+            var meteorPulse = 1 + Math.sin(o.phase * 9) * 0.05;
+            ctx.save();
+            ctx.translate(ox, oy);
+            ctx.rotate(tailAngle + Math.PI / 4);
+            ctx.scale(meteorPulse, meteorPulse);
+            ctx.drawImage(oImg, -dim / 2, -dim / 2, dim, dim);
+            ctx.restore();
           } else {
+            var pulseScale = o.spec.type === 'mine' ? 1 + Math.sin(elapsed * 5 + o.phase) * 0.08 : 1;
+            ctx.save();
+            ctx.translate(ox, oy);
             ctx.rotate(o.spinAngle);
+            ctx.scale(pulseScale, pulseScale);
+            ctx.shadowColor = 'rgba(255, 83, 100, 0.55)';
+            ctx.shadowBlur = 9;
+            ctx.drawImage(oImg, -dim / 2, -dim / 2, dim, dim);
+            ctx.restore();
           }
-          ctx.scale(pulseScale, pulseScale);
-          ctx.shadowColor = 'rgba(255, 83, 100, 0.55)';
-          ctx.shadowBlur = 9;
-          var os = o.spec.size;
-          ctx.drawImage(oImg, -os / 2, -os / 2, os, os);
-          ctx.restore();
         }
 
         // Thruster trail behind ship

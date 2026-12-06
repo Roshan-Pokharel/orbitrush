@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#080817">
+  <title>ORBIT RUSH — Dual-Track Arcade Survival</title>
+  <meta name="description" content="Orbit Rush is a fast-paced dual-track space arcade survival game for iOS and Android. Switch orbits, dodge 6 hazard types, unlock 10 starships, and conquer 50 sectors.">
+  <style>
+    :root {
+      --deep-space: #080817;
+      --cyber-indigo: #0D1E4D;
+      --midnight-purple: #17102F;
+      --neon-purple: #9B5CFF;
+      --electric-blue: #398BFF;
+      --cyan: #42E8FF;
+      --gold: #FFC247;
+      --silver: #C8D5E8;
+      --white: #F5F7FF;
+      --danger-red: #FF5364;
+      --energy-green: #68E68C;
+      --muted-text: #A8B3CF;
+      --max-width: 1060px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--deep-space);
+      color: var(--white);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.6;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--deep-space) 0%, var(--cyber-indigo) 50%, var(--deep-space) 100%);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* StarfieldBackground matching StarfieldBackground.tsx */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.72;
+      background-image:
+        radial-gradient(2px 2px at 32px 48px, #FFFFFF, transparent),
+        radial-gradient(1.5px 1.5px at 120px 92px, #E0F2FE, transparent),
+        radial-gradient(2px 2px at 218px 42px, var(--electric-blue), transparent),
+        radial-gradient(1.5px 1.5px at 312px 156px, var(--cyan), transparent),
+        radial-gradient(2.2px 2.2px at 430px 76px, #FFFFFF, transparent),
+        radial-gradient(1.5px 1.5px at 525px 184px, #E0F2FE, transparent),
+        radial-gradient(1.8px 1.8px at 84px 190px, var(--cyan), transparent);
+      background-size: 560px 230px;
+      animation: starPulse 4.8s ease-in-out infinite;
+    }
+
+    @keyframes starPulse {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 0.92; }
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      background: var(--cyan);
+      color: var(--deep-space);
+      font-weight: 900;
+      padding: 10px 16px;
+      border-radius: 12px;
+      z-index: 100;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 22px 18px 64px;
+    }
+
+    /* Top Navigation using Orbit Rush navy capsule look */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      margin-bottom: 24px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(12, 30, 86, 0.92), rgba(6, 15, 48, 0.95));
+      border: 2px solid #3B82F6;
+      border-top-color: #60A5FA;
+      border-bottom-color: #1D4ED8;
+      box-shadow: 0 6px 20px rgba(57, 139, 255, 0.28);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .topbar::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 36%;
+      height: 3px;
+      background: var(--cyan);
+      border-radius: 0 0 4px 4px;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      padding: 4px 6px;
+    }
+
+    .brand-link svg {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(66, 232, 255, 0.55);
+      box-shadow: 0 0 14px rgba(66, 232, 255, 0.35);
+    }
+
+    .brand-wordmark {
+      font-size: 1.08rem;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      color: var(--white);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+    }
+
+    .brand-wordmark span {
+      color: var(--cyan);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 15px;
+      border-radius: 14px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--white);
+      background: linear-gradient(180deg, rgba(20, 55, 138, 0.38), rgba(10, 30, 85, 0.52));
+      border: 1.5px solid rgba(66, 153, 255, 0.55);
+      border-top-color: rgba(120, 188, 255, 0.68);
+      border-bottom: 3px solid rgba(5, 15, 51, 0.78);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+      transition: transform 0.12s ease, border-color 0.14s ease, filter 0.14s ease;
+      overflow: hidden;
+    }
+
+    .nav-pill::before {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 6px;
+      right: 6px;
+      height: 40%;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      pointer-events: none;
+    }
+
+    .nav-pill:hover,
+    .nav-pill:focus-visible {
+      border-color: var(--cyan);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .nav-pill:active {
+      transform: scale(0.96);
+    }
+
+    .nav-pill[aria-current="page"] {
+      background: linear-gradient(180deg, rgba(30, 130, 255, 0.64), rgba(12, 79, 216, 0.72));
+      border-color: rgba(89, 176, 255, 0.82);
+      border-top-color: rgba(140, 209, 255, 0.88);
+      border-bottom-color: rgba(6, 44, 133, 0.85);
+      box-shadow: 0 0 16px rgba(57, 139, 255, 0.45);
+    }
+
+    /* SciFiPanel matching SciFiPanel.tsx */
+    .scifi-panel {
+      position: relative;
+      border-radius: 24px;
+      background: linear-gradient(155deg, rgba(12, 30, 86, 0.94), rgba(6, 15, 48, 0.96));
+      border: 2px solid #3B82F6;
+      border-top-color: #60A5FA;
+      border-bottom-color: #1D4ED8;
+      box-shadow: 0 8px 28px rgba(57, 139, 255, 0.32);
+      overflow: hidden;
+    }
+
+    .scifi-panel-translucent {
+      background: linear-gradient(180deg, rgba(20, 55, 138, 0.34), rgba(10, 30, 85, 0.46));
+      border: 1.5px solid rgba(66, 153, 255, 0.68);
+      border-top-color: rgba(120, 188, 255, 0.7);
+      border-bottom: 3.5px solid rgba(5, 15, 51, 0.72);
+      border-radius: 18px;
+      box-shadow: 0 4px 16px rgba(5, 15, 51, 0.45);
+    }
+
+    .tech-top,
+    .tech-bottom,
+    .tech-left,
+    .tech-right {
+      position: absolute;
+      pointer-events: none;
+    }
+
+    .tech-top {
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48%;
+      height: 3px;
+      border-radius: 0 0 4px 4px;
+      background: var(--cyan);
+      opacity: 0.85;
+    }
+
+    .tech-bottom {
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 38%;
+      height: 3px;
+      border-radius: 4px 4px 0 0;
+      background: var(--electric-blue);
+      opacity: 0.8;
+    }
+
+    .tech-left {
+      left: 0;
+      bottom: 34px;
+      width: 3px;
+      height: 32px;
+      border-radius: 0 3px 3px 0;
+      background: var(--cyan);
+      opacity: 0.8;
+    }
+
+    .tech-right {
+      right: 0;
+      bottom: 34px;
+      width: 3px;
+      height: 32px;
+      border-radius: 3px 0 0 3px;
+      background: var(--cyan);
+      opacity: 0.8;
+    }
+
+    .gloss-highlight {
+      position: absolute;
+      top: 2px;
+      left: 10px;
+      right: 10px;
+      height: 34px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.11);
+      pointer-events: none;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 28px;
+      padding: 36px 32px;
+      margin-bottom: 26px;
+    }
+
+    .orbit-kicker {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4.4vw, 2.95rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    h1 .accent {
+      color: var(--cyan);
+    }
+
+    .hero-desc {
+      margin: 0 0 24px;
+      color: rgba(245, 247, 255, 0.84);
+      font-size: 1rem;
+      max-width: 54ch;
+    }
+
+    /* AnimatedButton.tsx exact 3D Arcade Glossy Pills */
+    .download-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .arcade-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      min-height: 58px;
+      min-width: 224px;
+      padding: 11px 22px;
+      border-radius: 20px;
+      border: 1.5px solid;
+      border-bottom-width: 4px;
+      text-decoration: none;
+      color: var(--white);
+      overflow: hidden;
+      transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), filter 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .arcade-btn::before {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 10px;
+      right: 10px;
+      height: 42%;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.13);
+      pointer-events: none;
+    }
+
+    .arcade-btn:hover,
+    .arcade-btn:focus-visible {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+      outline: none;
+    }
+
+    .arcade-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* primary / blue variant from AnimatedButton.tsx */
+    .btn-primary {
+      background: linear-gradient(180deg, rgba(30, 130, 255, 0.68), rgba(12, 79, 216, 0.78));
+      border-color: rgba(89, 176, 255, 0.78);
+      border-top-color: rgba(140, 209, 255, 0.84);
+      border-bottom-color: rgba(6, 44, 133, 0.85);
+      box-shadow: 0 4px 16px rgba(57, 139, 255, 0.45);
+    }
+
+    /* green variant from AnimatedButton.tsx */
+    .btn-green {
+      background: linear-gradient(180deg, rgba(84, 226, 61, 0.68), rgba(25, 154, 38, 0.78));
+      border-color: rgba(140, 247, 122, 0.78);
+      border-top-color: rgba(185, 255, 172, 0.84);
+      border-bottom-color: rgba(13, 94, 22, 0.85);
+      box-shadow: 0 4px 16px rgba(56, 212, 48, 0.4);
+    }
+
+    /* gold fiery variant from AnimatedButton.tsx */
+    .btn-gold {
+      background: linear-gradient(180deg, rgba(255, 232, 128, 0.96), rgba(255, 174, 24, 0.95) 55%, rgba(229, 89, 10, 0.94));
+      border-color: #FFD166;
+      border-top-color: #FFF7CC;
+      border-bottom-color: #B84400;
+      box-shadow: 0 0 18px rgba(255, 194, 71, 0.55);
+      color: var(--midnight-purple);
+    }
+
+    /* navy variant from AnimatedButton.tsx */
+    .btn-navy {
+      background: linear-gradient(180deg, rgba(20, 55, 138, 0.42), rgba(10, 30, 85, 0.56));
+      border-color: rgba(66, 153, 255, 0.68);
+      border-top-color: rgba(120, 188, 255, 0.72);
+      border-bottom-color: rgba(5, 15, 51, 0.78);
+      box-shadow: 0 4px 14px rgba(29, 78, 216, 0.35);
+    }
+
+    .btn-icon {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+    }
+
+    .btn-text-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.15;
+    }
+
+    .btn-title {
+      font-size: 0.95rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-gold .btn-title {
+      text-shadow: none;
+    }
+
+    .btn-subtitle {
+      margin-top: 2px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: rgba(245, 247, 255, 0.84);
+    }
+
+    .btn-gold .btn-subtitle {
+      color: rgba(23, 16, 47, 0.78);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted-text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* Orbital Graphic */
+    .orbit-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .orbit-visual {
+      width: 100%;
+      max-width: 290px;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .orbit-svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 0 24px rgba(66, 232, 255, 0.28));
+    }
+
+    .orbit-spin {
+      transform-origin: 512px 512px;
+      animation: orbitRotate 15s linear infinite;
+    }
+
+    @keyframes orbitRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .best-line {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--muted-text);
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .best-line span {
+      color: var(--gold);
+      font-weight: 900;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
+      position: relative;
+      padding: 18px 18px 16px;
+      overflow: hidden;
+    }
+
+    .stat-value {
+      font-size: 1.75rem;
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--gold);
+      margin-bottom: 4px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+    }
+
+    .stat-label {
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 3px;
+    }
+
+    .stat-sub {
+      font-size: 0.82rem;
+      color: rgba(245, 247, 255, 0.76);
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 30px;
+    }
+
+    .section-header {
+      margin-bottom: 16px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 4px;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: clamp(1.35rem, 3vw, 1.75rem);
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .section-header p {
+      margin: 6px 0 0;
+      color: rgba(245, 247, 255, 0.8);
+      max-width: 66ch;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .feature-card {
+      position: relative;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .badge-pill {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      color: var(--cyan);
+      background: rgba(66, 232, 255, 0.14);
+      border: 1px solid rgba(66, 232, 255, 0.45);
+    }
+
+    .badge-gold {
+      color: var(--gold);
+      background: rgba(255, 194, 71, 0.16);
+      border-color: rgba(255, 194, 71, 0.6);
+    }
+
+    .badge-purple {
+      color: #D8B4FE;
+      background: rgba(155, 92, 255, 0.22);
+      border-color: rgba(155, 92, 255, 0.55);
+    }
+
+    .badge-green {
+      color: var(--energy-green);
+      background: rgba(104, 230, 140, 0.16);
+      border-color: rgba(104, 230, 140, 0.5);
+    }
+
+    .feature-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .feature-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: rgba(245, 247, 255, 0.8);
+      line-height: 1.55;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .info-panel {
+      position: relative;
+      padding: 24px;
+      overflow: hidden;
+    }
+
+    .info-panel h3 {
+      margin: 0 0 12px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    .info-panel ul {
+      margin: 0;
+      padding-left: 18px;
+      color: rgba(245, 247, 255, 0.84);
+      font-size: 0.93rem;
+    }
+
+    .info-panel li {
+      margin-bottom: 8px;
+    }
+
+    .info-panel li:last-child {
+      margin-bottom: 0;
+    }
+
+    .info-panel li strong {
+      color: var(--white);
+    }
+
+    /* Bottom CTA */
+    .cta-banner {
+      padding: 32px 28px;
+      text-align: center;
+    }
+
+    .cta-banner h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.35rem, 3vw, 1.85rem);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .cta-banner p {
+      margin: 0 auto 22px;
+      max-width: 56ch;
+      color: rgba(245, 247, 255, 0.84);
+    }
+
+    .cta-banner .download-group {
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .store-note {
+      font-size: 0.8rem;
+      color: var(--muted-text);
+      margin: 0;
+    }
+
+    .store-note code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--cyan);
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(120, 188, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      color: var(--muted-text);
+      font-size: 0.85rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 26px 20px;
+      }
+
+      .orbit-visual {
+        max-width: 230px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .page-shell {
+        padding: 16px 14px 48px;
+      }
+
+      .arcade-btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      body::before,
+      .orbit-spin {
+        animation: none;
+      }
+
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="page-shell">
+    <nav class="topbar" aria-label="Primary navigation">
+      <a class="brand-link" href="/">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" aria-hidden="true">
+          <rect width="1024" height="1024" rx="220" fill="#080817" />
+          <circle cx="512" cy="512" r="370" fill="none" stroke="#42E8FF" stroke-width="26" />
+          <circle cx="512" cy="512" r="245" fill="none" stroke="#9B5CFF" stroke-width="18" stroke-dasharray="36 22" />
+          <circle cx="512" cy="512" r="145" fill="#398BFF" />
+        </svg>
+        <span class="brand-wordmark">ORBIT <span>RUSH</span></span>
+      </a>
+
+      <div class="nav-links">
+        <a class="nav-pill" href="/" aria-current="page">Home</a>
+        <a class="nav-pill" href="#modes">Modes</a>
+        <a class="nav-pill" href="#features">Arsenal</a>
+        <a class="nav-pill" href="/privacy">Privacy</a>
+        <a class="nav-pill" href="/terms">Terms</a>
+      </div>
+    </nav>
+
+    <main id="main-content">
+      <section class="hero scifi-panel" aria-labelledby="hero-title">
+        <span class="tech-top" aria-hidden="true"></span>
+        <span class="tech-bottom" aria-hidden="true"></span>
+        <span class="tech-left" aria-hidden="true"></span>
+        <span class="tech-right" aria-hidden="true"></span>
+
+        <div>
+          <span class="orbit-kicker">Dual-Track Arcade Survival</span>
+          <h1 id="hero-title">ORBIT <span class="accent">RUSH</span></h1>
+          <p class="hero-desc">
+            Control a futuristic spacecraft orbiting a central planet across two circular tracks—Inner Orbit and Outer Orbit. Tap anywhere to switch lanes, dodge 6 lethal hazards, collect stars &amp; crystals, activate tactical power-ups, and unlock 10 starships and 50 sector levels.
+          </p>
+
+          <div class="download-group" id="download">
+            <a class="arcade-btn btn-primary" href="https://apps.apple.com/app/id0000000000" target="_blank" rel="noopener noreferrer" aria-label="Download Orbit Rush on the App Store for iOS">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1.01 2.96 1.07.08 2.16-.54 2.83-1.34z"/>
+              </svg>
+              <span class="btn-text-col">
+                <span class="btn-title">Download iOS</span>
+                <span class="btn-subtitle">App Store &bull; iPhone</span>
+              </span>
+            </a>
+
+            <a class="arcade-btn btn-green" href="https://play.google.com/store/apps/details?id=com.orbitrush.battleship" target="_blank" rel="noopener noreferrer" aria-label="Get Orbit Rush on Google Play for Android">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3.61 1.814L13.793 12 3.61 22.186a1.48 1.48 0 0 1-.41-1.03V2.844c0-.39.15-.76.41-1.03zm1.42-.94l11.29 6.39-2.82 2.82-8.47-9.21zm11.29 15.86l-11.29 6.39 8.47-9.21 2.82 2.82zm4.39-6.01c.76.43.76 1.53 0 1.96l-2.61 1.48-3.09-3.09 3.09-3.09 2.61 1.74z"/>
+              </svg>
+              <span class="btn-text-col">
+                <span class="btn-title">Download Android</span>
+                <span class="btn-subtitle">Google Play Store</span>
+              </span>
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <span>V1.0.1</span>
+            <span>&bull;</span>
+            <span>One-Tap Orbit Controls</span>
+            <span>&bull;</span>
+            <span>EN / ES / FR</span>
+          </div>
+        </div>
+
+        <div class="orbit-stage" aria-hidden="true">
+          <div class="orbit-visual">
+            <svg class="orbit-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+              <defs>
+                <radialGradient id="planetGrad" cx="30%" cy="26%" r="74%">
+                  <stop offset="0%" stop-color="#F5F7FF" />
+                  <stop offset="24%" stop-color="#42E8FF" />
+                  <stop offset="62%" stop-color="#9B5CFF" />
+                  <stop offset="100%" stop-color="#17102F" />
+                </radialGradient>
+                <linearGradient id="ringOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#42E8FF" stop-opacity="0.95" />
+                  <stop offset="50%" stop-color="#398BFF" stop-opacity="0.8" />
+                  <stop offset="100%" stop-color="#9B5CFF" stop-opacity="0.95" />
+                </linearGradient>
+                <linearGradient id="shipGrad" x1="15%" y1="10%" x2="88%" y2="92%">
+                  <stop offset="0%" stop-color="#F5F7FF" />
+                  <stop offset="48%" stop-color="#C8D5E8" />
+                  <stop offset="100%" stop-color="#17102F" />
+                </linearGradient>
+              </defs>
+
+              <circle cx="512" cy="512" r="370" fill="none" stroke="url(#ringOuter)" stroke-width="14" opacity="0.9" />
+              <circle cx="512" cy="512" r="260" fill="none" stroke="#42E8FF" stroke-width="10" stroke-dasharray="28 18" opacity="0.72" />
+              <circle cx="512" cy="512" r="190" fill="#9B5CFF" opacity="0.22" />
+              <circle cx="522" cy="524" r="145" fill="#04040C" opacity="0.45" />
+              <circle cx="512" cy="512" r="145" fill="url(#planetGrad)" />
+              <ellipse cx="465" cy="462" rx="36" ry="20" fill="#F5F7FF" opacity="0.28" transform="rotate(-32 465 462)" />
+              <circle cx="560" cy="554" r="22" fill="#17102F" opacity="0.45" />
+              <circle cx="468" cy="558" r="14" fill="#17102F" opacity="0.4" />
+
+              <g class="orbit-spin">
+                <path d="M 760 245 A 370 370 0 0 0 512 142" fill="none" stroke="#42E8FF" stroke-width="14" stroke-linecap="round" opacity="0.45" />
+                <g transform="translate(774, 250) rotate(135)">
+                  <polygon points="-10,24 0,58 10,24" fill="#FFC247" opacity="0.95" />
+                  <polygon points="0,-46 34,34 0,20 -34,34" fill="url(#shipGrad)" stroke="#398BFF" stroke-width="4" stroke-linejoin="round" />
+                  <ellipse cx="0" cy="-6" rx="10" ry="15" fill="#42E8FF" stroke="#C8D5E8" stroke-width="2" />
+                </g>
+                <circle cx="252" cy="512" r="16" fill="#FFC247" opacity="0.95" />
+                <circle cx="512" cy="772" r="14" fill="#FF5364" opacity="0.9" />
+              </g>
+            </svg>
+          </div>
+          <p class="best-line">INNER &amp; OUTER ORBIT &bull; <span>GALACTIC TOP 100</span></p>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Game highlights">
+        <div class="stat-card scifi-panel-translucent">
+          <div class="gloss-highlight" aria-hidden="true"></div>
+          <div class="stat-value">6</div>
+          <div class="stat-label">Game Modes</div>
+          <div class="stat-sub">Classic, Levels, Time Attack, Daily, Practice &amp; Ranked</div>
+        </div>
+        <div class="stat-card scifi-panel-translucent">
+          <div class="gloss-highlight" aria-hidden="true"></div>
+          <div class="stat-value">50</div>
+          <div class="stat-label">Sector Stages</div>
+          <div class="stat-sub">5 galactic sectors with 3-star mastery ratings</div>
+        </div>
+        <div class="stat-card scifi-panel-translucent">
+          <div class="gloss-highlight" aria-hidden="true"></div>
+          <div class="stat-value">10</div>
+          <div class="stat-label">Starships</div>
+          <div class="stat-sub">Unique silhouettes, trails &amp; 5 upgrade systems</div>
+        </div>
+        <div class="stat-card scifi-panel-translucent">
+          <div class="gloss-highlight" aria-hidden="true"></div>
+          <div class="stat-value">20 + 5</div>
+          <div class="stat-label">Planets &amp; Rifts</div>
+          <div class="stat-sub">Customize planet cores and space backdrops</div>
+        </div>
+      </section>
+
+      <section class="section" id="modes">
+        <div class="section-header">
+          <span class="section-kicker">Mission Briefing</span>
+          <h2>Six Ways to Fly</h2>
+          <p>Launch straight into Classic Orbit, clear 50 structured sectors, or race to claim Global #1.</p>
+        </div>
+
+        <div class="card-grid">
+          <article class="feature-card scifi-panel-translucent">
+            <div class="gloss-highlight" aria-hidden="true"></div>
+            <span class="badge-pill">Endless</span>
+            <h3>Classic Orbit</h3>
+            <p>Survive endlessly as orbital speed climbs and hazard waves intensify. Beat your personal record and stack coins.</p>
+          </article>
+
+          <article class="feature-card scifi-panel-translucent">
+            <div class="gloss-highlight" aria-hidden="true"></div>
+            <span class="badge-pill badge-gold">Campaign</span>
+            <h3>Level Challenge</h3>
+            <p>Conquer 50 stages across Orbital Cadets, Asteroid Belt, Plasma Storm, Quantum Rift, and Singularity Core.</p>
+          </article>
+
+          <article class="feature-card scifi-panel-translucent">
+            <div class="gloss-highlight" aria-hidden="true"></div>
+            <span class="badge-pill badge-purple">60s Sprint</span>
+            <h3>Time Attack</h3>
+            <p>High-velocity 60-second blitz with all six hazard types and a 1.5x coin multiplier.</p>
+          </article>
+
+          <article class="feature-card scifi-panel-translucent">
+            <div class="gloss-highlight" aria-hidden="true"></div>
+            <span class="badge-pill badge-green">Daily Seed</span>
+            <h3>Daily Challenge</h3>
+            <p>Every day generates a fresh orbital modifier run from the calendar date with bonus coin payouts.</p>
+          </article>
+
+          <article class="feature-card scifi-panel-translucent">
+            <div class="gloss-highlight" aria-hidden="true"></div>
+            <span class="badge-pill">Training</span>
+            <h3>Practice Orbit</h3>
+            <p>Master lane-switching timing at 0.72x speed against starter hazards with zero pressure.</p>
+          </article>
+
+          <article class="feature-card scifi-panel-translucent">
+            <div class="gloss-highlight" aria-hidden="true"></div>
+            <span class="badge-pill badge-gold">Online Top 100</span>
+            <h3>Ranked Leaderboard</h3>
+            <p>Register a unique Pilot Callsign, compete globally, and unlock the exclusive <em>Plasma Phantom</em> ship at #1.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="section-header">
+          <span class="section-kicker">Garage &amp; Arsenal</span>
+          <h2>Built for Arcade Precision</h2>
+          <p>Forgiving hitboxes, responsive haptics, and synthesized arcade audio across every flight.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="info-panel scifi-panel-translucent">
+            <div class="gloss-highlight" aria-hidden="true"></div>
+            <h3>Hazards, Loot &amp; Power-Ups</h3>
+            <ul>
+              <li><strong>6 Hazard Types:</strong> Asteroids, blazing Meteors, Space Mines, telegraphed Laser Barriers, spinning Rotators, and track-hopping Movers.</li>
+              <li><strong>4 Tactical Power-Ups:</strong> Activate <em>Shield</em>, <em>Slow Motion</em>, <em>Magnet</em>, and <em>2X Coins</em>.</li>
+              <li><strong>Crystal Forge Loop:</strong> Gather Gold Stars, Gold Coins, and Blue Crystals—every 10 crystals forge into rare Purple Diamonds.</li>
+            </ul>
+          </div>
+
+          <div class="info-panel scifi-panel-translucent">
+            <div class="gloss-highlight" aria-hidden="true"></div>
+            <h3>Fleet, Upgrades &amp; Controls</h3>
+            <ul>
+              <li><strong>10 Unique Spacecraft:</strong> Fly <em>Scarlet Lance</em>, <em>Crimson Viper</em>, <em>Solaris Gold</em>, <em>Jade Valkyrie</em>, <em>Zenith Apex</em>, and more.</li>
+              <li><strong>5 Upgrade Tracks:</strong> Upgrade each ship's Thruster, Shield, Magnet, Economy, and Signature abilities.</li>
+              <li><strong>Player-First Settings:</strong> Independent music, SFX, haptic feedback, vibration, Reduced Motion, and EN / ES / FR languages.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-banner scifi-panel" aria-labelledby="cta-title">
+        <span class="tech-top" aria-hidden="true"></span>
+        <span class="tech-bottom" aria-hidden="true"></span>
+        <span class="tech-left" aria-hidden="true"></span>
+        <span class="tech-right" aria-hidden="true"></span>
+
+        <h2 id="cta-title">LAUNCH MISSION</h2>
+        <p>Download Orbit Rush on iOS or Android and take command of the twin orbital rings.</p>
+
+        <div class="download-group">
+          <a class="arcade-btn btn-gold" href="https://apps.apple.com/app/id0000000000" target="_blank" rel="noopener noreferrer">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1.01 2.96 1.07.08 2.16-.54 2.83-1.34z"/>
+            </svg>
+            <span class="btn-text-col">
+              <span class="btn-title">App Store</span>
+              <span class="btn-subtitle">Download for iOS</span>
+            </span>
+          </a>
+
+          <a class="arcade-btn btn-primary" href="https://play.google.com/store/apps/details?id=com.orbitrush.battleship" target="_blank" rel="noopener noreferrer">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3.61 1.814L13.793 12 3.61 22.186a1.48 1.48 0 0 1-.41-1.03V2.844c0-.39.15-.76.41-1.03zm1.42-.94l11.29 6.39-2.82 2.82-8.47-9.21zm11.29 15.86l-11.29 6.39 8.47-9.21 2.82 2.82zm4.39-6.01c.76.43.76 1.53 0 1.96l-2.61 1.48-3.09-3.09 3.09-3.09 2.61 1.74z"/>
+            </svg>
+            <span class="btn-text-col">
+              <span class="btn-title">Google Play</span>
+              <span class="btn-subtitle">Download for Android</span>
+            </span>
+          </a>
+        </div>
+
+        <p class="store-note">
+          Android: <code>com.orbitrush.battleship</code> &bull; iOS: <code>com.orbitrush.arcade</code>
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>&copy; 2026 Orbit Rush. All rights reserved.</p>
+      <div class="footer-links">
+        <a class="nav-pill" href="/">Home</a>
+        <a class="nav-pill" href="/privacy">Privacy Policy</a>
+        <a class="nav-pill" href="/terms">Terms of Service</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#080817">
+  <title>Privacy Policy — ORBIT RUSH</title>
+  <meta name="description" content="Privacy Policy for Orbit Rush, the dual-track space arcade survival mobile game for Android and iOS.">
+  <style>
+    :root {
+      --deep-space: #080817;
+      --cyber-indigo: #0D1E4D;
+      --midnight-purple: #17102F;
+      --neon-purple: #9B5CFF;
+      --electric-blue: #398BFF;
+      --cyan: #42E8FF;
+      --gold: #FFC247;
+      --silver: #C8D5E8;
+      --white: #F5F7FF;
+      --danger-red: #FF5364;
+      --energy-green: #68E68C;
+      --muted-text: #A8B3CF;
+      --max-width: 920px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--deep-space);
+      color: var(--white);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.65;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--deep-space) 0%, var(--cyber-indigo) 50%, var(--deep-space) 100%);
+      color: var(--white);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.72;
+      background-image:
+        radial-gradient(2px 2px at 32px 48px, #FFFFFF, transparent),
+        radial-gradient(1.5px 1.5px at 120px 92px, #E0F2FE, transparent),
+        radial-gradient(2px 2px at 218px 42px, var(--electric-blue), transparent),
+        radial-gradient(1.5px 1.5px at 312px 156px, var(--cyan), transparent),
+        radial-gradient(2.2px 2.2px at 430px 76px, #FFFFFF, transparent),
+        radial-gradient(1.5px 1.5px at 525px 184px, #E0F2FE, transparent);
+      background-size: 560px 230px;
+      animation: starPulse 4.8s ease-in-out infinite;
+    }
+
+    @keyframes starPulse {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 0.92; }
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      background: var(--cyan);
+      color: var(--deep-space);
+      font-weight: 900;
+      padding: 10px 16px;
+      border-radius: 12px;
+      z-index: 100;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 22px 18px 64px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      margin-bottom: 24px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(12, 30, 86, 0.92), rgba(6, 15, 48, 0.95));
+      border: 2px solid #3B82F6;
+      border-top-color: #60A5FA;
+      border-bottom-color: #1D4ED8;
+      box-shadow: 0 6px 20px rgba(57, 139, 255, 0.28);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .topbar::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 36%;
+      height: 3px;
+      background: var(--cyan);
+      border-radius: 0 0 4px 4px;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      padding: 4px 6px;
+    }
+
+    .brand-link svg {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(66, 232, 255, 0.55);
+      box-shadow: 0 0 14px rgba(66, 232, 255, 0.35);
+    }
+
+    .brand-wordmark {
+      font-size: 1.08rem;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      color: var(--white);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+    }
+
+    .brand-wordmark span {
+      color: var(--cyan);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 15px;
+      border-radius: 14px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--white);
+      background: linear-gradient(180deg, rgba(20, 55, 138, 0.38), rgba(10, 30, 85, 0.52));
+      border: 1.5px solid rgba(66, 153, 255, 0.55);
+      border-top-color: rgba(120, 188, 255, 0.68);
+      border-bottom: 3px solid rgba(5, 15, 51, 0.78);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+      transition: transform 0.12s ease, border-color 0.14s ease;
+      overflow: hidden;
+    }
+
+    .nav-pill::before {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 6px;
+      right: 6px;
+      height: 40%;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      pointer-events: none;
+    }
+
+    .nav-pill:hover,
+    .nav-pill:focus-visible {
+      border-color: var(--cyan);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .nav-pill:active {
+      transform: scale(0.96);
+    }
+
+    .nav-pill[aria-current="page"] {
+      background: linear-gradient(180deg, rgba(30, 130, 255, 0.64), rgba(12, 79, 216, 0.72));
+      border-color: rgba(89, 176, 255, 0.82);
+      border-top-color: rgba(140, 209, 255, 0.88);
+      border-bottom-color: rgba(6, 44, 133, 0.85);
+      box-shadow: 0 0 16px rgba(57, 139, 255, 0.45);
+    }
+
+    .scifi-panel {
+      position: relative;
+      border-radius: 24px;
+      background: linear-gradient(155deg, rgba(12, 30, 86, 0.94), rgba(6, 15, 48, 0.96));
+      border: 2px solid #3B82F6;
+      border-top-color: #60A5FA;
+      border-bottom-color: #1D4ED8;
+      box-shadow: 0 8px 28px rgba(57, 139, 255, 0.32);
+      overflow: hidden;
+    }
+
+    .scifi-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(20, 55, 138, 0.34), rgba(10, 30, 85, 0.46));
+      border: 1.5px solid rgba(66, 153, 255, 0.68);
+      border-top-color: rgba(120, 188, 255, 0.7);
+      border-bottom: 3.5px solid rgba(5, 15, 51, 0.72);
+      border-radius: 18px;
+      box-shadow: 0 4px 16px rgba(5, 15, 51, 0.45);
+      overflow: hidden;
+    }
+
+    .tech-top,
+    .tech-bottom,
+    .tech-left,
+    .tech-right {
+      position: absolute;
+      pointer-events: none;
+    }
+
+    .tech-top {
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48%;
+      height: 3px;
+      border-radius: 0 0 4px 4px;
+      background: var(--cyan);
+      opacity: 0.85;
+    }
+
+    .tech-bottom {
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 38%;
+      height: 3px;
+      border-radius: 4px 4px 0 0;
+      background: var(--electric-blue);
+      opacity: 0.8;
+    }
+
+    .tech-left {
+      left: 0;
+      bottom: 34px;
+      width: 3px;
+      height: 32px;
+      border-radius: 0 3px 3px 0;
+      background: var(--cyan);
+      opacity: 0.8;
+    }
+
+    .tech-right {
+      right: 0;
+      bottom: 34px;
+      width: 3px;
+      height: 32px;
+      border-radius: 3px 0 0 3px;
+      background: var(--cyan);
+      opacity: 0.8;
+    }
+
+    .gloss-highlight {
+      position: absolute;
+      top: 2px;
+      left: 10px;
+      right: 10px;
+      height: 32px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.11);
+      pointer-events: none;
+    }
+
+    .hero {
+      padding: 28px;
+      margin-bottom: 22px;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      flex-shrink: 0;
+      box-shadow: 0 0 24px rgba(66, 232, 255, 0.35);
+      border: 1.5px solid rgba(66, 232, 255, 0.55);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.75rem, 4vw, 2.3rem);
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1.15;
+      color: var(--white);
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero-subtitle {
+      margin: 8px 0 0;
+      color: rgba(245, 247, 255, 0.84);
+      font-size: 0.98rem;
+      max-width: 62ch;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(120, 188, 255, 0.24);
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(8, 17, 50, 0.78);
+      border: 1px solid rgba(66, 153, 255, 0.45);
+      font-size: 0.8rem;
+      color: var(--silver);
+    }
+
+    .meta-pill strong {
+      color: var(--white);
+      font-weight: 800;
+    }
+
+    .meta-pill code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--cyan);
+      font-size: 0.78rem;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .summary-card {
+      padding: 16px 18px;
+    }
+
+    .summary-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge-green {
+      color: var(--energy-green);
+      background: rgba(104, 230, 140, 0.14);
+      border: 1px solid rgba(104, 230, 140, 0.45);
+    }
+
+    .badge-cyan {
+      color: var(--cyan);
+      background: rgba(66, 232, 255, 0.14);
+      border: 1px solid rgba(66, 232, 255, 0.45);
+    }
+
+    .badge-gold {
+      color: var(--gold);
+      background: rgba(255, 194, 71, 0.16);
+      border: 1px solid rgba(255, 194, 71, 0.55);
+    }
+
+    .badge-purple {
+      color: #D8B4FE;
+      background: rgba(155, 92, 255, 0.22);
+      border: 1px solid rgba(155, 92, 255, 0.5);
+    }
+
+    .summary-card h2 {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .summary-card p {
+      margin: 0;
+      font-size: 0.87rem;
+      color: rgba(245, 247, 255, 0.8);
+      line-height: 1.5;
+    }
+
+    .toc {
+      padding: 18px 20px;
+      margin-bottom: 22px;
+    }
+
+    .toc-title {
+      margin: 0 0 12px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px 12px;
+    }
+
+    .toc-list a {
+      display: block;
+      padding: 7px 12px;
+      border-radius: 12px;
+      color: var(--silver);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      background: rgba(8, 17, 50, 0.45);
+      border: 1px solid rgba(66, 153, 255, 0.25);
+      transition: color 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .toc-list a:hover,
+    .toc-list a:focus-visible {
+      color: var(--white);
+      background: rgba(30, 130, 255, 0.35);
+      border-color: var(--cyan);
+      outline: none;
+    }
+
+    .policy-card {
+      padding: 24px 26px;
+      margin-bottom: 16px;
+      scroll-margin-top: 20px;
+    }
+
+    .policy-card h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, rgba(30, 130, 255, 0.64), rgba(12, 79, 216, 0.72));
+      border: 1.5px solid rgba(89, 176, 255, 0.8);
+      border-bottom: 2.5px solid rgba(6, 44, 133, 0.85);
+      color: var(--white);
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+
+    .policy-card p {
+      margin: 0 0 12px;
+      color: rgba(245, 247, 255, 0.82);
+      font-size: 0.95rem;
+    }
+
+    .policy-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .policy-card ul {
+      margin: 8px 0 14px;
+      padding-left: 20px;
+      color: rgba(245, 247, 255, 0.82);
+      font-size: 0.94rem;
+    }
+
+    .policy-card li {
+      margin-bottom: 8px;
+    }
+
+    .policy-card li strong {
+      color: var(--white);
+    }
+
+    .policy-card code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85em;
+      background: rgba(8, 17, 50, 0.78);
+      border: 1px solid rgba(66, 153, 255, 0.38);
+      border-radius: 6px;
+      padding: 2px 6px;
+      color: var(--cyan);
+    }
+
+    .callout {
+      margin: 14px 0;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(8, 17, 50, 0.65);
+      border: 1px solid rgba(66, 232, 255, 0.45);
+      color: rgba(245, 247, 255, 0.86);
+      font-size: 0.92rem;
+    }
+
+    .callout-warn {
+      border-color: rgba(255, 194, 71, 0.65);
+      background: rgba(120, 68, 12, 0.42);
+    }
+
+    .callout strong {
+      color: var(--gold);
+    }
+
+    .data-table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 4px;
+      border-radius: 14px;
+      border: 1px solid rgba(66, 153, 255, 0.45);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    th,
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(120, 188, 255, 0.2);
+      vertical-align: top;
+    }
+
+    th {
+      background: rgba(8, 17, 50, 0.88);
+      color: var(--cyan);
+      font-weight: 900;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    td {
+      color: rgba(245, 247, 255, 0.82);
+      background: rgba(10, 24, 72, 0.48);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    a {
+      color: var(--cyan);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+    }
+
+    a:hover,
+    a:focus-visible {
+      color: var(--white);
+    }
+
+    .contact-box {
+      margin-top: 12px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(8, 17, 50, 0.72);
+      border: 1.5px solid rgba(66, 232, 255, 0.45);
+    }
+
+    .contact-box p {
+      margin: 0 0 6px;
+    }
+
+    .contact-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .footer {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(120, 188, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      color: var(--muted-text);
+      font-size: 0.85rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: 16px 14px 48px;
+      }
+
+      .hero,
+      .policy-card {
+        padding: 20px 18px;
+      }
+
+      .brand-icon {
+        width: 58px;
+        height: 58px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      body::before {
+        animation: none;
+      }
+
+      * {
+        transition: none !important;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111827;
+      }
+
+      body::before,
+      .topbar,
+      .toc,
+      .skip-link,
+      .gloss-highlight,
+      .tech-top,
+      .tech-bottom,
+      .tech-left,
+      .tech-right {
+        display: none;
+      }
+
+      .scifi-panel,
+      .scifi-card,
+      .callout,
+      .contact-box {
+        background: #ffffff;
+        color: #111827;
+        border-color: #d1d5db;
+        box-shadow: none;
+      }
+
+      h1, h2, .summary-card h2, .policy-card li strong, .meta-pill strong {
+        color: #111827;
+      }
+
+      p, li, td, .meta-pill, .hero-subtitle, .summary-card p {
+        color: #374151;
+      }
+
+      a {
+        color: #1d4ed8;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to privacy policy</a>
+
+  <div class="page-shell">
+    <nav class="topbar" aria-label="Primary navigation">
+      <a class="brand-link" href="/">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" aria-hidden="true">
+          <rect width="1024" height="1024" rx="220" fill="#080817" />
+          <circle cx="512" cy="512" r="370" fill="none" stroke="#42E8FF" stroke-width="26" />
+          <circle cx="512" cy="512" r="245" fill="none" stroke="#9B5CFF" stroke-width="18" stroke-dasharray="36 22" />
+          <circle cx="512" cy="512" r="145" fill="#398BFF" />
+        </svg>
+        <span class="brand-wordmark">ORBIT <span>RUSH</span></span>
+      </a>
+
+      <div class="nav-links">
+        <a class="nav-pill" href="/">Home</a>
+        <a class="nav-pill" href="/privacy" aria-current="page">Privacy Policy</a>
+        <a class="nav-pill" href="/terms">Terms of Service</a>
+      </div>
+    </nav>
+
+    <header class="hero scifi-panel">
+      <span class="tech-top" aria-hidden="true"></span>
+      <span class="tech-bottom" aria-hidden="true"></span>
+      <span class="tech-left" aria-hidden="true"></span>
+      <span class="tech-right" aria-hidden="true"></span>
+
+      <div class="hero-top">
+        <svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" aria-hidden="true">
+          <defs>
+            <radialGradient id="bgGlow" cx="50%" cy="50%" r="60%">
+              <stop offset="0%" stop-color="#17102F" />
+              <stop offset="100%" stop-color="#080817" />
+            </radialGradient>
+            <radialGradient id="planetGrad" cx="30%" cy="26%" r="74%">
+              <stop offset="0%" stop-color="#F5F7FF" />
+              <stop offset="24%" stop-color="#42E8FF" />
+              <stop offset="62%" stop-color="#9B5CFF" />
+              <stop offset="100%" stop-color="#17102F" />
+            </radialGradient>
+            <linearGradient id="ringOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#42E8FF" stop-opacity="0.95" />
+              <stop offset="50%" stop-color="#398BFF" stop-opacity="0.8" />
+              <stop offset="100%" stop-color="#9B5CFF" stop-opacity="0.95" />
+            </linearGradient>
+            <linearGradient id="shipGrad" x1="15%" y1="10%" x2="88%" y2="92%">
+              <stop offset="0%" stop-color="#F5F7FF" />
+              <stop offset="48%" stop-color="#C8D5E8" />
+              <stop offset="100%" stop-color="#17102F" />
+            </linearGradient>
+          </defs>
+          <rect width="1024" height="1024" rx="220" fill="url(#bgGlow)" />
+          <circle cx="512" cy="512" r="370" fill="none" stroke="url(#ringOuter)" stroke-width="14" opacity="0.9" />
+          <circle cx="512" cy="512" r="260" fill="none" stroke="#42E8FF" stroke-width="10" stroke-dasharray="28 18" opacity="0.72" />
+          <circle cx="512" cy="512" r="190" fill="#9B5CFF" opacity="0.2" />
+          <circle cx="522" cy="524" r="145" fill="#04040C" opacity="0.45" />
+          <circle cx="512" cy="512" r="145" fill="url(#planetGrad)" />
+          <ellipse cx="465" cy="462" rx="36" ry="20" fill="#F5F7FF" opacity="0.28" transform="rotate(-32 465 462)" />
+          <circle cx="560" cy="554" r="22" fill="#17102F" opacity="0.45" />
+          <circle cx="468" cy="558" r="14" fill="#17102F" opacity="0.4" />
+          <path d="M 760 245 A 370 370 0 0 0 512 142" fill="none" stroke="#42E8FF" stroke-width="14" stroke-linecap="round" opacity="0.45" />
+          <g transform="translate(774, 250) rotate(135)">
+            <polygon points="-10,24 0,58 10,24" fill="#FFC247" opacity="0.95" />
+            <polygon points="0,-46 34,34 0,20 -34,34" fill="url(#shipGrad)" stroke="#398BFF" stroke-width="4" stroke-linejoin="round" />
+            <ellipse cx="0" cy="-6" rx="10" ry="15" fill="#42E8FF" stroke="#C8D5E8" stroke-width="2" />
+          </g>
+        </svg>
+        <div>
+          <span class="eyebrow">Orbit Rush &bull; Legal &amp; Privacy</span>
+          <h1>Privacy Policy</h1>
+          <p class="hero-subtitle">
+            This Privacy Policy explains how <strong>Orbit Rush</strong> handles local game data, optional online global leaderboard submissions, and third-party advertising on Android and iOS devices.
+          </p>
+        </div>
+      </div>
+
+      <div class="meta-bar" aria-label="Application details">
+        <span class="meta-pill"><strong>Effective Date:</strong> December 6, 2026</span>
+        <span class="meta-pill"><strong>Android ID:</strong> <code>com.orbitrush.battleship</code></span>
+        <span class="meta-pill"><strong>iOS Bundle ID:</strong> <code>com.orbitrush.arcade</code></span>
+        <span class="meta-pill"><strong>App Version:</strong> 1.0.1</span>
+      </div>
+    </header>
+
+    <section class="summary-grid" aria-label="Privacy at a glance">
+      <div class="summary-card scifi-card">
+        <div class="gloss-highlight" aria-hidden="true"></div>
+        <span class="summary-badge badge-green">Local-First Save</span>
+        <h2>No Account Required</h2>
+        <p>Play Classic, Levels, Time Attack, Practice, and Daily Challenge without creating an account, email, or password.</p>
+      </div>
+      <div class="summary-card scifi-card">
+        <div class="gloss-highlight" aria-hidden="true"></div>
+        <span class="summary-badge badge-cyan">Non-Personalized Ads</span>
+        <h2>Google AdMob</h2>
+        <p>Orbit Rush displays rewarded and periodic ads configured with non-personalized ad requests only.</p>
+      </div>
+      <div class="summary-card scifi-card">
+        <div class="gloss-highlight" aria-hidden="true"></div>
+        <span class="summary-badge badge-purple">Optional Ranked Play</span>
+        <h2>Global Leaderboard</h2>
+        <p>If you join the Top 100 leaderboard, only your chosen Pilot Callsign, anonymous token, ship ID, and ranked stats are sent.</p>
+      </div>
+      <div class="summary-card scifi-card">
+        <div class="gloss-highlight" aria-hidden="true"></div>
+        <span class="summary-badge badge-gold">Zero Sensitive Perms</span>
+        <h2>Blocked Permissions</h2>
+        <p>Location, camera, microphone, and contacts are never requested and are explicitly blocked in app configuration.</p>
+      </div>
+    </section>
+
+    <nav class="toc scifi-card" aria-label="Table of contents">
+      <div class="gloss-highlight" aria-hidden="true"></div>
+      <p class="toc-title">Quick Navigation</p>
+      <ol class="toc-list">
+        <li><a href="#overview">1. Overview &amp; Scope</a></li>
+        <li><a href="#local-data">2. Data Stored Locally on Device</a></li>
+        <li><a href="#leaderboard">3. Optional Global Leaderboard</a></li>
+        <li><a href="#advertising">4. Advertising (Google AdMob)</a></li>
+        <li><a href="#permissions">5. Device Permissions</a></li>
+        <li><a href="#economy">6. In-Game Shop &amp; Purchases</a></li>
+        <li><a href="#children">7. Children's Privacy</a></li>
+        <li><a href="#retention">8. Data Retention &amp; Deletion</a></li>
+        <li><a href="#changes">9. Policy Updates</a></li>
+        <li><a href="#contact">10. Contact Us</a></li>
+      </ol>
+    </nav>
+
+    <main id="main-content">
+      <article class="policy-card scifi-card" id="overview">
+        <div class="gloss-highlight" aria-hidden="true"></div>
+        <h2><span class="section-num">1</span> Overview &amp; Scope</h2>
+        <p>
+          <strong>Orbit Rush</strong> is a 2D dual-track orbital arcade survival game for Android (<code>com.orbitrush.battleship</code>) and iOS (<code>com.orbitrush.arcade</code>). We designed the game to minimize personal data collection: you do not register an account, provide an email address, or link any social media profile to play.
+        </p>
+        <p>
+          Core gameplay modes (Classic Endless, 50-Level Sector Challenge, Time Attack, Practice Orbit, and the date-seeded Daily Challenge) work offline using local device storage. Network access is used only for optional online features—specifically the Global Leaderboard and Google Mobile Ads (AdMob).
+        </p>
+      </article>
+
+      <article class="policy-card scifi-card" id="local-data">
+        <div class="gloss-highlight" aria-hidden="true"></div>
+        <h2><span class="section-num">2</span> Information Stored Locally on Your Device</h2>
+        <p>
+          To save your progress between sessions, Orbit Rush stores game state locally on your device using React Native AsyncStorage (under key <code>ORBIT_RUSH_SAVE_DATA_V1</code>) and caches synthesized WAV sound effects in the app's local file directory:
+        </p>
+        <ul>
+          <li><strong>Game Progress &amp; Economy:</strong> Unlocked ships, ship upgrades, unlocked planet and background themes, 50-level sector completion and star ratings, daily challenge records, achievements, coins, stars, and purple diamonds.</li>
+          <li><strong>Gameplay Statistics:</strong> Lifetime games played, survival time, rotations, high scores, collectibles gathered, and shields used.</li>
+          <li><strong>App Preferences:</strong> Music, sound effects, haptic feedback, vibration alerts, reduced motion, and language selection (English, Spanish, or French).</li>
+          <li><strong>Cached Leaderboard State (if used):</strong> Your chosen Pilot Callsign, an anonymous client token, pending ranked match scores awaiting upload, and a local cache of Top 100 leaderboard entries.</li>
+        </ul>
+        <p>
+          This local save data remains strictly on your device unless you choose to participate in the online Global Leaderboard.
+        </p>
+      </article>
+
+      <article class="policy-card scifi-card" id="leaderboard">
+        <div class="gloss-highlight" aria-hidden="true"></div>
+        <h2><span class="section-num">3</span> Optional Global Leaderboard &amp; Online Connectivity</h2>
+        <p>
+          If you open the <strong>Leaderboard</strong> screen or play a <strong>Ranked Match</strong>, Orbit Rush connects to our leaderboard API server (<code>https://backend-game-g58v.onrender.com</code>) and performs lightweight connectivity checks (<code>HEAD</code> requests to <code>clients3.google.com/generate_204</code> and <code>1.1.1.1/cdn-cgi/trace</code>) when diagnosing offline states.
+        </p>
+
+        <div class="data-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Data Item</th>
+                <th>Purpose</th>
+                <th>Visibility</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Pilot Callsign (Username)</strong><br>(2&ndash;18 characters)</td>
+                <td>Identifies your pilot profile on the global ranking board.</td>
+                <td>Publicly visible to other players in the Top 100 list.</td>
+              </tr>
+              <tr>
+                <td><strong>Anonymous Client Token</strong><br>(<code>clientToken</code>)</td>
+                <td>Authenticates your leaderboard profile and score updates without requiring a password or email.</td>
+                <td>Private between your device and the leaderboard server.</td>
+              </tr>
+              <tr>
+                <td><strong>Ranked Match Metrics</strong><br>(score, survival time, ship ID, match count)</td>
+                <td>Calculates global ranks, personal bests, and Top 100 standings.</td>
+                <td>Best score, best survival time, match count, and ship icon are shown on the Leaderboard.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-warn">
+          <strong>Callsign Notice:</strong> Because your Pilot Callsign is displayed publicly on the Top 100 Leaderboard, please choose a nickname and do not enter your real name, email address, phone number, or other personal information.
+        </div>
+      </article>
+
+      <article class="policy-card scifi-card" id="advertising">
+        <div class="gloss-highlight" aria-hidden="true"></div>
+        <h2><span class="section-num">4</span> Advertising (Google AdMob)</h2>
+        <p>
+          Orbit Rush integrates the <strong>Google Mobile Ads SDK (AdMob)</strong> (App ID <code>ca-app-pub-8980194202373352~7235556711</code>) to serve:
+        </p>
+        <ul>
+          <li><strong>Rewarded Interstitial Ads:</strong> Optional ads you can choose to watch after a crash to earn an extra life.</li>
+          <li><strong>Periodic Rewarded Ads:</strong> Ads displayed periodically (every 5 completed matches).</li>
+        </ul>
+        <p>
+          Orbit Rush explicitly configures every ad request with <code>requestNonPersonalizedAdsOnly: true</code>, meaning the game requests <strong>non-personalized ads</strong> rather than ads based on a personal behavioral profile.
+        </p>
+        <p>
+          Even when non-personalized ads are requested, Google Mobile Ads SDK may automatically collect and process certain device and diagnostic data—such as your IP address (used to infer general region and prevent invalid traffic), device model, operating system version, app version, advertising or app-set identifiers, and ad interaction/performance diagnostics—in order to deliver ads, enforce frequency caps, prevent fraud, and provide aggregate reporting.
+        </p>
+        <p>
+          You can learn more about how Google handles data in mobile apps in the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from sites or apps that use our services</a>. You can also manage or reset your device's Advertising ID in your Android or iOS system privacy settings.
+        </p>
+      </article>
+
+      <article class="policy-card scifi-card" id="permissions">
+        <div class="gloss-highlight" aria-hidden="true"></div>
+        <h2><span class="section-num">5</span> Device Permissions</h2>
+        <p>
+          Orbit Rush requests only standard network access needed for ads and the optional leaderboard, plus local vibration/haptics and audio playback. The app requests <strong>no sensitive device permissions</strong> and explicitly blocks the following Android permissions in its configuration:
+        </p>
+        <ul>
+          <li>Precise and approximate location (<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>)</li>
+          <li>Camera (<code>CAMERA</code>)</li>
+          <li>Microphone / Audio recording (<code>RECORD_AUDIO</code>)</li>
+          <li>Contacts (<code>READ_CONTACTS</code>, <code>WRITE_CONTACTS</code>)</li>
+        </ul>
+      </article>
+
+      <article class="policy-card scifi-card" id="economy">
+        <div class="gloss-highlight" aria-hidden="true"></div>
+        <h2><span class="section-num">6</span> In-Game Shop &amp; Virtual Economy</h2>
+        <p>
+          All ships, planet themes, background themes, upgrades, and shop exchanges in Orbit Rush use virtual currencies earned through gameplay (Gold Coins, Gold Stars, Blue Crystals, and Purple Diamonds). Orbit Rush does <strong>not</strong> process real-money payments, credit cards, or in-app billing transactions.
+        </p>
+      </article>
+
+      <article class="policy-card scifi-card" id="children">
+        <div class="gloss-highlight" aria-hidden="true"></div>
+        <h2><span class="section-num">7</span> Children's Privacy</h2>
+        <p>
+          Orbit Rush does not knowingly collect personally identifiable information (such as real names, email addresses, home addresses, or precise location data) from children under 13 (or the applicable age of digital consent in your jurisdiction). Players should never use personal details as a Pilot Callsign.
+        </p>
+        <p>
+          If you are a parent or guardian and believe your child has entered personal information as a Pilot Callsign or otherwise shared personal data through the app, please contact us using the details in Section 10 and we will promptly remove the entry.
+        </p>
+      </article>
+
+      <article class="policy-card scifi-card" id="retention">
+        <div class="gloss-highlight" aria-hidden="true"></div>
+        <h2><span class="section-num">8</span> Data Retention, Reset &amp; Deletion Rights</h2>
+        <p>
+          You are in control of your data in Orbit Rush:
+        </p>
+        <ul>
+          <li><strong>Erase Local Game Data:</strong> Open <strong>Settings &rarr; Reset Game Data</strong> inside the app to permanently delete all locally saved progress, coins, stats, settings, and local leaderboard profile, or uninstall Orbit Rush from your device.</li>
+          <li><strong>Delete Online Leaderboard Data:</strong> If you registered a Pilot Callsign and want your callsign and ranked match record removed from our leaderboard server, contact us with your exact Pilot Callsign and we will delete the record.</li>
+          <li><strong>Ad Controls:</strong> You can limit ad tracking or reset your Advertising ID in your Android (<em>Settings &rarr; Google &rarr; Ads</em>) or iOS (<em>Settings &rarr; Privacy &amp; Security &rarr; Tracking</em>) device settings.</li>
+        </ul>
+        <p>
+          Depending on where you live (including the EEA, UK, and California), you may have rights to access, correct, or request deletion of data associated with your Pilot Callsign. Contact us at any time to exercise these rights.
+        </p>
+      </article>
+
+      <article class="policy-card scifi-card" id="changes">
+        <div class="gloss-highlight" aria-hidden="true"></div>
+        <h2><span class="section-num">9</span> Changes to This Privacy Policy</h2>
+        <p>
+          We may update this Privacy Policy from time to time if we add new features, change third-party SDKs, or update legal disclosures. Any updates will be posted on this page with an updated effective date at the top.
+        </p>
+      </article>
+
+      <article class="policy-card scifi-card" id="contact">
+        <div class="gloss-highlight" aria-hidden="true"></div>
+        <h2><span class="section-num">10</span> Contact Us</h2>
+        <p>
+          If you have any questions about this Privacy Policy, Orbit Rush's data practices, or would like to request deletion of a leaderboard profile, please contact the developer:
+        </p>
+        <div class="contact-box">
+          <p><strong>Game:</strong> Orbit Rush (<code>com.orbitrush.battleship</code> / <code>com.orbitrush.arcade</code>)</p>
+          <p><strong>Developer / Support Email:</strong> <a href="mailto:support@orbitrushgame.com">support@orbitrushgame.com</a> <em>(replace with your active support email before store submission)</em></p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <p>&copy; 2026 Orbit Rush. All rights reserved.</p>
+      <div class="footer-links">
+        <a class="nav-pill" href="/">Home</a>
+        <a class="nav-pill" href="/privacy">Privacy Policy</a>
+        <a class="nav-pill" href="/terms">Terms of Service</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

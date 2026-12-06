@@ -303,8 +303,8 @@
     .lb-title-icon {
       width: 58px;
       height: 58px;
-      object-fit: contain;
-      filter: drop-shadow(0 4px 14px rgba(255, 194, 71, 0.48));
+      color: var(--gold);
+      filter: drop-shadow(0 4px 12px rgba(255, 194, 71, 0.35));
       flex-shrink: 0;
     }
 
@@ -709,7 +709,10 @@
 
         <div class="lb-header">
           <div class="lb-title-group">
-            <img class="lb-title-icon" src="/assets/badges/trophy.png" alt="Global Rank Trophy" width="58" height="58">
+            <svg class="lb-title-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M6 3h12v6a6 6 0 0 1-12 0V3zm4.5 11.5h3V19H17v2H7v-2h3.5v-4.5z"/>
+              <path d="M6 5H3.5A1.5 1.5 0 0 0 2 6.5v1A4 4 0 0 0 6 11.4M18 5h2.5A1.5 1.5 0 0 1 22 6.5v1a4 4 0 0 1-4 3.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
             <div>
               <span class="eyebrow">Orbit Rush &bull; Live Ranked Standings</span>
               <h1 id="lb-heading">GLOBAL TOP 100 PILOTS</h1>

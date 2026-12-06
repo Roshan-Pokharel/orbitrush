@@ -8,6 +8,20 @@
   <link rel="icon" type="image/png" href="assets/images/app-icon.png">
   <title>ORBIT RUSH — Dual-Track Arcade Survival</title>
   <meta name="description" content="Orbit Rush is a fast-paced dual-track space arcade survival game for iOS and Android. Switch orbits, dodge 6 hazard types, unlock 10 starships, and conquer 50 sectors.">
+  <script>
+    (function () {
+      var ua = navigator.userAgent || '';
+      var platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+      var pLower = platform.toLowerCase();
+      var store = 'all';
+      if (/android/i.test(ua) || /android/i.test(pLower) || /win/i.test(pLower) || /windows/i.test(ua)) {
+        store = 'android';
+      } else if (/iphone|ipad|ipod/i.test(ua) || /ios|mac/i.test(pLower) || /macintosh|mac os/i.test(ua)) {
+        store = 'ios';
+      }
+      document.documentElement.setAttribute('data-store', store);
+    })();
+  </script>
   <style>
     :root {
       --deep-space: #080817;
@@ -45,7 +59,7 @@
       min-height: 100vh;
       background: linear-gradient(135deg, var(--deep-space) 0%, var(--cyber-indigo) 50%, var(--deep-space) 100%);
       color: var(--white);
-      overflow-x: hidden;
+      overflow-x: clip;
       position: relative;
     }
 
@@ -114,6 +128,9 @@
 
     /* Top Navigation */
     .topbar {
+      position: sticky;
+      top: 12px;
+      z-index: 50;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -123,12 +140,18 @@
       margin-bottom: 24px;
       border-radius: 22px;
       background: linear-gradient(180deg, rgba(12, 30, 86, 0.9), rgba(6, 15, 48, 0.94));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 2px solid #3B82F6;
       border-top-color: #60A5FA;
       border-bottom-color: #1D4ED8;
-      box-shadow: 0 6px 20px rgba(57, 139, 255, 0.28);
-      position: relative;
+      box-shadow: 0 10px 28px rgba(5, 12, 42, 0.65), 0 4px 16px rgba(57, 139, 255, 0.24);
       overflow: hidden;
+    }
+
+    main[id],
+    .section[id] {
+      scroll-margin-top: 96px;
     }
 
     .topbar::before {
@@ -406,6 +429,11 @@
       color: var(--white);
       overflow: hidden;
       transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), filter 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    html[data-store="android"] [data-store="ios"],
+    html[data-store="ios"] [data-store="android"] {
+      display: none;
     }
 
     .arcade-btn::before {
@@ -1053,6 +1081,17 @@
         padding: 16px 14px 48px;
       }
 
+      .topbar {
+        top: 8px;
+        padding: 8px 12px;
+        gap: 10px;
+      }
+
+      main[id],
+      .section[id] {
+        scroll-margin-top: 126px;
+      }
+
       .arcade-btn {
         width: 100%;
       }
@@ -1112,7 +1151,7 @@
           </p>
 
           <div class="download-group" id="download">
-            <a class="arcade-btn btn-primary" href="https://apps.apple.com/app/id0000000000" target="_blank" rel="noopener noreferrer" aria-label="Download Orbit Rush on the App Store for iOS">
+            <a class="arcade-btn btn-primary" data-store="ios" href="https://apps.apple.com/app/id0000000000" target="_blank" rel="noopener noreferrer" aria-label="Download Orbit Rush on the App Store for iOS">
               <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1.01 2.96 1.07.08 2.16-.54 2.83-1.34z"/>
               </svg>
@@ -1122,7 +1161,7 @@
               </span>
             </a>
 
-            <a class="arcade-btn btn-green" href="https://play.google.com/store/apps/details?id=com.orbitrush.battleship" target="_blank" rel="noopener noreferrer" aria-label="Get Orbit Rush on Google Play for Android">
+            <a class="arcade-btn btn-green" data-store="android" href="https://play.google.com/store/apps/details?id=com.orbitrush.battleship" target="_blank" rel="noopener noreferrer" aria-label="Get Orbit Rush on Google Play for Android">
               <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M3.61 1.814L13.793 12 3.61 22.186a1.48 1.48 0 0 1-.41-1.03V2.844c0-.39.15-.76.41-1.03zm1.42-.94l11.29 6.39-2.82 2.82-8.47-9.21zm11.29 15.86l-11.29 6.39 8.47-9.21 2.82 2.82zm4.39-6.01c.76.43.76 1.53 0 1.96l-2.61 1.48-3.09-3.09 3.09-3.09 2.61 1.74z"/>
               </svg>
@@ -1531,7 +1570,7 @@
         <p>Download Orbit Rush on iOS or Android and take command of the twin orbital rings.</p>
 
         <div class="download-group">
-          <a class="arcade-btn btn-gold" href="https://apps.apple.com/app/id0000000000" target="_blank" rel="noopener noreferrer">
+          <a class="arcade-btn btn-gold" data-store="ios" href="https://apps.apple.com/app/id0000000000" target="_blank" rel="noopener noreferrer">
             <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1.01 2.96 1.07.08 2.16-.54 2.83-1.34z"/>
             </svg>
@@ -1541,7 +1580,7 @@
             </span>
           </a>
 
-          <a class="arcade-btn btn-primary" href="https://play.google.com/store/apps/details?id=com.orbitrush.battleship" target="_blank" rel="noopener noreferrer">
+          <a class="arcade-btn btn-primary" data-store="android" href="https://play.google.com/store/apps/details?id=com.orbitrush.battleship" target="_blank" rel="noopener noreferrer">
             <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M3.61 1.814L13.793 12 3.61 22.186a1.48 1.48 0 0 1-.41-1.03V2.844c0-.39.15-.76.41-1.03zm1.42-.94l11.29 6.39-2.82 2.82-8.47-9.21zm11.29 15.86l-11.29 6.39 8.47-9.21 2.82 2.82zm4.39-6.01c.76.43.76 1.53 0 1.96l-2.61 1.48-3.09-3.09 3.09-3.09 2.61 1.74z"/>
             </svg>

@@ -47,6 +47,7 @@
         linear-gradient(135deg, rgba(8, 8, 23, 0.88) 0%, rgba(13, 30, 77, 0.78) 50%, rgba(8, 8, 23, 0.9) 100%),
         url("/assets/scenes/electric-rift.png") center / cover fixed no-repeat;
       color: var(--white);
+      overflow-x: clip;
     }
 
     body::before {
@@ -98,6 +99,9 @@
     }
 
     .topbar {
+      position: sticky;
+      top: 12px;
+      z-index: 50;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -106,13 +110,18 @@
       padding: 10px 14px;
       margin-bottom: 24px;
       border-radius: 22px;
-      background: linear-gradient(180deg, rgba(12, 30, 86, 0.92), rgba(6, 15, 48, 0.95));
+      background: linear-gradient(180deg, rgba(12, 30, 86, 0.9), rgba(6, 15, 48, 0.94));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 2px solid #3B82F6;
       border-top-color: #60A5FA;
       border-bottom-color: #1D4ED8;
-      box-shadow: 0 6px 20px rgba(57, 139, 255, 0.28);
-      position: relative;
+      box-shadow: 0 10px 28px rgba(5, 12, 42, 0.65), 0 4px 16px rgba(57, 139, 255, 0.24);
       overflow: hidden;
+    }
+
+    main[id] {
+      scroll-margin-top: 96px;
     }
 
     .topbar::before {
@@ -468,7 +477,9 @@
     .lb-champ-crown {
       width: 36px;
       height: 36px;
-      object-fit: contain;
+      color: var(--gold);
+      filter: drop-shadow(0 2px 8px rgba(255, 194, 71, 0.35));
+      flex-shrink: 0;
     }
 
     .lb-champ-ship {
@@ -657,6 +668,16 @@
         padding: 16px 14px 48px;
       }
 
+      .topbar {
+        top: 8px;
+        padding: 8px 12px;
+        gap: 10px;
+      }
+
+      main[id] {
+        scroll-margin-top: 126px;
+      }
+
       .lb-panel {
         padding: 20px 16px;
       }
@@ -810,10 +831,25 @@
         var left = document.createElement('div');
         left.className = 'lb-champ-left';
 
-        var crown = document.createElement('img');
-        crown.className = 'lb-champ-crown';
-        crown.src = '/assets/badges/crown.png';
-        crown.alt = '#1 Crown';
+        var svgNS = 'http://www.w3.org/2000/svg';
+        var crown = document.createElementNS(svgNS, 'svg');
+        crown.setAttribute('class', 'lb-champ-crown');
+        crown.setAttribute('viewBox', '0 0 24 24');
+        crown.setAttribute('fill', 'currentColor');
+        crown.setAttribute('aria-hidden', 'true');
+
+        var cupPath = document.createElementNS(svgNS, 'path');
+        cupPath.setAttribute('d', 'M6 3h12v6a6 6 0 0 1-12 0V3zm4.5 11.5h3V19H17v2H7v-2h3.5v-4.5z');
+
+        var handlePath = document.createElementNS(svgNS, 'path');
+        handlePath.setAttribute('d', 'M6 5H3.5A1.5 1.5 0 0 0 2 6.5v1A4 4 0 0 0 6 11.4M18 5h2.5A1.5 1.5 0 0 1 22 6.5v1a4 4 0 0 1-4 3.9');
+        handlePath.setAttribute('fill', 'none');
+        handlePath.setAttribute('stroke', 'currentColor');
+        handlePath.setAttribute('stroke-width', '2');
+        handlePath.setAttribute('stroke-linecap', 'round');
+
+        crown.appendChild(cupPath);
+        crown.appendChild(handlePath);
 
         var ship = document.createElement('img');
         ship.className = 'lb-champ-ship';

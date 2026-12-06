@@ -649,354 +649,6 @@
       margin-bottom: 34px;
     }
 
-    /* Global Top 100 Leaderboard Panel */
-    .lb-panel {
-      padding: 26px 24px;
-    }
-
-    .lb-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-
-    .lb-title-group {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .lb-title-icon {
-      width: 38px;
-      height: 38px;
-      object-fit: contain;
-      filter: drop-shadow(0 2px 8px rgba(255, 194, 71, 0.5));
-    }
-
-    .lb-title-group h2 {
-      margin: 0;
-      font-size: clamp(1.2rem, 2.8vw, 1.55rem);
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--white);
-    }
-
-    .lb-status-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 3px;
-      flex-wrap: wrap;
-    }
-
-    .lb-online-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.7rem;
-      font-weight: 900;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--silver);
-    }
-
-    .lb-status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--gold);
-    }
-
-    .lb-status-dot.online {
-      background: var(--energy-green);
-      box-shadow: 0 0 8px var(--energy-green);
-    }
-
-    .lb-status-dot.offline {
-      background: var(--danger-red);
-      box-shadow: 0 0 8px var(--danger-red);
-    }
-
-    .lb-controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .lb-search {
-      background: rgba(8, 14, 42, 0.88);
-      border: 1.5px solid rgba(66, 153, 255, 0.65);
-      border-radius: 14px;
-      padding: 9px 14px;
-      color: var(--white);
-      font-size: 0.88rem;
-      font-weight: 700;
-      min-width: 200px;
-      outline: none;
-    }
-
-    .lb-search::placeholder {
-      color: rgba(245, 247, 255, 0.45);
-    }
-
-    .lb-search:focus {
-      border-color: var(--cyan);
-      box-shadow: 0 0 12px rgba(66, 232, 255, 0.3);
-    }
-
-    .lb-compact-btn {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 40px;
-      padding: 8px 16px;
-      border-radius: 14px;
-      border: 1.5px solid rgba(89, 176, 255, 0.78);
-      border-top-color: rgba(140, 209, 255, 0.84);
-      border-bottom: 3.5px solid rgba(6, 44, 133, 0.85);
-      background: linear-gradient(180deg, rgba(30, 130, 255, 0.64), rgba(12, 79, 216, 0.72));
-      color: var(--white);
-      font-size: 0.78rem;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      cursor: pointer;
-      overflow: hidden;
-      transition: transform 0.12s ease, filter 0.14s ease;
-    }
-
-    .lb-compact-btn::before {
-      content: "";
-      position: absolute;
-      top: 2px;
-      left: 8px;
-      right: 8px;
-      height: 40%;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.12);
-      pointer-events: none;
-    }
-
-    .lb-compact-btn:hover {
-      filter: brightness(1.1);
-    }
-
-    .lb-compact-btn:active {
-      transform: scale(0.96);
-    }
-
-    .lb-champion {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 14px;
-      padding: 16px 18px;
-      margin-bottom: 16px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, rgba(22, 52, 130, 0.72), rgba(46, 18, 92, 0.56));
-      border: 1.5px solid rgba(255, 194, 71, 0.65);
-      box-shadow: 0 4px 18px rgba(255, 194, 71, 0.16);
-    }
-
-    .lb-champ-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .lb-champ-crown {
-      width: 34px;
-      height: 34px;
-      object-fit: contain;
-    }
-
-    .lb-champ-ship {
-      width: 40px;
-      height: 40px;
-      object-fit: contain;
-      filter: drop-shadow(0 0 8px rgba(66, 232, 255, 0.5));
-    }
-
-    .lb-champ-tag {
-      font-size: 0.68rem;
-      font-weight: 900;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-
-    .lb-champ-name {
-      font-size: 1.15rem;
-      font-weight: 900;
-      color: var(--white);
-    }
-
-    .lb-champ-meta {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--silver);
-    }
-
-    .lb-champ-score {
-      text-align: right;
-      background: rgba(8, 17, 50, 0.78);
-      border: 1.5px solid rgba(255, 194, 71, 0.65);
-      border-radius: 14px;
-      padding: 8px 14px;
-    }
-
-    .lb-champ-score strong {
-      display: block;
-      font-size: 1.35rem;
-      font-weight: 900;
-      color: var(--gold);
-      font-variant-numeric: tabular-nums;
-      line-height: 1.1;
-    }
-
-    .lb-champ-score span {
-      font-size: 0.68rem;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      color: var(--cyan);
-      text-transform: uppercase;
-    }
-
-    .lb-list {
-      display: grid;
-      gap: 8px;
-      max-height: 520px;
-      overflow-y: auto;
-      padding-right: 4px;
-    }
-
-    .lb-list::-webkit-scrollbar {
-      width: 8px;
-    }
-
-    .lb-list::-webkit-scrollbar-track {
-      background: rgba(8, 14, 42, 0.6);
-      border-radius: 999px;
-    }
-
-    .lb-list::-webkit-scrollbar-thumb {
-      background: rgba(66, 153, 255, 0.55);
-      border-radius: 999px;
-    }
-
-    .lb-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 14px;
-      border-radius: 14px;
-      background: rgba(14, 34, 92, 0.52);
-      border: 1px solid rgba(66, 153, 255, 0.35);
-    }
-
-    .lb-row.top3 {
-      background: rgba(22, 52, 130, 0.68);
-      border-color: rgba(255, 194, 71, 0.55);
-    }
-
-    .lb-rank-badge {
-      min-width: 44px;
-      height: 32px;
-      border-radius: 10px;
-      background: rgba(8, 17, 50, 0.72);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 8px;
-      font-size: 0.82rem;
-      font-weight: 900;
-      color: var(--muted-text);
-      font-variant-numeric: tabular-nums;
-      flex-shrink: 0;
-    }
-
-    .lb-rank-badge.r1 {
-      border: 1px solid var(--gold);
-      color: var(--gold);
-    }
-
-    .lb-rank-badge.r2 {
-      border: 1px solid #CBD5E1;
-      color: #E2E8F0;
-    }
-
-    .lb-rank-badge.r3 {
-      border: 1px solid #F59E0B;
-      color: #F59E0B;
-    }
-
-    .lb-row-ship {
-      width: 28px;
-      height: 28px;
-      object-fit: contain;
-      flex-shrink: 0;
-    }
-
-    .lb-row-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .lb-row-name {
-      font-size: 0.94rem;
-      font-weight: 800;
-      color: var(--white);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .lb-row-meta {
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--muted-text);
-    }
-
-    .lb-row-score {
-      font-size: 0.98rem;
-      font-weight: 900;
-      color: var(--white);
-      font-variant-numeric: tabular-nums;
-      flex-shrink: 0;
-    }
-
-    .lb-row.top3 .lb-row-score {
-      color: var(--gold);
-    }
-
-    .lb-state {
-      padding: 28px 16px;
-      text-align: center;
-      color: var(--silver);
-    }
-
-    .lb-spinner {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 3px solid rgba(66, 232, 255, 0.22);
-      border-top-color: var(--cyan);
-      margin: 0 auto 12px;
-      animation: lbSpin 0.85s linear infinite;
-    }
-
-    @keyframes lbSpin {
-      to { transform: rotate(360deg); }
-    }
-
     .section-header {
       margin-bottom: 16px;
     }
@@ -1416,7 +1068,7 @@
         <a class="nav-pill" href="#fleet">Ships</a>
         <a class="nav-pill" href="#arsenal">Hazards &amp; Rewards</a>
         <a class="nav-pill" href="#worlds">Worlds</a>
-        <a class="nav-pill" href="#leaderboard">Top 100</a>
+        <a class="nav-pill" href="/ranker">Top 100</a>
         <a class="nav-pill" href="/privacy">Privacy</a>
         <a class="nav-pill" href="/terms">Terms</a>
       </div>
@@ -1459,11 +1111,11 @@
               </span>
             </a>
 
-            <a class="arcade-btn btn-gold" href="#leaderboard" id="hero-top-rank-btn" aria-label="View Global Top 100 Rank Leaderboard">
+            <a class="arcade-btn btn-gold" href="/ranker" id="hero-top-rank-btn" aria-label="Open Global Top 100 Ranker Page">
               <img class="btn-icon" src="/assets/badges/trophy.png" alt="" width="26" height="26">
               <span class="btn-text-col">
                 <span class="btn-title">Global Top Rank</span>
-                <span class="btn-subtitle">Live Top 100 Pilots</span>
+                <span class="btn-subtitle">Live Top 100 Ranker</span>
               </span>
             </a>
           </div>
@@ -1845,45 +1497,6 @@
         </div>
       </section>
 
-      <!-- Global Top 100 Leaderboard -->
-      <section class="section" id="leaderboard" aria-labelledby="lb-heading">
-        <div class="scifi-panel lb-panel">
-          <span class="tech-top" aria-hidden="true"></span>
-          <span class="tech-bottom" aria-hidden="true"></span>
-          <span class="tech-left" aria-hidden="true"></span>
-          <span class="tech-right" aria-hidden="true"></span>
-
-          <div class="lb-header">
-            <div class="lb-title-group">
-              <img class="lb-title-icon" src="/assets/badges/trophy.png" alt="Leaderboard trophy" width="38" height="38">
-              <div>
-                <h2 id="lb-heading">GLOBAL TOP 100 PILOTS</h2>
-                <div class="lb-status-row">
-                  <span class="lb-online-pill">
-                    <span class="lb-status-dot" id="lb-status-dot"></span>
-                    <span id="lb-status-text">CONNECTING TO LEADERBOARD...</span>
-                  </span>
-                  <span class="lb-online-pill" id="lb-total-players"></span>
-                </div>
-              </div>
-            </div>
-
-            <div class="lb-controls">
-              <input class="lb-search" id="lb-search-input" type="search" placeholder="Search pilot callsign..." aria-label="Search pilot callsign in Top 100">
-              <button class="lb-compact-btn" id="lb-refresh-btn" type="button">Refresh</button>
-            </div>
-          </div>
-
-          <div id="lb-champion-slot" hidden></div>
-          <div id="lb-body">
-            <div class="lb-state">
-              <div class="lb-spinner" aria-hidden="true"></div>
-              <p>Loading live Top 100 rankings from the Orbit Rush server...</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section class="cta-banner scifi-panel" aria-labelledby="cta-title">
         <span class="tech-top" aria-hidden="true"></span>
         <span class="tech-bottom" aria-hidden="true"></span>
@@ -1925,6 +1538,7 @@
       <p>&copy; 2026 Orbit Rush. All rights reserved.</p>
       <div class="footer-links">
         <a class="nav-pill" href="/">Home</a>
+        <a class="nav-pill" href="/ranker">Top 100</a>
         <a class="nav-pill" href="/privacy">Privacy Policy</a>
         <a class="nav-pill" href="/terms">Terms of Service</a>
       </div>
@@ -1966,25 +1580,32 @@
       }
 
       var OBSTACLE_TYPES = [
-        { src: '/assets/obstacles/asteroid.png', size: 28, spin: 0.7 },
-        { src: '/assets/obstacles/meteor.png', size: 30, spin: 0 },
-        { src: '/assets/obstacles/mine.png', size: 27, spin: -0.4 },
-        { src: '/assets/obstacles/rotator.png', size: 30, spin: 2.8 },
-        { src: '/assets/obstacles/mover.png', size: 28, spin: 0.5 }
+        { type: 'asteroid', src: '/assets/obstacles/asteroid.png', size: 28, spin: 0.7, angVel: 0 },
+        { type: 'meteor', src: '/assets/obstacles/meteor.png', size: 26, spin: 0, angVel: -0.38 },
+        { type: 'mine', src: '/assets/obstacles/mine.png', size: 27, spin: 1.4, angVel: 0 },
+        { type: 'rotator', src: '/assets/obstacles/rotator.png', size: 28, spin: 3.2, angVel: 0 },
+        { type: 'mover', src: '/assets/obstacles/mover.png', size: 27, spin: 0.5, angVel: 0 },
+        { type: 'laser', src: null, size: 22, spin: 0, angVel: 0 }
       ];
 
-      var REWARD_TYPES = [
-        { src: '/assets/rewards/star.png', size: 24, points: 20, label: '+20', color: '#FFC247', kind: 'score' },
-        { src: '/assets/rewards/coin.png', size: 23, points: 10, label: '+10', color: '#FFC247', kind: 'score' },
-        { src: '/assets/rewards/crystal.png', size: 24, points: 45, label: '+45', color: '#42E8FF', kind: 'score' },
-        { src: '/assets/rewards/diamond.png', size: 25, points: 90, label: '+90', color: '#C7A4FF', kind: 'score' },
-        { src: '/assets/powerups/shield.png', size: 25, points: 30, label: 'SHIELD!', color: '#42E8FF', kind: 'shield' },
-        { src: '/assets/powerups/magnet.png', size: 25, points: 30, label: 'MAGNET!', color: '#9B5CFF', kind: 'magnet' }
+      var ARC_COLLECTIBLES = [
+        { type: 'coin', src: '/assets/rewards/coin.png', size: 20, points: 10, label: '+10', color: '#FFC247' },
+        { type: 'star', src: '/assets/rewards/star.png', size: 22, points: 20, label: '+20', color: '#FFC247' },
+        { type: 'crystal', src: '/assets/rewards/crystal.png', size: 22, points: 45, label: '+45', color: '#42E8FF' }
+      ];
+
+      var POWERUP_TYPES = [
+        { type: 'diamond', src: '/assets/rewards/diamond.png', size: 24, points: 90, label: '+90', color: '#C7A4FF', kind: 'score' },
+        { type: 'shield', src: '/assets/powerups/shield.png', size: 25, points: 30, label: 'SHIELD!', color: '#42E8FF', kind: 'shield' },
+        { type: 'slowmo', src: '/assets/powerups/slowmo.png', size: 25, points: 30, label: 'SLOW-MO!', color: '#68E68C', kind: 'slowmo' },
+        { type: 'magnet', src: '/assets/powerups/magnet.png', size: 25, points: 30, label: 'MAGNET!', color: '#9B5CFF', kind: 'magnet' },
+        { type: 'doubleCoins', src: '/assets/powerups/double-coins.png', size: 25, points: 40, label: '2X COINS!', color: '#FFC247', kind: 'double' }
       ];
 
       // Preload sprites
-      OBSTACLE_TYPES.forEach(function (o) { loadSprite(o.src); });
-      REWARD_TYPES.forEach(function (r) { loadSprite(r.src); });
+      OBSTACLE_TYPES.forEach(function (o) { if (o.src) loadSprite(o.src); });
+      ARC_COLLECTIBLES.forEach(function (c) { loadSprite(c.src); });
+      POWERUP_TYPES.forEach(function (p) { loadSprite(p.src); });
 
       var activePlanetSrc = '/assets/planets/nebula-prime.png';
       var activeShipSrc = '/assets/ships/nova.png';
@@ -1996,25 +1617,32 @@
         return r < 0 ? r + TAU : r;
       }
 
-      // Forward angular distance along clockwise orbit from `from` to `to` in [0, TAU)
-      function forwardDist(from, to) {
-        return normAngle(to - from);
+      // Shortest signed diff from `a` to `b` in [-PI, PI] (matches math.ts)
+      function shortestAngleDiff(a, b) {
+        var diff = normAngle(b - a);
+        if (diff > Math.PI) diff -= TAU;
+        return diff;
       }
 
-      function shortestDist(a, b) {
-        var d = Math.abs(normAngle(a - b));
-        return d > Math.PI ? TAU - d : d;
+      function angularDistance(a, b) {
+        return Math.abs(shortestAngleDiff(a, b));
+      }
+
+      function forwardDist(from, to) {
+        return normAngle(to - from);
       }
 
       var player = {
         angle: -Math.PI / 2,
         targetTrack: 1,
         radius: OUTER_R,
-        angularSpeed: 1.68,
+        angularSpeed: 1.08, // Calm, readable real-game showcase pace
         switchCooldown: 0,
         manualOverrideTimer: 0,
         shieldTimer: 0,
+        slowmoTimer: 0,
         magnetTimer: 0,
+        doubleTimer: 0,
         score: 0,
         scoreAccum: 0,
         trail: []
@@ -2022,107 +1650,112 @@
 
       var planetRot = 0;
       var elapsed = 0;
+      var spawnTimer = 0.45;
+      var arcTimer = 0.7;
+      var powerUpTimer = 3.2;
+      var lastTrackSpawn = 0;
       var obstacles = [];
       var rewards = [];
       var particles = [];
       var popups = [];
 
-      function isSafeObstaclePos(angle, track, ignoreIdx) {
+      // Exact SpawnSystem.ts isSpawnSafe: never block both tracks near the same angle
+      function isSpawnSafe(candAngle, candTrack) {
+        var otherTrack = candTrack === 0 ? 1 : 0;
         for (var i = 0; i < obstacles.length; i++) {
-          if (i === ignoreIdx) continue;
           var o = obstacles[i];
-          var d = shortestDist(angle, o.angle);
-          if (o.track === track && d < 0.95) return false;
-          if (o.track !== track && d < 0.88) return false;
+          var angDist = angularDistance(candAngle, o.angle);
+          if (o.track === candTrack && angDist < 0.62) return false;
+          var reqGap = o.spec.type === 'laser' ? 0.78 + 0.42 * 0.45 : 0.78;
+          if (o.track === otherTrack && angDist < reqGap) return false;
         }
         return true;
       }
 
-      function spawnObstacle(minAhead, maxAhead, idxToReplace) {
+      function spawnObstacleFromEngine(minAhead, maxAhead, preferredTrack) {
+        var track = typeof preferredTrack === 'number' ? preferredTrack : (Math.random() < 0.5 ? 0 : 1);
+        var ahead = minAhead + Math.random() * (maxAhead - minAhead);
+        var angle = normAngle(player.angle + ahead);
+        if (!isSpawnSafe(angle, track)) return false;
+
         var spec = OBSTACLE_TYPES[Math.floor(Math.random() * OBSTACLE_TYPES.length)];
-        var chosenAngle = normAngle(player.angle + minAhead + Math.random() * (maxAhead - minAhead));
-        var chosenTrack = Math.random() < 0.5 ? 0 : 1;
-
-        for (var attempt = 0; attempt < 16; attempt++) {
-          var candAngle = normAngle(player.angle + minAhead + Math.random() * (maxAhead - minAhead));
-          var candTrack = attempt % 2;
-          if (isSafeObstaclePos(candAngle, candTrack, idxToReplace)) {
-            chosenAngle = candAngle;
-            chosenTrack = candTrack;
-            break;
-          }
-        }
-
-        var item = {
-          track: chosenTrack,
-          angle: chosenAngle,
-          radius: chosenTrack === 0 ? INNER_R : OUTER_R,
+        obstacles.push({
+          track: track,
+          angle: angle,
+          radius: track === 0 ? INNER_R : OUTER_R,
           spec: spec,
           spinAngle: Math.random() * TAU,
-          phase: Math.random() * TAU
-        };
-
-        if (typeof idxToReplace === 'number') {
-          obstacles[idxToReplace] = item;
-        } else {
-          obstacles.push(item);
-        }
-      }
-
-      function isClearRewardPos(angle, track) {
-        for (var i = 0; i < obstacles.length; i++) {
-          if (obstacles[i].track === track && shortestDist(angle, obstacles[i].angle) < 0.55) {
-            return false;
-          }
-        }
-        for (var j = 0; j < rewards.length; j++) {
-          if (shortestDist(angle, rewards[j].angle) < 0.45) return false;
-        }
+          phase: Math.random() * TAU,
+          arcSpan: spec.type === 'laser' ? 0.42 : 0,
+          laserActive: spec.type !== 'laser',
+          warningPulse: 0
+        });
         return true;
       }
 
-      function spawnReward(minAhead, maxAhead, idxToReplace) {
-        var spec = REWARD_TYPES[Math.floor(Math.random() * REWARD_TYPES.length)];
-        var chosenAngle = normAngle(player.angle + minAhead + Math.random() * (maxAhead - minAhead));
-        var chosenTrack = Math.random() < 0.5 ? 0 : 1;
-
-        for (var attempt = 0; attempt < 14; attempt++) {
-          var candAngle = normAngle(player.angle + minAhead + Math.random() * (maxAhead - minAhead));
-          var candTrack = (attempt + 1) % 2;
-          if (isClearRewardPos(candAngle, candTrack)) {
-            chosenAngle = candAngle;
-            chosenTrack = candTrack;
-            break;
-          }
+      function isNearObstacle(angle, track, gap) {
+        for (var i = 0; i < obstacles.length; i++) {
+          var o = obstacles[i];
+          if (o.track !== track && o.spec.type !== 'mover') continue;
+          var req = o.spec.type === 'laser' ? gap + 0.22 : gap;
+          if (angularDistance(o.angle, angle) < req) return true;
         }
+        return false;
+      }
 
-        var item = {
-          track: chosenTrack,
-          angle: chosenAngle,
-          radius: chosenTrack === 0 ? INNER_R : OUTER_R,
+      function isNearReward(angle, track, gap) {
+        for (var i = 0; i < rewards.length; i++) {
+          if (rewards[i].track === track && angularDistance(rewards[i].angle, angle) < gap) return true;
+        }
+        return false;
+      }
+
+      // Real SpawnSystem.ts collectible arc spawner (2-3 items spaced 0.2 rad apart)
+      function spawnCollectibleArc() {
+        var track = Math.random() < 0.5 ? 0 : 1;
+        var startAngle = normAngle(player.angle + 1.85 + 0.35 + Math.random() * 0.9);
+        var roll = Math.random();
+        var spec = roll >= 0.82 ? ARC_COLLECTIBLES[2] : (roll >= 0.48 ? ARC_COLLECTIBLES[1] : ARC_COLLECTIBLES[0]);
+        var count = spec.type === 'coin' ? 3 : 2;
+
+        for (var n = 0; n < count; n++) {
+          var ang = normAngle(startAngle + n * 0.2);
+          if (isNearObstacle(ang, track, 0.46) || isNearReward(ang, track, 0.18)) continue;
+          rewards.push({
+            track: track,
+            angle: ang,
+            radius: track === 0 ? INNER_R : OUTER_R,
+            spec: spec,
+            phase: Math.random() * TAU
+          });
+        }
+      }
+
+      function spawnPowerUpItem() {
+        var track = Math.random() < 0.5 ? 0 : 1;
+        var angle = normAngle(player.angle + 2.0 + Math.random() * 1.1);
+        if (isNearObstacle(angle, track, 0.5) || isNearReward(angle, track, 0.35)) return false;
+        var spec = POWERUP_TYPES[Math.floor(Math.random() * POWERUP_TYPES.length)];
+        rewards.push({
+          track: track,
+          angle: angle,
+          radius: track === 0 ? INNER_R : OUTER_R,
           spec: spec,
           phase: Math.random() * TAU
-        };
-
-        if (typeof idxToReplace === 'number') {
-          rewards[idxToReplace] = item;
-        } else {
-          rewards.push(item);
-        }
+        });
+        return true;
       }
 
-      // Seed initial stationary obstacles & rewards around the orbits
-      for (var oi = 0; oi < 5; oi++) {
-        spawnObstacle(0.9 + oi * 1.05, 1.35 + oi * 1.05);
-      }
-      for (var ri = 0; ri < 5; ri++) {
-        spawnReward(0.65 + ri * 1.08, 1.1 + ri * 1.08);
-      }
+      // Initial realistic ahead spawns (cleanly in front of the ship)
+      spawnObstacleFromEngine(1.55, 1.95, 1);
+      spawnObstacleFromEngine(2.45, 2.85, 0);
+      spawnCollectibleArc();
 
-      function spawnBurst(x, y, color) {
-        for (var i = 0; i < 10; i++) {
-          var a = (TAU / 10) * i + Math.random() * 0.4;
-          var spd = 40 + Math.random() * 65;
+      function spawnBurst(x, y, color, count) {
+        var total = count || 9;
+        for (var i = 0; i < total; i++) {
+          var a = (TAU / total) * i + Math.random() * 0.4;
+          var spd = 34 + Math.random() * 58;
           particles.push({
             x: x,
             y: y,
@@ -2130,10 +1763,25 @@
             vy: Math.sin(a) * spd,
             life: 0.45,
             maxLife: 0.45,
-            size: 2.2 + Math.random() * 2.2,
+            size: 2 + Math.random() * 2.2,
             color: color
           });
         }
+      }
+
+      function emitMeteorEmber(o) {
+        var mx = CX + Math.cos(o.angle) * o.radius;
+        var my = CY + Math.sin(o.angle) * o.radius;
+        particles.push({
+          x: mx + (Math.random() - 0.5) * 6,
+          y: my + (Math.random() - 0.5) * 6,
+          vx: (Math.random() - 0.5) * 26,
+          vy: (Math.random() - 0.5) * 26,
+          life: 0.28,
+          maxLife: 0.28,
+          size: 2.2,
+          color: Math.random() < 0.5 ? '#FF5364' : '#FFC247'
+        });
       }
 
       function switchTrack(nextTrack) {
@@ -2144,25 +1792,30 @@
         }
       }
 
+      function isTrackThreatened(track, lookMin, lookMax) {
+        var trackR = track === 0 ? INNER_R : OUTER_R;
+        for (var i = 0; i < obstacles.length; i++) {
+          var o = obstacles[i];
+          var d = forwardDist(player.angle, o.angle);
+          var effectiveMax = o.spec.type === 'meteor' ? lookMax + 0.25 : (o.spec.type === 'laser' ? lookMax + 0.22 : lookMax);
+          var inWindow = (d > lookMin && d < effectiveMax) || (lookMin < 0 && d > TAU + lookMin);
+          if (!inWindow) continue;
+          if (o.spec.type === 'mover') {
+            if (Math.abs(o.radius - trackR) < 28) return true;
+          } else if (o.track === track) {
+            return true;
+          }
+        }
+        return false;
+      }
+
       function runBotBrain() {
         if (player.switchCooldown > 0 || player.manualOverrideTimer > 0) return;
 
         var currTrack = player.targetTrack;
         var otherTrack = 1 - currTrack;
-        var dangerCurr = false;
-        var dangerOther = false;
-        var rewardOther = false;
-
-        for (var i = 0; i < obstacles.length; i++) {
-          var o = obstacles[i];
-          var d = forwardDist(player.angle, o.angle);
-          if (o.track === currTrack && d > 0.05 && d < 0.78) {
-            dangerCurr = true;
-          }
-          if (o.track === otherTrack && (d < 0.88 || d > TAU - 0.35)) {
-            dangerOther = true;
-          }
-        }
+        var dangerCurr = isTrackThreatened(currTrack, 0.04, 0.68);
+        var dangerOther = isTrackThreatened(otherTrack, -0.32, 0.78);
 
         if (dangerCurr && !dangerOther) {
           switchTrack(otherTrack);
@@ -2170,30 +1823,17 @@
           return;
         }
 
-        // If current lane is clear ahead, look to grab nearby rewards on opposite track
-        if (!dangerCurr && !dangerOther) {
-          var currSafeForPickup = true;
-          for (var j = 0; j < obstacles.length; j++) {
-            var ob = obstacles[j];
-            if (ob.track === currTrack) {
-              var dob = forwardDist(player.angle, ob.angle);
-              if (dob > 0.05 && dob < 0.95) currSafeForPickup = false;
-            }
-          }
-          if (currSafeForPickup) {
-            for (var k = 0; k < rewards.length; k++) {
-              var rw = rewards[k];
-              if (rw.track === otherTrack) {
-                var drw = forwardDist(player.angle, rw.angle);
-                if (drw > 0.2 && drw < 0.65) {
-                  rewardOther = true;
-                  break;
-                }
+        // When current track is completely clear, steer into collectible arcs / power-ups on opposite track
+        if (!isTrackThreatened(currTrack, 0.04, 0.85) && !dangerOther) {
+          for (var k = 0; k < rewards.length; k++) {
+            var rw = rewards[k];
+            if (rw.track === otherTrack) {
+              var drw = forwardDist(player.angle, rw.angle);
+              if (drw > 0.16 && drw < 0.58) {
+                switchTrack(otherTrack);
+                player.switchCooldown = 0.35;
+                break;
               }
-            }
-            if (rewardOther) {
-              switchTrack(otherTrack);
-              player.switchCooldown = 0.32;
             }
           }
         }
@@ -2201,11 +1841,15 @@
 
       function update(dt) {
         elapsed += dt;
-        planetRot += dt * 0.14;
+        planetRot += dt * 0.1;
         if (player.switchCooldown > 0) player.switchCooldown -= dt;
         if (player.manualOverrideTimer > 0) player.manualOverrideTimer -= dt;
         if (player.shieldTimer > 0) player.shieldTimer = Math.max(0, player.shieldTimer - dt);
+        if (player.slowmoTimer > 0) player.slowmoTimer = Math.max(0, player.slowmoTimer - dt);
         if (player.magnetTimer > 0) player.magnetTimer = Math.max(0, player.magnetTimer - dt);
+        if (player.doubleTimer > 0) player.doubleTimer = Math.max(0, player.doubleTimer - dt);
+
+        var obsScale = player.slowmoTimer > 0 ? 0.52 : 1;
 
         runBotBrain();
 
@@ -2217,7 +1861,7 @@
         var py = CY + Math.sin(player.angle) * player.radius;
 
         player.trail.unshift({ x: px, y: py });
-        if (player.trail.length > 12) player.trail.pop();
+        if (player.trail.length > 10) player.trail.pop();
 
         // Passive survival score
         player.scoreAccum += dt * 12;
@@ -2228,34 +1872,84 @@
           if (hudScoreEl) hudScoreEl.textContent = player.score.toLocaleString();
         }
 
-        // Update stationary obstacles & recycle passed ones
-        for (var i = 0; i < obstacles.length; i++) {
+        // Timed spawners matching GameEngine.ts
+        spawnTimer -= dt;
+        if (spawnTimer <= 0) {
+          lastTrackSpawn = lastTrackSpawn === 0 ? 1 : 0;
+          var ok = spawnObstacleFromEngine(1.85, 3.15, lastTrackSpawn);
+          spawnTimer = ok ? (1.15 + Math.random() * 0.45) : 0.25;
+        }
+
+        arcTimer -= dt;
+        if (arcTimer <= 0) {
+          spawnCollectibleArc();
+          arcTimer = 1.9 + Math.random() * 0.85;
+        }
+
+        powerUpTimer -= dt;
+        if (powerUpTimer <= 0) {
+          var puOk = spawnPowerUpItem();
+          powerUpTimer = puOk ? (4.8 + Math.random() * 3.0) : 0.5;
+        }
+
+        // Update obstacles using real GameEngine.ts behavior & despawn behind player
+        var midR = (INNER_R + OUTER_R) / 2;
+        var ampR = (OUTER_R - INNER_R) / 2;
+        for (var i = obstacles.length - 1; i >= 0; i--) {
           var o = obstacles[i];
-          o.spinAngle += o.spec.spin * dt;
-          var behind = forwardDist(o.angle, player.angle);
-          if (behind > 0.85 && behind < 2.2) {
-            spawnObstacle(2.2, 3.5, i);
-          } else if (player.shieldTimer > 0) {
+          var prevPhase = o.phase;
+          o.spinAngle += o.spec.spin * dt * obsScale;
+          o.phase += dt * 2.2 * obsScale;
+
+          if (o.spec.angVel !== 0) {
+            o.angle = normAngle(o.angle + o.spec.angVel * dt * obsScale);
+          }
+
+          if (o.spec.type === 'meteor' && Math.floor(prevPhase * 6) !== Math.floor(o.phase * 6)) {
+            emitMeteorEmber(o);
+          }
+
+          if (o.spec.type === 'mover') {
+            o.radius = midR + Math.sin(o.phase) * ampR;
+          }
+
+          if (o.spec.type === 'laser') {
+            var cycle = (o.phase * 0.45) % 2;
+            o.laserActive = cycle >= 0.75;
+            o.warningPulse = cycle < 0.75 ? cycle / 0.75 : 1;
+          }
+
+          // Shield absorption if touching an obstacle
+          if (player.shieldTimer > 0) {
             var ox = CX + Math.cos(o.angle) * o.radius;
             var oy = CY + Math.sin(o.angle) * o.radius;
-            if (Math.hypot(px - ox, py - oy) < 22) {
-              spawnBurst(ox, oy, '#42E8FF');
-              spawnObstacle(2.4, 3.6, i);
+            var hit = o.spec.type === 'laser'
+              ? (o.laserActive && Math.abs(player.radius - o.radius) < 15 && angularDistance(player.angle, o.angle) < o.arcSpan * 0.5)
+              : Math.hypot(px - ox, py - oy) < 22;
+            if (hit) {
+              spawnBurst(ox, oy, '#42E8FF', 12);
+              obstacles.splice(i, 1);
+              continue;
             }
+          }
+
+          // Despawn cleanly behind player (rel < -0.95 && rel > -2.6)
+          var rel = shortestAngleDiff(player.angle, o.angle);
+          if (rel < -0.95 && rel > -2.6) {
+            obstacles.splice(i, 1);
           }
         }
 
-        // Check reward pickups & recycle passed rewards
-        for (var j = 0; j < rewards.length; j++) {
+        // Update collectibles & power-ups
+        for (var j = rewards.length - 1; j >= 0; j--) {
           var rw = rewards[j];
           var rx = CX + Math.cos(rw.angle) * rw.radius;
           var ry = CY + Math.sin(rw.angle) * rw.radius;
           var dist = Math.hypot(px - rx, py - ry);
 
-          if (player.magnetTimer > 0 && dist < 64) {
+          if (player.magnetTimer > 0 && dist < 72) {
             rw.radius += (player.radius - rw.radius) * Math.min(1, dt * 8);
-            var angDiff = normAngle(player.angle - rw.angle);
-            if (angDiff > Math.PI) angDiff -= TAU;
+            var angDiff = shortestAngleDiff(rw.angle, player.angle);
             rw.angle = normAngle(rw.angle + angDiff * Math.min(1, dt * 8));
             rx = CX + Math.cos(rw.angle) * rw.radius;
             ry = CY + Math.sin(rw.angle) * rw.radius;
@@ -2263,18 +1957,22 @@
           }
 
           if (dist < 22) {
-            player.score += rw.spec.points;
+            var pts = rw.spec.points * (player.doubleTimer > 0 && rw.spec.type === 'coin' ? 2 : 1);
+            player.score += pts;
             if (hudScoreEl) hudScoreEl.textContent = player.score.toLocaleString();
             if (rw.spec.kind === 'shield') player.shieldTimer = 6.5;
+            if (rw.spec.kind === 'slowmo') player.slowmoTimer = 5.5;
             if (rw.spec.kind === 'magnet') player.magnetTimer = 6.5;
-            spawnBurst(rx, ry, rw.spec.color);
-            popups.push({ x: rx, y: ry - 6, text: rw.spec.label, color: rw.spec.color, life: 0.75, maxLife: 0.75 });
-            spawnReward(2.1, 3.8, j);
-          } else {
-            var rBehind = forwardDist(rw.angle, player.angle);
-            if (rBehind > 0.9 && rBehind < 2.2) {
-              spawnReward(2.0, 3.7, j);
-            }
+            if (rw.spec.kind === 'double') player.doubleTimer = 7.0;
+            spawnBurst(rx, ry, rw.spec.color, 9);
+            popups.push({ x: rx, y: ry - 6, text: rw.spec.kind === 'score' ? '+' + pts : rw.spec.label, color: rw.spec.color, life: 0.72, maxLife: 0.72 });
+            rewards.splice(j, 1);
+            continue;
+          }
+
+          var rRel = shortestAngleDiff(player.angle, rw.angle);
+          if (rRel < -0.95 && rRel > -2.6) {
+            rewards.splice(j, 1);
           }
         }
 
@@ -2290,7 +1988,7 @@
         // Update floating score popups
         for (var u = popups.length - 1; u >= 0; u--) {
           var pop = popups[u];
-          pop.y -= 26 * dt;
+          pop.y -= 24 * dt;
           pop.life -= dt;
           if (pop.life <= 0) popups.splice(u, 1);
         }
@@ -2300,19 +1998,33 @@
         if (!ctx) return;
         ctx.clearRect(0, 0, STAGE_SIZE, STAGE_SIZE);
 
-        // Dual circular orbit tracks
+        // Exact Orbit.tsx dual circular tracks + dashed inner accent
         ctx.save();
+        // Outer track
         ctx.beginPath();
         ctx.arc(CX, CY, OUTER_R, 0, TAU);
-        ctx.strokeStyle = player.targetTrack === 1 ? 'rgba(66, 232, 255, 0.85)' : 'rgba(57, 139, 255, 0.42)';
-        ctx.lineWidth = player.targetTrack === 1 ? 3 : 2;
+        ctx.strokeStyle = player.targetTrack === 1 ? 'rgba(66, 232, 255, 0.85)' : 'rgba(155, 92, 255, 0.4)';
+        ctx.lineWidth = player.targetTrack === 1 ? 2.5 : 1.5;
         ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(CX, CY, OUTER_R, 0, TAU);
+        ctx.strokeStyle = 'rgba(245, 247, 255, 0.22)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 10]);
+        ctx.stroke();
+        ctx.setLineDash([]);
 
+        // Inner track
         ctx.beginPath();
         ctx.arc(CX, CY, INNER_R, 0, TAU);
-        ctx.strokeStyle = player.targetTrack === 0 ? 'rgba(66, 232, 255, 0.85)' : 'rgba(57, 139, 255, 0.42)';
-        ctx.lineWidth = player.targetTrack === 0 ? 3 : 2;
-        if (player.targetTrack !== 0) ctx.setLineDash([8, 6]);
+        ctx.strokeStyle = player.targetTrack === 0 ? 'rgba(66, 232, 255, 0.85)' : 'rgba(155, 92, 255, 0.4)';
+        ctx.lineWidth = player.targetTrack === 0 ? 2.5 : 1.5;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(CX, CY, INNER_R, 0, TAU);
+        ctx.strokeStyle = 'rgba(245, 247, 255, 0.22)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 10]);
         ctx.stroke();
         ctx.setLineDash([]);
         ctx.restore();
@@ -2323,43 +2035,104 @@
           ctx.save();
           ctx.translate(CX, CY);
           ctx.rotate(planetRot);
-          ctx.shadowColor = 'rgba(66, 232, 255, 0.45)';
+          ctx.shadowColor = 'rgba(66, 232, 255, 0.42)';
           ctx.shadowBlur = 16;
-          ctx.drawImage(planetImg, -56, -56, 112, 112);
+          ctx.drawImage(planetImg, -52, -52, 104, 104);
           ctx.restore();
         }
 
-        // Stationary rewards (gently bobbing on their orbit spots)
+        // Collectibles & Power-Ups
         for (var j = 0; j < rewards.length; j++) {
           var rw = rewards[j];
           var rImg = loadSprite(rw.spec.src);
           if (!rImg.complete || rImg.naturalWidth === 0) continue;
-          var bob = Math.sin(elapsed * 4 + rw.phase) * 2.5;
+          var bob = Math.sin(elapsed * 4 + rw.phase) * 2.2;
           var rx = CX + Math.cos(rw.angle) * (rw.radius + bob);
           var ry = CY + Math.sin(rw.angle) * (rw.radius + bob);
           ctx.save();
           ctx.translate(rx, ry);
           ctx.shadowColor = rw.spec.color;
-          ctx.shadowBlur = 10;
+          ctx.shadowBlur = 9;
           var s = rw.spec.size;
           ctx.drawImage(rImg, -s / 2, -s / 2, s, s);
           ctx.restore();
         }
 
-        // Stationary obstacles on their orbit spots
+        // Obstacles (including real Laser Barrier telegraph + beam from Obstacle.tsx!)
         for (var i = 0; i < obstacles.length; i++) {
           var o = obstacles[i];
+          if (o.spec.type === 'laser') {
+            var startA = o.angle - o.arcSpan / 2;
+            var endA = o.angle + o.arcSpan / 2;
+            var p1x = CX + Math.cos(startA) * o.radius;
+            var p1y = CY + Math.sin(startA) * o.radius;
+            var p2x = CX + Math.cos(endA) * o.radius;
+            var p2y = CY + Math.sin(endA) * o.radius;
+
+            ctx.save();
+            ctx.lineCap = 'round';
+            if (o.laserActive) {
+              ctx.beginPath();
+              ctx.arc(CX, CY, o.radius, startA, endA);
+              ctx.strokeStyle = 'rgba(255, 83, 100, 0.28)';
+              ctx.lineWidth = 12;
+              ctx.stroke();
+
+              ctx.beginPath();
+              ctx.arc(CX, CY, o.radius, startA, endA);
+              ctx.strokeStyle = 'rgba(255, 83, 100, 0.8)';
+              ctx.lineWidth = 7;
+              ctx.stroke();
+
+              ctx.beginPath();
+              ctx.arc(CX, CY, o.radius, startA, endA);
+              ctx.strokeStyle = 'rgba(155, 92, 255, 0.85)';
+              ctx.lineWidth = 4;
+              ctx.stroke();
+
+              ctx.beginPath();
+              ctx.arc(CX, CY, o.radius, startA, endA);
+              ctx.strokeStyle = '#F5F7FF';
+              ctx.lineWidth = 2;
+              ctx.stroke();
+            } else {
+              ctx.beginPath();
+              ctx.arc(CX, CY, o.radius, startA, endA);
+              ctx.strokeStyle = 'rgba(255, 83, 100, ' + (0.4 + o.warningPulse * 0.5).toFixed(2) + ')';
+              ctx.lineWidth = 2.6;
+              ctx.setLineDash([5, 4]);
+              ctx.stroke();
+              ctx.setLineDash([]);
+            }
+            // Emitter pods
+            [ [p1x, p1y], [p2x, p2y] ].forEach(function (pt) {
+              ctx.beginPath();
+              ctx.arc(pt[0], pt[1], 4.2, 0, TAU);
+              ctx.fillStyle = '#C8D5E8';
+              ctx.strokeStyle = o.laserActive ? '#FF5364' : '#398BFF';
+              ctx.lineWidth = 1.3;
+              ctx.fill();
+              ctx.stroke();
+            });
+            ctx.restore();
+            continue;
+          }
+
           var oImg = loadSprite(o.spec.src);
           if (!oImg.complete || oImg.naturalWidth === 0) continue;
           var ox = CX + Math.cos(o.angle) * o.radius;
           var oy = CY + Math.sin(o.angle) * o.radius;
-          var pulseScale = o.spec.src.indexOf('mine') !== -1 ? 1 + Math.sin(elapsed * 5 + o.phase) * 0.08 : 1;
+          var pulseScale = o.spec.type === 'mine' ? 1 + Math.sin(elapsed * 5 + o.phase) * 0.08 : 1;
           ctx.save();
           ctx.translate(ox, oy);
-          ctx.rotate(o.spinAngle);
+          if (o.spec.type === 'meteor') {
+            ctx.rotate(o.angle);
+          } else {
+            ctx.rotate(o.spinAngle);
+          }
           ctx.scale(pulseScale, pulseScale);
           ctx.shadowColor = 'rgba(255, 83, 100, 0.55)';
-          ctx.shadowBlur = 10;
+          ctx.shadowBlur = 9;
           var os = o.spec.size;
           ctx.drawImage(oImg, -os / 2, -os / 2, os, os);
           ctx.restore();
@@ -2368,8 +2141,8 @@
         // Thruster trail behind ship
         for (var t = player.trail.length - 1; t >= 0; t--) {
           var tr = player.trail[t];
-          var alpha = (1 - t / player.trail.length) * 0.55;
-          var sz = (1 - t / player.trail.length) * 4.5 + 1;
+          var alpha = (1 - t / player.trail.length) * 0.52;
+          var sz = (1 - t / player.trail.length) * 4.2 + 1;
           ctx.beginPath();
           ctx.arc(tr.x, tr.y, sz, 0, TAU);
           ctx.fillStyle = 'rgba(66, 232, 255, ' + alpha.toFixed(2) + ')';
@@ -2384,10 +2157,10 @@
         ctx.translate(px, py);
         if (player.shieldTimer > 0) {
           ctx.beginPath();
-          ctx.arc(0, 0, 22, 0, TAU);
-          ctx.strokeStyle = 'rgba(66, 232, 255, 0.9)';
-          ctx.fillStyle = 'rgba(66, 232, 255, 0.16)';
-          ctx.lineWidth = 2;
+          ctx.arc(0, 0, 21.5, 0, TAU);
+          ctx.strokeStyle = 'rgba(92, 242, 255, 0.9)';
+          ctx.fillStyle = 'rgba(26, 168, 255, 0.16)';
+          ctx.lineWidth = 1.8;
           ctx.fill();
           ctx.stroke();
         }
@@ -2395,7 +2168,7 @@
         if (shipImg.complete && shipImg.naturalWidth > 0) {
           ctx.shadowColor = 'rgba(66, 232, 255, 0.7)';
           ctx.shadowBlur = 12;
-          ctx.drawImage(shipImg, -19, -19, 38, 38);
+          ctx.drawImage(shipImg, -18, -18, 36, 36);
         }
         ctx.restore();
 
@@ -2507,256 +2280,6 @@
           }
         });
       });
-
-      // Global Top 100 Leaderboard Loader
-      var LEADERBOARD_API = 'https://backend-game-g58v.onrender.com/api/leaderboard';
-      var VALID_SHIPS = {
-        nova: true, viper: true, aurora: true, dart: true, solar: true,
-        phantom: true, prism: true, comet: true, valkyrie: true, zenith: true
-      };
-
-      var lbDot = document.getElementById('lb-status-dot');
-      var lbStatusText = document.getElementById('lb-status-text');
-      var lbTotalEl = document.getElementById('lb-total-players');
-      var lbChampSlot = document.getElementById('lb-champion-slot');
-      var lbBody = document.getElementById('lb-body');
-      var lbSearch = document.getElementById('lb-search-input');
-      var lbRefreshBtn = document.getElementById('lb-refresh-btn');
-      var heroTopBtn = document.getElementById('hero-top-rank-btn');
-      var cachedTop100 = [];
-
-      function fmtDuration(seconds) {
-        var safe = Math.max(0, Math.floor(Number(seconds) || 0));
-        var mins = Math.floor(safe / 60);
-        var secs = safe % 60;
-        return mins + ':' + (secs < 10 ? '0' + secs : String(secs));
-      }
-
-      function fmtNum(n) {
-        return Math.floor(Math.max(0, Number(n) || 0)).toLocaleString('en-US');
-      }
-
-      function getShipSrc(shipId) {
-        return '/assets/ships/' + (VALID_SHIPS[shipId] ? shipId : 'nova') + '.png';
-      }
-
-      function renderChampion(topEntry) {
-        if (!lbChampSlot) return;
-        if (!topEntry) {
-          lbChampSlot.hidden = true;
-          lbChampSlot.textContent = '';
-          return;
-        }
-        lbChampSlot.hidden = false;
-        lbChampSlot.textContent = '';
-
-        var card = document.createElement('div');
-        card.className = 'lb-champion';
-
-        var left = document.createElement('div');
-        left.className = 'lb-champ-left';
-
-        var crown = document.createElement('img');
-        crown.className = 'lb-champ-crown';
-        crown.src = '/assets/badges/crown.png';
-        crown.alt = '#1 Crown';
-
-        var ship = document.createElement('img');
-        ship.className = 'lb-champ-ship';
-        ship.src = getShipSrc(topEntry.shipId);
-        ship.alt = 'Champion spacecraft';
-
-        var info = document.createElement('div');
-        var tag = document.createElement('div');
-        tag.className = 'lb-champ-tag';
-        tag.textContent = '#1 IN THE GALAXY';
-
-        var name = document.createElement('div');
-        name.className = 'lb-champ-name';
-        name.textContent = topEntry.username;
-
-        var meta = document.createElement('div');
-        meta.className = 'lb-champ-meta';
-        var matches = Math.floor(Number(topEntry.matchesPlayed) || 0);
-        meta.textContent = matches + ' match' + (matches === 1 ? '' : 'es') + ' • Best ' + fmtDuration(topEntry.bestSurvivalTime);
-
-        info.appendChild(tag);
-        info.appendChild(name);
-        info.appendChild(meta);
-        left.appendChild(crown);
-        left.appendChild(ship);
-        left.appendChild(info);
-
-        var scoreBox = document.createElement('div');
-        scoreBox.className = 'lb-champ-score';
-        var scoreVal = document.createElement('strong');
-        scoreVal.textContent = fmtNum(topEntry.bestScore);
-        var scoreLbl = document.createElement('span');
-        scoreLbl.textContent = 'PTS';
-        scoreBox.appendChild(scoreVal);
-        scoreBox.appendChild(scoreLbl);
-
-        card.appendChild(left);
-        card.appendChild(scoreBox);
-        lbChampSlot.appendChild(card);
-      }
-
-      function renderLeaderboardRows(entries, filterQuery) {
-        if (!lbBody) return;
-        lbBody.textContent = '';
-
-        var q = (filterQuery || '').trim().toLowerCase();
-        var filtered = q
-          ? entries.filter(function (item) {
-              return (item.username || '').toLowerCase().indexOf(q) !== -1;
-            })
-          : entries;
-
-        if (!filtered.length) {
-          var empty = document.createElement('div');
-          empty.className = 'lb-state';
-          var p = document.createElement('p');
-          p.textContent = q
-            ? 'No pilots matching "' + filterQuery.trim() + '" in the Top 100.'
-            : 'No ranked scores yet. Play a ranked match in Orbit Rush to claim #1!';
-          empty.appendChild(p);
-          lbBody.appendChild(empty);
-          return;
-        }
-
-        var list = document.createElement('div');
-        list.className = 'lb-list';
-
-        filtered.forEach(function (item, idx) {
-          var rankNum = item.rank || idx + 1;
-          var row = document.createElement('div');
-          row.className = 'lb-row' + (rankNum <= 3 ? ' top3' : '');
-
-          var badge = document.createElement('div');
-          badge.className = 'lb-rank-badge' + (rankNum === 1 ? ' r1' : rankNum === 2 ? ' r2' : rankNum === 3 ? ' r3' : '');
-          badge.textContent = '#' + rankNum;
-
-          var shipImg = document.createElement('img');
-          shipImg.className = 'lb-row-ship';
-          shipImg.src = getShipSrc(item.shipId);
-          shipImg.alt = '';
-          shipImg.loading = 'lazy';
-
-          var info = document.createElement('div');
-          info.className = 'lb-row-info';
-
-          var name = document.createElement('div');
-          name.className = 'lb-row-name';
-          name.textContent = item.username;
-
-          var meta = document.createElement('div');
-          meta.className = 'lb-row-meta';
-          var matches = Math.floor(Number(item.matchesPlayed) || 0);
-          meta.textContent = matches + ' match' + (matches === 1 ? '' : 'es') + ' • Best ' + fmtDuration(item.bestSurvivalTime);
-
-          info.appendChild(name);
-          info.appendChild(meta);
-
-          var score = document.createElement('div');
-          score.className = 'lb-row-score';
-          score.textContent = fmtNum(item.bestScore) + ' PTS';
-
-          row.appendChild(badge);
-          row.appendChild(shipImg);
-          row.appendChild(info);
-          row.appendChild(score);
-          list.appendChild(row);
-        });
-
-        lbBody.appendChild(list);
-      }
-
-      function setLeaderboardLoading() {
-        if (lbDot) { lbDot.className = 'lb-status-dot'; }
-        if (lbStatusText) { lbStatusText.textContent = 'CONNECTING TO LEADERBOARD...'; }
-        if (lbBody) {
-          lbBody.textContent = '';
-          var box = document.createElement('div');
-          box.className = 'lb-state';
-          var spin = document.createElement('div');
-          spin.className = 'lb-spinner';
-          var msg = document.createElement('p');
-          msg.textContent = 'Loading live Top 100 rankings from the Orbit Rush server...';
-          box.appendChild(spin);
-          box.appendChild(msg);
-          lbBody.appendChild(box);
-        }
-      }
-
-      function fetchGlobalTop100() {
-        setLeaderboardLoading();
-        var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        var timer = controller ? setTimeout(function () { controller.abort(); }, 25000) : null;
-
-        fetch(LEADERBOARD_API, {
-          method: 'GET',
-          headers: { Accept: 'application/json' },
-          signal: controller ? controller.signal : undefined
-        })
-          .then(function (res) {
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            return res.json();
-          })
-          .then(function (data) {
-            cachedTop100 = Array.isArray(data.top100) ? data.top100.slice(0, 100) : [];
-            var total = Math.floor(Number(data.totalPlayers) || cachedTop100.length);
-
-            if (lbDot) { lbDot.className = 'lb-status-dot online'; }
-            if (lbStatusText) { lbStatusText.textContent = 'ONLINE • TOP 100'; }
-            if (lbTotalEl) { lbTotalEl.textContent = '• ' + fmtNum(total) + ' RANKED PILOTS'; }
-
-            renderChampion(cachedTop100[0] || null);
-            renderLeaderboardRows(cachedTop100, lbSearch ? lbSearch.value : '');
-          })
-          .catch(function () {
-            if (lbDot) { lbDot.className = 'lb-status-dot offline'; }
-            if (lbStatusText) { lbStatusText.textContent = 'SERVER UNAVAILABLE'; }
-            if (lbChampSlot) { lbChampSlot.hidden = true; }
-            if (lbBody) {
-              lbBody.textContent = '';
-              var errBox = document.createElement('div');
-              errBox.className = 'lb-state';
-              var msg = document.createElement('p');
-              msg.textContent = 'Unable to reach the Orbit Rush leaderboard server right now. It may be waking up or offline.';
-              var retryBtn = document.createElement('button');
-              retryBtn.type = 'button';
-              retryBtn.className = 'lb-compact-btn';
-              retryBtn.textContent = 'Retry Connection';
-              retryBtn.addEventListener('click', fetchGlobalTop100);
-              errBox.appendChild(msg);
-              errBox.appendChild(retryBtn);
-              lbBody.appendChild(errBox);
-            }
-          })
-          .finally(function () {
-            if (timer) clearTimeout(timer);
-          });
-      }
-
-      if (lbSearch) {
-        lbSearch.addEventListener('input', function () {
-          if (cachedTop100.length > 0) {
-            renderLeaderboardRows(cachedTop100, lbSearch.value);
-          }
-        });
-      }
-
-      if (lbRefreshBtn) {
-        lbRefreshBtn.addEventListener('click', fetchGlobalTop100);
-      }
-
-      if (heroTopBtn) {
-        heroTopBtn.addEventListener('click', function () {
-          if (cachedTop100.length === 0) fetchGlobalTop100();
-        });
-      }
-
-      fetchGlobalTop100();
     })();
   </script>
 </body>

@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#080817">
+  <link rel="icon" type="image/png" href="/assets/images/app-icon.png">
+  <title>Global Top 100 Ranker — ORBIT RUSH</title>
+  <meta name="description" content="Live Global Top 100 Leaderboard for Orbit Rush. Auto-refreshes every 60 seconds with pilot rankings, ships, survival times, and scores.">
+  <style>
+    :root {
+      --deep-space: #080817;
+      --cyber-indigo: #0D1E4D;
+      --midnight-purple: #17102F;
+      --neon-purple: #9B5CFF;
+      --electric-blue: #398BFF;
+      --cyan: #42E8FF;
+      --gold: #FFC247;
+      --silver: #C8D5E8;
+      --white: #F5F7FF;
+      --danger-red: #FF5364;
+      --energy-green: #68E68C;
+      --muted-text: #A8B3CF;
+      --max-width: 980px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--deep-space);
+      color: var(--white);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.6;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        linear-gradient(135deg, rgba(8, 8, 23, 0.88) 0%, rgba(13, 30, 77, 0.78) 50%, rgba(8, 8, 23, 0.9) 100%),
+        url("/assets/scenes/electric-rift.png") center / cover fixed no-repeat;
+      color: var(--white);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.7;
+      background-image:
+        radial-gradient(2px 2px at 32px 48px, #FFFFFF, transparent),
+        radial-gradient(1.5px 1.5px at 120px 92px, #E0F2FE, transparent),
+        radial-gradient(2px 2px at 218px 42px, var(--electric-blue), transparent),
+        radial-gradient(1.5px 1.5px at 312px 156px, var(--cyan), transparent),
+        radial-gradient(2.2px 2.2px at 430px 76px, #FFFFFF, transparent),
+        radial-gradient(1.5px 1.5px at 525px 184px, #E0F2FE, transparent);
+      background-size: 560px 230px;
+      animation: starPulse 4.8s ease-in-out infinite;
+    }
+
+    @keyframes starPulse {
+      0%, 100% { opacity: 0.52; }
+      50% { opacity: 0.9; }
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      background: var(--cyan);
+      color: var(--deep-space);
+      font-weight: 900;
+      padding: 10px 16px;
+      border-radius: 12px;
+      z-index: 100;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 20px 18px 64px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      margin-bottom: 24px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(12, 30, 86, 0.92), rgba(6, 15, 48, 0.95));
+      border: 2px solid #3B82F6;
+      border-top-color: #60A5FA;
+      border-bottom-color: #1D4ED8;
+      box-shadow: 0 6px 20px rgba(57, 139, 255, 0.28);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .topbar::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 36%;
+      height: 3px;
+      background: var(--cyan);
+      border-radius: 0 0 4px 4px;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      padding: 2px 6px;
+    }
+
+    .brand-app-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(66, 232, 255, 0.55);
+      box-shadow: 0 0 14px rgba(66, 232, 255, 0.35);
+      object-fit: cover;
+    }
+
+    .brand-wordmark {
+      font-size: 1.05rem;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      color: var(--white);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+    }
+
+    .brand-wordmark span {
+      color: var(--cyan);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      border-radius: 14px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--white);
+      background: linear-gradient(180deg, rgba(20, 55, 138, 0.38), rgba(10, 30, 85, 0.52));
+      border: 1.5px solid rgba(66, 153, 255, 0.55);
+      border-top-color: rgba(120, 188, 255, 0.68);
+      border-bottom: 3px solid rgba(5, 15, 51, 0.78);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+      transition: transform 0.12s ease, border-color 0.14s ease;
+      overflow: hidden;
+    }
+
+    .nav-pill::before {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 6px;
+      right: 6px;
+      height: 40%;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      pointer-events: none;
+    }
+
+    .nav-pill:hover,
+    .nav-pill:focus-visible {
+      border-color: var(--cyan);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .nav-pill:active {
+      transform: scale(0.96);
+    }
+
+    .nav-pill[aria-current="page"] {
+      background: linear-gradient(180deg, rgba(30, 130, 255, 0.64), rgba(12, 79, 216, 0.72));
+      border-color: rgba(89, 176, 255, 0.82);
+      border-top-color: rgba(140, 209, 255, 0.88);
+      border-bottom-color: rgba(6, 44, 133, 0.85);
+      box-shadow: 0 0 16px rgba(57, 139, 255, 0.45);
+    }
+
+    .scifi-panel {
+      position: relative;
+      border-radius: 24px;
+      background: linear-gradient(155deg, rgba(12, 30, 86, 0.94), rgba(6, 15, 48, 0.96));
+      border: 2px solid #3B82F6;
+      border-top-color: #60A5FA;
+      border-bottom-color: #1D4ED8;
+      box-shadow: 0 8px 28px rgba(57, 139, 255, 0.32);
+      overflow: hidden;
+    }
+
+    .tech-top,
+    .tech-bottom,
+    .tech-left,
+    .tech-right {
+      position: absolute;
+      pointer-events: none;
+    }
+
+    .tech-top {
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48%;
+      height: 3px;
+      border-radius: 0 0 4px 4px;
+      background: var(--cyan);
+      opacity: 0.85;
+    }
+
+    .tech-bottom {
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 38%;
+      height: 3px;
+      border-radius: 4px 4px 0 0;
+      background: var(--electric-blue);
+      opacity: 0.8;
+    }
+
+    .tech-left {
+      left: 0;
+      bottom: 34px;
+      width: 3px;
+      height: 32px;
+      border-radius: 0 3px 3px 0;
+      background: var(--cyan);
+      opacity: 0.8;
+    }
+
+    .tech-right {
+      right: 0;
+      bottom: 34px;
+      width: 3px;
+      height: 32px;
+      border-radius: 3px 0 0 3px;
+      background: var(--cyan);
+      opacity: 0.8;
+    }
+
+    .lb-panel {
+      padding: 28px;
+    }
+
+    .lb-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(120, 188, 255, 0.24);
+    }
+
+    .lb-title-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .lb-title-icon {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 14px rgba(255, 194, 71, 0.48));
+      flex-shrink: 0;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 2px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 3.6vw, 2.15rem);
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1.12;
+      color: var(--white);
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.55);
+    }
+
+    .lb-status-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(8, 17, 50, 0.78);
+      border: 1px solid rgba(66, 153, 255, 0.45);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--silver);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .meta-pill strong {
+      color: var(--cyan);
+    }
+
+    .lb-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .lb-status-dot.online {
+      background: var(--energy-green);
+      box-shadow: 0 0 8px var(--energy-green);
+    }
+
+    .lb-status-dot.offline {
+      background: var(--danger-red);
+      box-shadow: 0 0 8px var(--danger-red);
+    }
+
+    .lb-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lb-search {
+      background: rgba(8, 14, 42, 0.88);
+      border: 1.5px solid rgba(66, 153, 255, 0.65);
+      border-radius: 14px;
+      padding: 10px 14px;
+      color: var(--white);
+      font-size: 0.9rem;
+      font-weight: 700;
+      min-width: 220px;
+      outline: none;
+    }
+
+    .lb-search::placeholder {
+      color: rgba(245, 247, 255, 0.45);
+    }
+
+    .lb-search:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 12px rgba(66, 232, 255, 0.3);
+    }
+
+    .lb-compact-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 8px 18px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(89, 176, 255, 0.78);
+      border-top-color: rgba(140, 209, 255, 0.84);
+      border-bottom: 3.5px solid rgba(6, 44, 133, 0.85);
+      background: linear-gradient(180deg, rgba(30, 130, 255, 0.64), rgba(12, 79, 216, 0.72));
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.12s ease, filter 0.14s ease;
+    }
+
+    .lb-compact-btn::before {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 8px;
+      right: 8px;
+      height: 40%;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      pointer-events: none;
+    }
+
+    .lb-compact-btn:hover {
+      filter: brightness(1.1);
+    }
+
+    .lb-compact-btn:active {
+      transform: scale(0.96);
+    }
+
+    .lb-champion {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(22, 52, 130, 0.75), rgba(46, 18, 92, 0.6));
+      border: 1.5px solid rgba(255, 194, 71, 0.7);
+      box-shadow: 0 4px 20px rgba(255, 194, 71, 0.18);
+    }
+
+    .lb-champ-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .lb-champ-crown {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+    }
+
+    .lb-champ-ship {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 10px rgba(66, 232, 255, 0.55));
+    }
+
+    .lb-champ-tag {
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .lb-champ-name {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--white);
+    }
+
+    .lb-champ-meta {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--silver);
+    }
+
+    .lb-champ-score {
+      text-align: right;
+      background: rgba(8, 17, 50, 0.82);
+      border: 1.5px solid rgba(255, 194, 71, 0.7);
+      border-radius: 14px;
+      padding: 9px 16px;
+    }
+
+    .lb-champ-score strong {
+      display: block;
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .lb-champ-score span {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--cyan);
+      text-transform: uppercase;
+    }
+
+    .lb-list {
+      display: grid;
+      gap: 9px;
+    }
+
+    .lb-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 15px;
+      border-radius: 14px;
+      background: rgba(14, 34, 92, 0.54);
+      border: 1px solid rgba(66, 153, 255, 0.36);
+    }
+
+    .lb-row.top3 {
+      background: rgba(22, 52, 130, 0.7);
+      border-color: rgba(255, 194, 71, 0.58);
+    }
+
+    .lb-rank-badge {
+      min-width: 46px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(8, 17, 50, 0.76);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 8px;
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: var(--muted-text);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .lb-rank-badge.r1 {
+      border: 1px solid var(--gold);
+      color: var(--gold);
+    }
+
+    .lb-rank-badge.r2 {
+      border: 1px solid #CBD5E1;
+      color: #E2E8F0;
+    }
+
+    .lb-rank-badge.r3 {
+      border: 1px solid #F59E0B;
+      color: #F59E0B;
+    }
+
+    .lb-row-ship {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .lb-row-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .lb-row-name {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--white);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lb-row-meta {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted-text);
+    }
+
+    .lb-row-score {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--white);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .lb-row.top3 .lb-row-score {
+      color: var(--gold);
+    }
+
+    .lb-state {
+      padding: 36px 16px;
+      text-align: center;
+      color: var(--silver);
+    }
+
+    .lb-spinner {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 3px solid rgba(66, 232, 255, 0.22);
+      border-top-color: var(--cyan);
+      margin: 0 auto 12px;
+      animation: lbSpin 0.85s linear infinite;
+    }
+
+    @keyframes lbSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    .footer {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(120, 188, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      color: var(--muted-text);
+      font-size: 0.85rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: 16px 14px 48px;
+      }
+
+      .lb-panel {
+        padding: 20px 16px;
+      }
+
+      .lb-search {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      body::before,
+      .lb-spinner {
+        animation: none;
+      }
+
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to global leaderboard</a>
+
+  <div class="page-shell">
+    <nav class="topbar" aria-label="Primary navigation">
+      <a class="brand-link" href="/">
+        <img class="brand-app-icon" src="/assets/images/app-icon.png" alt="Orbit Rush icon" width="36" height="36">
+        <span class="brand-wordmark">ORBIT <span>RUSH</span></span>
+      </a>
+
+      <div class="nav-links">
+        <a class="nav-pill" href="/">Home</a>
+        <a class="nav-pill" href="/ranker" aria-current="page">Top 100</a>
+        <a class="nav-pill" href="/privacy">Privacy Policy</a>
+        <a class="nav-pill" href="/terms">Terms of Service</a>
+      </div>
+    </nav>
+
+    <main id="main-content">
+      <section class="scifi-panel lb-panel" aria-labelledby="lb-heading">
+        <span class="tech-top" aria-hidden="true"></span>
+        <span class="tech-bottom" aria-hidden="true"></span>
+        <span class="tech-left" aria-hidden="true"></span>
+        <span class="tech-right" aria-hidden="true"></span>
+
+        <div class="lb-header">
+          <div class="lb-title-group">
+            <img class="lb-title-icon" src="/assets/badges/trophy.png" alt="Global Rank Trophy" width="58" height="58">
+            <div>
+              <span class="eyebrow">Orbit Rush &bull; Live Ranked Standings</span>
+              <h1 id="lb-heading">GLOBAL TOP 100 PILOTS</h1>
+              <div class="lb-status-row">
+                <span class="meta-pill">
+                  <span class="lb-status-dot" id="lb-status-dot"></span>
+                  <span id="lb-status-text">CONNECTING...</span>
+                </span>
+                <span class="meta-pill" id="lb-total-players" hidden></span>
+                <span class="meta-pill">AUTO-REFRESH IN <strong id="lb-countdown">60s</strong></span>
+                <span class="meta-pill" id="lb-updated-at" hidden></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lb-controls">
+            <input class="lb-search" id="lb-search-input" type="search" placeholder="Search pilot callsign..." aria-label="Search pilot callsign in Top 100">
+            <button class="lb-compact-btn" id="lb-refresh-btn" type="button">Refresh Now</button>
+          </div>
+        </div>
+
+        <div id="lb-champion-slot" hidden></div>
+
+        <div id="lb-body">
+          <div class="lb-state">
+            <div class="lb-spinner" aria-hidden="true"></div>
+            <p>Connecting to the Orbit Rush global leaderboard...</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>&copy; 2026 Orbit Rush. All rights reserved.</p>
+      <div class="footer-links">
+        <a class="nav-pill" href="/">Home</a>
+        <a class="nav-pill" href="/ranker">Top 100</a>
+        <a class="nav-pill" href="/privacy">Privacy Policy</a>
+        <a class="nav-pill" href="/terms">Terms of Service</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var LEADERBOARD_API = 'https://backend-game-g58v.onrender.com/api/leaderboard';
+      var AUTO_REFRESH_SECONDS = 60;
+      var VALID_SHIPS = {
+        nova: true, viper: true, aurora: true, dart: true, solar: true,
+        phantom: true, prism: true, comet: true, valkyrie: true, zenith: true
+      };
+
+      var lbDot = document.getElementById('lb-status-dot');
+      var lbStatusText = document.getElementById('lb-status-text');
+      var lbTotalEl = document.getElementById('lb-total-players');
+      var lbCountdownEl = document.getElementById('lb-countdown');
+      var lbUpdatedEl = document.getElementById('lb-updated-at');
+      var lbChampSlot = document.getElementById('lb-champion-slot');
+      var lbBody = document.getElementById('lb-body');
+      var lbSearch = document.getElementById('lb-search-input');
+      var lbRefreshBtn = document.getElementById('lb-refresh-btn');
+
+      var cachedTop100 = [];
+      var secondsRemaining = AUTO_REFRESH_SECONDS;
+      var inFlight = false;
+
+      function fmtDuration(seconds) {
+        var safe = Math.max(0, Math.floor(Number(seconds) || 0));
+        var mins = Math.floor(safe / 60);
+        var secs = safe % 60;
+        return mins + ':' + (secs < 10 ? '0' + secs : String(secs));
+      }
+
+      function fmtNum(n) {
+        return Math.floor(Math.max(0, Number(n) || 0)).toLocaleString('en-US');
+      }
+
+      function getShipSrc(shipId) {
+        return '/assets/ships/' + (VALID_SHIPS[shipId] ? shipId : 'nova') + '.png';
+      }
+
+      function renderChampion(topEntry) {
+        if (!lbChampSlot) return;
+        if (!topEntry) {
+          lbChampSlot.hidden = true;
+          lbChampSlot.textContent = '';
+          return;
+        }
+        lbChampSlot.hidden = false;
+        lbChampSlot.textContent = '';
+
+        var card = document.createElement('div');
+        card.className = 'lb-champion';
+
+        var left = document.createElement('div');
+        left.className = 'lb-champ-left';
+
+        var crown = document.createElement('img');
+        crown.className = 'lb-champ-crown';
+        crown.src = '/assets/badges/crown.png';
+        crown.alt = '#1 Crown';
+
+        var ship = document.createElement('img');
+        ship.className = 'lb-champ-ship';
+        ship.src = getShipSrc(topEntry.shipId);
+        ship.alt = 'Champion spacecraft';
+
+        var info = document.createElement('div');
+        var tag = document.createElement('div');
+        tag.className = 'lb-champ-tag';
+        tag.textContent = '#1 IN THE GALAXY';
+
+        var name = document.createElement('div');
+        name.className = 'lb-champ-name';
+        name.textContent = topEntry.username;
+
+        var meta = document.createElement('div');
+        meta.className = 'lb-champ-meta';
+        var matches = Math.floor(Number(topEntry.matchesPlayed) || 0);
+        meta.textContent = matches + ' match' + (matches === 1 ? '' : 'es') + ' • Best ' + fmtDuration(topEntry.bestSurvivalTime);
+
+        info.appendChild(tag);
+        info.appendChild(name);
+        info.appendChild(meta);
+        left.appendChild(crown);
+        left.appendChild(ship);
+        left.appendChild(info);
+
+        var scoreBox = document.createElement('div');
+        scoreBox.className = 'lb-champ-score';
+        var scoreVal = document.createElement('strong');
+        scoreVal.textContent = fmtNum(topEntry.bestScore);
+        var scoreLbl = document.createElement('span');
+        scoreLbl.textContent = 'PTS';
+        scoreBox.appendChild(scoreVal);
+        scoreBox.appendChild(scoreLbl);
+
+        card.appendChild(left);
+        card.appendChild(scoreBox);
+        lbChampSlot.appendChild(card);
+      }
+
+      function renderLeaderboardRows(entries, filterQuery) {
+        if (!lbBody) return;
+        lbBody.textContent = '';
+
+        var q = (filterQuery || '').trim().toLowerCase();
+        var filtered = q
+          ? entries.filter(function (item) {
+              return (item.username || '').toLowerCase().indexOf(q) !== -1;
+            })
+          : entries;
+
+        if (!filtered.length) {
+          var empty = document.createElement('div');
+          empty.className = 'lb-state';
+          var p = document.createElement('p');
+          p.textContent = q
+            ? 'No pilots matching "' + filterQuery.trim() + '" in the Top 100.'
+            : 'No ranked scores yet. Play a ranked match in Orbit Rush to claim #1!';
+          empty.appendChild(p);
+          lbBody.appendChild(empty);
+          return;
+        }
+
+        var list = document.createElement('div');
+        list.className = 'lb-list';
+
+        filtered.forEach(function (item, idx) {
+          var rankNum = item.rank || idx + 1;
+          var row = document.createElement('div');
+          row.className = 'lb-row' + (rankNum <= 3 ? ' top3' : '');
+
+          var badge = document.createElement('div');
+          badge.className = 'lb-rank-badge' + (rankNum === 1 ? ' r1' : rankNum === 2 ? ' r2' : rankNum === 3 ? ' r3' : '');
+          badge.textContent = '#' + rankNum;
+
+          var shipImg = document.createElement('img');
+          shipImg.className = 'lb-row-ship';
+          shipImg.src = getShipSrc(item.shipId);
+          shipImg.alt = '';
+          shipImg.loading = 'lazy';
+
+          var info = document.createElement('div');
+          info.className = 'lb-row-info';
+
+          var name = document.createElement('div');
+          name.className = 'lb-row-name';
+          name.textContent = item.username;
+
+          var meta = document.createElement('div');
+          meta.className = 'lb-row-meta';
+          var matches = Math.floor(Number(item.matchesPlayed) || 0);
+          meta.textContent = matches + ' match' + (matches === 1 ? '' : 'es') + ' • Best ' + fmtDuration(item.bestSurvivalTime);
+
+          info.appendChild(name);
+          info.appendChild(meta);
+
+          var score = document.createElement('div');
+          score.className = 'lb-row-score';
+          score.textContent = fmtNum(item.bestScore) + ' PTS';
+
+          row.appendChild(badge);
+          row.appendChild(shipImg);
+          row.appendChild(info);
+          row.appendChild(score);
+          list.appendChild(row);
+        });
+
+        lbBody.appendChild(list);
+      }
+
+      function fetchGlobalTop100(isBackgroundRefresh) {
+        if (inFlight) return;
+        inFlight = true;
+        secondsRemaining = AUTO_REFRESH_SECONDS;
+        if (lbCountdownEl) lbCountdownEl.textContent = secondsRemaining + 's';
+
+        if (!isBackgroundRefresh || cachedTop100.length === 0) {
+          if (lbDot) { lbDot.className = 'lb-status-dot'; }
+          if (lbStatusText) { lbStatusText.textContent = 'CONNECTING...'; }
+          if (lbBody && cachedTop100.length === 0) {
+            lbBody.textContent = '';
+            var box = document.createElement('div');
+            box.className = 'lb-state';
+            var spin = document.createElement('div');
+            spin.className = 'lb-spinner';
+            var msg = document.createElement('p');
+            msg.textContent = 'Loading live Top 100 rankings from the Orbit Rush server...';
+            box.appendChild(spin);
+            box.appendChild(msg);
+            lbBody.appendChild(box);
+          }
+        }
+
+        var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        var timer = controller ? setTimeout(function () { controller.abort(); }, 25000) : null;
+
+        fetch(LEADERBOARD_API, {
+          method: 'GET',
+          headers: { Accept: 'application/json' },
+          cache: 'no-store',
+          signal: controller ? controller.signal : undefined
+        })
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            cachedTop100 = Array.isArray(data.top100) ? data.top100.slice(0, 100) : [];
+            var total = Math.floor(Number(data.totalPlayers) || cachedTop100.length);
+
+            if (lbDot) { lbDot.className = 'lb-status-dot online'; }
+            if (lbStatusText) { lbStatusText.textContent = 'ONLINE • TOP 100'; }
+            if (lbTotalEl) {
+              lbTotalEl.hidden = false;
+              lbTotalEl.textContent = fmtNum(total) + ' RANKED PILOTS';
+            }
+            if (lbUpdatedEl) {
+              lbUpdatedEl.hidden = false;
+              lbUpdatedEl.textContent = 'UPDATED ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            }
+
+            renderChampion(cachedTop100[0] || null);
+            renderLeaderboardRows(cachedTop100, lbSearch ? lbSearch.value : '');
+          })
+          .catch(function () {
+            if (lbDot) { lbDot.className = 'lb-status-dot offline'; }
+            if (lbStatusText) { lbStatusText.textContent = 'SERVER UNAVAILABLE'; }
+            if (cachedTop100.length === 0) {
+              if (lbChampSlot) { lbChampSlot.hidden = true; }
+              if (lbBody) {
+                lbBody.textContent = '';
+                var errBox = document.createElement('div');
+                errBox.className = 'lb-state';
+                var msg = document.createElement('p');
+                msg.textContent = 'Unable to reach the Orbit Rush leaderboard server right now. Auto-retrying every 60 seconds.';
+                var retryBtn = document.createElement('button');
+                retryBtn.type = 'button';
+                retryBtn.className = 'lb-compact-btn';
+                retryBtn.textContent = 'Retry Connection';
+                retryBtn.addEventListener('click', function () { fetchGlobalTop100(false); });
+                errBox.appendChild(msg);
+                errBox.appendChild(retryBtn);
+                lbBody.appendChild(errBox);
+              }
+            }
+          })
+          .finally(function () {
+            if (timer) clearTimeout(timer);
+            inFlight = false;
+          });
+      }
+
+      if (lbSearch) {
+        lbSearch.addEventListener('input', function () {
+          if (cachedTop100.length > 0) {
+            renderLeaderboardRows(cachedTop100, lbSearch.value);
+          }
+        });
+      }
+
+      if (lbRefreshBtn) {
+        lbRefreshBtn.addEventListener('click', function () {
+          fetchGlobalTop100(false);
+        });
+      }
+
+      // 1-minute (60s) automatic refresh timer
+      setInterval(function () {
+        secondsRemaining -= 1;
+        if (secondsRemaining <= 0) {
+          fetchGlobalTop100(true);
+        } else if (lbCountdownEl) {
+          lbCountdownEl.textContent = secondsRemaining + 's';
+        }
+      }, 1000);
+
+      fetchGlobalTop100(false);
+    })();
+  </script>
+</body>
+</html>

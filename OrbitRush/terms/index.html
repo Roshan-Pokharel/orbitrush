@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#080817">
+  <link rel="icon" type="image/png" href="/assets/images/app-icon.png">
   <title>Terms of Service — ORBIT RUSH</title>
   <meta name="description" content="Terms of Service for Orbit Rush, the dual-track space arcade survival mobile game for Android and iOS.">
   <style>
@@ -42,7 +43,9 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: linear-gradient(135deg, var(--deep-space) 0%, var(--cyber-indigo) 50%, var(--deep-space) 100%);
+      background:
+        linear-gradient(135deg, rgba(8, 8, 23, 0.88) 0%, rgba(13, 30, 77, 0.78) 50%, rgba(8, 8, 23, 0.9) 100%),
+        url("/assets/scenes/electric-rift.png") center / cover fixed no-repeat;
       color: var(--white);
     }
 
@@ -696,12 +699,7 @@
   <div class="page-shell">
     <nav class="topbar" aria-label="Primary navigation">
       <a class="brand-link" href="/">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" aria-hidden="true">
-          <rect width="1024" height="1024" rx="220" fill="#080817" />
-          <circle cx="512" cy="512" r="370" fill="none" stroke="#42E8FF" stroke-width="26" />
-          <circle cx="512" cy="512" r="245" fill="none" stroke="#9B5CFF" stroke-width="18" stroke-dasharray="36 22" />
-          <circle cx="512" cy="512" r="145" fill="#398BFF" />
-        </svg>
+        <img src="/assets/images/app-icon.png" alt="Orbit Rush icon" width="36" height="36" style="width:36px;height:36px;border-radius:10px;border:1.5px solid rgba(66,232,255,0.55);box-shadow:0 0 14px rgba(66,232,255,0.35);object-fit:cover;">
         <span class="brand-wordmark">ORBIT <span>RUSH</span></span>
       </a>
 
@@ -719,45 +717,7 @@
       <span class="tech-right" aria-hidden="true"></span>
 
       <div class="hero-top">
-        <svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" aria-hidden="true">
-          <defs>
-            <radialGradient id="bgGlow" cx="50%" cy="50%" r="60%">
-              <stop offset="0%" stop-color="#17102F" />
-              <stop offset="100%" stop-color="#080817" />
-            </radialGradient>
-            <radialGradient id="planetGrad" cx="30%" cy="26%" r="74%">
-              <stop offset="0%" stop-color="#F5F7FF" />
-              <stop offset="24%" stop-color="#42E8FF" />
-              <stop offset="62%" stop-color="#9B5CFF" />
-              <stop offset="100%" stop-color="#17102F" />
-            </radialGradient>
-            <linearGradient id="ringOuter" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#42E8FF" stop-opacity="0.95" />
-              <stop offset="50%" stop-color="#398BFF" stop-opacity="0.8" />
-              <stop offset="100%" stop-color="#9B5CFF" stop-opacity="0.95" />
-            </linearGradient>
-            <linearGradient id="shipGrad" x1="15%" y1="10%" x2="88%" y2="92%">
-              <stop offset="0%" stop-color="#F5F7FF" />
-              <stop offset="48%" stop-color="#C8D5E8" />
-              <stop offset="100%" stop-color="#17102F" />
-            </linearGradient>
-          </defs>
-          <rect width="1024" height="1024" rx="220" fill="url(#bgGlow)" />
-          <circle cx="512" cy="512" r="370" fill="none" stroke="url(#ringOuter)" stroke-width="14" opacity="0.9" />
-          <circle cx="512" cy="512" r="260" fill="none" stroke="#42E8FF" stroke-width="10" stroke-dasharray="28 18" opacity="0.72" />
-          <circle cx="512" cy="512" r="190" fill="#9B5CFF" opacity="0.2" />
-          <circle cx="522" cy="524" r="145" fill="#04040C" opacity="0.45" />
-          <circle cx="512" cy="512" r="145" fill="url(#planetGrad)" />
-          <ellipse cx="465" cy="462" rx="36" ry="20" fill="#F5F7FF" opacity="0.28" transform="rotate(-32 465 462)" />
-          <circle cx="560" cy="554" r="22" fill="#17102F" opacity="0.45" />
-          <circle cx="468" cy="558" r="14" fill="#17102F" opacity="0.4" />
-          <path d="M 760 245 A 370 370 0 0 0 512 142" fill="none" stroke="#42E8FF" stroke-width="14" stroke-linecap="round" opacity="0.45" />
-          <g transform="translate(774, 250) rotate(135)">
-            <polygon points="-10,24 0,58 10,24" fill="#FFC247" opacity="0.95" />
-            <polygon points="0,-46 34,34 0,20 -34,34" fill="url(#shipGrad)" stroke="#398BFF" stroke-width="4" stroke-linejoin="round" />
-            <ellipse cx="0" cy="-6" rx="10" ry="15" fill="#42E8FF" stroke="#C8D5E8" stroke-width="2" />
-          </g>
-        </svg>
+        <img class="brand-icon" src="/assets/images/app-icon.png" alt="Orbit Rush app icon" width="72" height="72" style="object-fit:cover;">
         <div>
           <span class="eyebrow">Orbit Rush &bull; Legal &amp; Terms</span>
           <h1>Terms of Service</h1>
